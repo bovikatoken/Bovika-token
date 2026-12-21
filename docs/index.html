@@ -74,10 +74,13 @@ async function connect(){
 async function refresh(){
   if(!user) return;
   const bal = await token.balanceOf(user);
-  const st = await mining.staked(user);
-  const rw = await mining.getMiningReward(user);
-  const tm = await mining.totalMinedByUser(user);
-  const can = await mining.canMine(user);
+let st=0n, rw=0n, tm=0n, can=false;
+if(MINING_ADDRESS && !MINING_ADDRESS.includes("...")){
+  st = await mining.staked(user);
+  rw = await mining.getMiningReward(user);
+  tm = await mining.totalMinedByUser(user);
+  can = await mining.canMine(user);
+}
   document.getElementById("balance").innerText = (Number(bal)/1e18).toLocaleString() + " BVK";
   document.getElementById("staked").innerText = (Number(st)/1e18).toLocaleString() + " BVK";
   document.getElementById("reward").innerText = (Number(rw)/1e18) + " BVK";

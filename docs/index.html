@@ -1,109 +1,30 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="IMG-20261222-WA0053.jpg">
- <title>BOVIKA - Mining</title>
-<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.0/dist/ethers.umd.min.js"></script>
+<title>BOVIKA - Mine BVK</title>
+<link rel="icon" href="https://bovikatoken.github.io/logo.png">
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js"></script>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-  body{background:#0a0a1a;color:white;min-height:100vh;padding:20px}
-  .container{max-width:480px;margin:0 auto}
-  h1{text-align:center;color:#FFD700;font-size:32px}
-  p.sub{text-align:center;color:#aaa;margin:5px 0 20px}
-  .card{background:#1a1a2e;border:1px solid #FFD700;border-radius:20px;padding:20px;margin-bottom:15px}
-  .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #333}
-  .row b{color:#00FF66}
-  button{width:100%;padding:15px;border:none;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
-  .btn-connect{background:#FFD700;color:black}
-  .btn-stake{background:#00FF66;color:black}
-  .btn-mine{background:linear-gradient(90deg,#FFD700,#00FF66);color:black;font-size:20px;padding:18px}
-  .btn-unstake{background:#333;color:white}
-  input{width:100%;padding:14px;border-radius:10px;border:1px solid #444;background:#0a0a1a;color:white;font-size:16px;margin-top:10px}
-  .status{text-align:center;padding:10px;background:#222;border-radius:10px;margin:10px 0;font-size:14px}
+body{margin:0;font-family:Arial,sans-serif;background:#0a0f1e;color:#fff;text-align:center}
+header{padding:20px}
+.logo{width:90px;height:90px;border-radius:50%;object-fit:cover}
+h1{margin:10px 0 5px;font-size:32px}
+p{color:#aaa}
+.card{background:#111a33;border:1px solid #222;border-radius:16px;padding:20px;margin:15px auto;max-width:420px;text-align:left}
+.card h3{margin:0 0 10px}
+.big{font-size:28px;font-weight:bold}
+button{width:100%;padding:14px;border:0;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px}
+.btn-connect{background:#facc15;color:#000}
+.btn-stake{background:#22c55e;color:#fff}
+.btn-claim{background:#3b82f6;color:#fff}
+.btn-mine{background:#a855f7;color:#fff}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0a0f1e;color:#fff;box-sizing:border-box;margin-top:10px}
+.small{font-size:12px;color:#888;margin-top:8px}
 </style>
 </head>
 <body>
-<div class="container">
-  <img src="IMG-20261222-WA0053.jpg" style="width:120px;display:block;margin:0 auto 10px;border-radius:50%">
- <h1>BOVIKA</h1>
-  <p class="sub">⛏️ MINING - Khusus Holder $BVK</p>
-  <button class="btn-connect" onclick="connect()">🔗 CONNECT WALLET</button>
-  <div class="status" id="status">Belum connect</div>
-  <div class="card">
-    <div class="row"><span>Wallet</span><b id="wallet">-</b></div>
-    <div class="row"><span>Saldo BVK</span><b id="balance">-</b></div>
-    <div class="row"><span>Stake Kamu</span><b id="staked">-</b></div>
-    <div class="row"><span>Reward / Mining</span><b id="reward">-</b></div>
-    <div class="row"><span>Total Mining Kamu</span><b id="totalMined">-</b></div>
-    <div class="row"><span>Bisa Mining?</span><b id="canMine">-</b></div>
-  </div>
-  <div class="card">
-    <h3>1. STAKE DULU (Min 1000 BVK)</h3>
-    <input id="stakeAmount" type="number" placeholder="Contoh: 1000">
-    <button class="btn-stake" onclick="doStake()">STAKE & BUKA MINING</button>
-    <button class="btn-unstake" onclick="doUnstake()">UNSTAKE - Ambil Modal</button>
-  </div>
-  <div class="card">
-    <h3>2. MINING</h3>
-    <button class="btn-mine" onclick="doMine()">⛏️ MINE SEKARANG</button>
-    <p style="font-size:12px;color:#aaa;text-align:center;margin-top:10px">Stake 1000 = 5 BVK | Stake 10000 = 50 BVK | Max 100 BVK / mining<br>Cooldown 1 Jam | Max 10x Sehari</p>
-  </div>
-  <p style="text-align:center;color:#555;font-size:12px;margin-top:20px">Built by JALERO - BOVIKA<br>Network: Polygon | Token: BVK</p>
-</div>
-<script>
-const TOKEN_ADDRESS = "0xF332406ad3641b2582CFcf5c4EF14477a073a42e";
-const MINING_ADDRESS = "0x...";
-const TOKEN_ABI = ["function balanceOf(address) view returns (uint256)","function approve(address,uint256) returns (bool)"];
-const MINING_ABI = ["function stake(uint256) external","function unstake() external","function mine() external","function staked(address) view returns (uint256)","function totalMinedByUser(address) view returns (uint256)","function getMiningReward(address) view returns (uint256)","function canMine(address) view returns (bool)"];
-let provider, signer, user, token, mining;
-async function connect(){
-  const eth = window.ethereum?.providers?.find(p=>p.isMetaMask||p.isTrust||p.isCoinbaseWallet||p.isOKXWallet) || window.ethereum;
-  if(!eth){ alert("Buka website ini dari dalam aplikasi wallet kamu (Trust Wallet / MetaMask / OKX / Bitget) - pakai browser di dalam aplikasi itu, lalu klik Connect lagi."); return; }
-  provider = new ethers.BrowserProvider(eth);     try{ await eth.request({method:'wallet_switchEthereumChain', params:[{chainId:'0x89'}]}); }catch(e){ if(e.code===4902){ await eth.request({method:'wallet_addEthereumChain', params:[{chainId:'0x89', chainName:'Polygon', nativeCurrency:{name:'POL', symbol:'POL', decimals:18}, rpcUrls:['https://polygon-rpc.com'], blockExplorerUrls:['https://polygon
-  await provider.send("eth_requestAccounts", []);
-  signer = await provider.getSigner();
-  user = await signer.getAddress();
-  token = new ethers.Contract(TOKEN_ADDRESS, TOKEN_ABI, signer);
-  mining = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer);
-  document.getElementById("status").innerText = "✅ Connect: " + user.slice(0,6)+"..."+user.slice(-4);
-  document.getElementById("wallet").innerText = user.slice(0,6)+"..."+user.slice(-4);
-  refresh();
-}
-async function refresh(){
-  if(!user) return;
-  const bal = await token.balanceOf(user);
-let st=0n, rw=0n, tm=0n, can=false;
-if(MINING_ADDRESS && !MINING_ADDRESS.includes("...")){
-  st = await mining.staked(user);
-  rw = await mining.getMiningReward(user);
-  tm = await mining.totalMinedByUser(user);
-  can = await mining.canMine(user);
-}
-  document.getElementById("balance").innerText = (Number(bal)/1e18).toLocaleString() + " BVK";
-  document.getElementById("staked").innerText = (Number(st)/1e18).toLocaleString() + " BVK";
-  document.getElementById("reward").innerText = (Number(rw)/1e18) + " BVK";
-  document.getElementById("totalMined").innerText = (Number(tm)/1e18).toLocaleString() + " BVK";
-  document.getElementById("canMine").innerText = can ? "✅ BISA" : "❌ BELUM";
-}
-async function doStake(){
-  const amt = document.getElementById("stakeAmount").value;
-  if(!amt || amt < 1000) return alert("Minimal 1000 BVK!");
-  const val = ethers.parseUnits(amt, 18);
-  let tx = await token.approve(MINING_ADDRESS, val); await tx.wait();
-  tx = await mining.stake(val); await tx.wait();
-  alert("✅ Stake berhasil!"); refresh();
-}
-async function doMine(){
-  try{ let tx = await mining.mine(); await tx.wait(); alert("⛏️ MINING BERHASIL!"); refresh(); }
-  catch(e){ alert("Gagal: " + (e.reason || e.message)); }
-}
-async function doUnstake(){
-  if(!confirm("Yakin unstake?")) return;
-  let tx = await mining.unstake(); await tx.wait();
-  alert("✅ Unstake berhasil!"); refresh();
-}
-</script>
-</body>
-</html>
+<header>
+<img class="logo" src="logo

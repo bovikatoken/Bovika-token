@@ -1,4 +1,4 @@
-# 🦆 BOVIKA TOKEN - $BVK
+ BOVIKA TOKEN - $BVK
 
 **BOVI - Bebek Sultan BOVIKA**
 Built by JALERO | BIGCASH

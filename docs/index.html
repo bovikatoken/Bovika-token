@@ -59,8 +59,9 @@ const TOKEN_ABI = ["function balanceOf(address) view returns (uint256)","functio
 const MINING_ABI = ["function stake(uint256) external","function unstake() external","function mine() external","function staked(address) view returns (uint256)","function totalMinedByUser(address) view returns (uint256)","function getMiningReward(address) view returns (uint256)","function canMine(address) view returns (bool)"];
 let provider, signer, user, token, mining;
 async function connect(){
-  if(!window.ethereum) return alert("Install MetaMask dulu!");
-  provider = new ethers.BrowserProvider(window.ethereum);
+  const eth = window.ethereum?.providers?.find(p=>p.isMetaMask||p.isTrust||p.isCoinbaseWallet||p.isOKXWallet) || window.ethereum;
+  if(!eth){ alert("Buka website ini dari dalam aplikasi wallet kamu (Trust Wallet / MetaMask / OKX / Bitget) - pakai browser di dalam aplikasi itu, lalu klik Connect lagi."); return; }
+  provider = new ethers.BrowserProvider(eth);
   await provider.send("eth_requestAccounts", []);
   signer = await provider.getSigner();
   user = await signer.getAddress();

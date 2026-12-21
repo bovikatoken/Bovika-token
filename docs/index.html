@@ -61,7 +61,7 @@ let provider, signer, user, token, mining;
 async function connect(){
   const eth = window.ethereum?.providers?.find(p=>p.isMetaMask||p.isTrust||p.isCoinbaseWallet||p.isOKXWallet) || window.ethereum;
   if(!eth){ alert("Buka website ini dari dalam aplikasi wallet kamu (Trust Wallet / MetaMask / OKX / Bitget) - pakai browser di dalam aplikasi itu, lalu klik Connect lagi."); return; }
-  provider = new ethers.BrowserProvider(eth);
+  provider = new ethers.BrowserProvider(eth);     try{ await eth.request({method:'wallet_switchEthereumChain', params:[{chainId:'0x89'}]}); }catch(e){ if(e.code===4902){ await eth.request({method:'wallet_addEthereumChain', params:[{chainId:'0x89', chainName:'Polygon', nativeCurrency:{name:'POL', symbol:'POL', decimals:18}, rpcUrls:['https://polygon-rpc.com'], blockExplorerUrls:['https://polygon
   await provider.send("eth_requestAccounts", []);
   signer = await provider.getSigner();
   user = await signer.getAddress();

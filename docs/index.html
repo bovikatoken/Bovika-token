@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -27,4 +26,112 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;backgroun
 </head>
 <body>
 <header>
-<img class="logo" src="logo
+<img class="logo" src="logo.png" onerror="this.src='https://bovikatoken.github.io/logo.png'">
+<h1>BOVIKA 🦆</h1>
+<p>Mine BVK • Stake • Claim • Polygon</p>
+</header>
+
+<div class="card">
+<h3>Wallet</h3>
+<div id="addr">Belum connect</div>
+<button class="btn-connect" onclick="connect()">CONNECT WALLET</button>
+<div class="small">Buka website ini dari browser di dalam aplikasi wallet (TokenPocket / MetaMask / Trust / OKX). Pastikan jaringan di wallet sudah <b>Polygon</b>.</div>
+</div>
+
+<div class="card">
+<h3>Saldo BVK</h3>
+<div class="big" id="bal">-</div>
+<div style="margin-top:12px">Stake: <span id="st">-</span></div>
+<div>Reward: <span id="rw">-</span></div>
+<div>Total Mined: <span id="tm">-</span></div>
+<div>Bisa Mining? <span id="can">-</span></div>
+<button onclick="refresh()">Refresh</button>
+</div>
+
+<div class="card">
+<h3>Stake BVK</h3>
+<input id="stakeAmt" placeholder="Jumlah BVK">
+<button class="btn-stake" onclick="doStake()">Stake</button>
+</div>
+
+<div class="card">
+<h3>Claim Reward</h3>
+<button class="btn-claim" onclick="doClaim()">Claim</button>
+</div>
+
+<div class="card">
+<h3>Mining</h3>
+<button class="btn-mine" onclick="doMine()">MINE SEKARANG</button>
+<div class="small" id="mineInfo">Mining belum di-deploy, fitur ini akan aktif setelah kontrak mining di-deploy.</div>
+</div>
+
+<script>
+const TOKEN_ADDRESS = "0xF332406ad3641b2582CFcf5c4EF14477a073a42e";
+const MINING_ADDRESS = "0x...";
+const TOKEN_ABI = ["function balanceOf(address) view returns (uint256)","function approve(address,uint256) returns (bool)","function transfer(address,uint256) returns (bool)","function decimals() view returns (uint8)"];
+const MINING_ABI = ["function staked(address) view returns (uint256)","function getMiningReward(address) view returns (uint256)","function totalMinedByUser(address) view returns (uint256)","function canMine(address) view returns (bool)","function stake(uint256)","function claim()","function mine()"];
+
+let provider, signer, token, mining, user;
+
+async function connect(){
+  const eth = window.ethereum?.providers?.find(p=>p.isMetaMask||p.isTrust||p.isCoinbaseWallet||p.isOKXWallet) || window.ethereum || window.tokenpocket;
+  if(!eth){ alert("Buka website ini dari dalam aplikasi wallet kamu (TokenPocket / MetaMask / Trust / OKX / Bitget) - pakai browser di dalam aplikasi itu."); return; }
+  provider = new ethers.BrowserProvider(eth);
+  await provider.send("eth_requestAccounts", []);
+  signer = await provider.getSigner();
+  user = await signer.getAddress();
+  token = new ethers.Contract(TOKEN_ADDRESS, TOKEN_ABI, provider);
+  if(MINING_ADDRESS && !MINING_ADDRESS.includes("...")){
+    mining = new ethers.Contract(MINING_ADDRESS, MINING_ABI, provider);
+  }
+  document.getElementById('addr').textContent = "✅ Connect: " + user.slice(0,6) + "..." + user.slice(-4);
+  await refresh();
+}
+
+async function refresh(){
+  if(!token || !user) return;
+  try{
+    const bal = await token.balanceOf(user);
+    let st=0n, rw=0n, tm=0n, can=false;
+    if(mining){
+      st = await mining.staked(user);
+      rw = await mining.getMiningReward(user);
+      tm = await mining.totalMinedByUser(user);
+      can = await mining.canMine(user);
+    }
+    document.getElementById('bal').textContent = Number(ethers.formatUnits(bal,18)).toLocaleString('en-US',{maximumFractionDigits:2}) + " BVK";
+    document.getElementById('st').textContent = Number(ethers.formatUnits(st,18)).toLocaleString('en-US',{maximumFractionDigits:2});
+    document.getElementById('rw').textContent = Number(ethers.formatUnits(rw,18)).toLocaleString('en-US',{maximumFractionDigits:2});
+    document.getElementById('tm').textContent = Number(ethers.formatUnits(tm,18)).toLocaleString('en-US',{maximumFractionDigits:2});
+    document.getElementById('can').textContent = mining ? (can ? "YA" : "BELUM") : "BELUM (Mining belum di-deploy)";
+  }catch(e){ alert("Gagal baca saldo: pastikan wallet di jaringan Polygon. " + e.message); }
+}
+
+async function doStake(){
+  if(!mining) return alert("Mining belum di-deploy, Stake belum bisa.");
+  const amt = document.getElementById('stakeAmt').value;
+  if(!amt) return alert("Isi jumlah dulu");
+  const v = ethers.parseUnits(amt,18);
+  const t = new ethers.Contract(TOKEN_ADDRESS, TOKEN_ABI, signer);
+  const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer);
+  await (await t.approve(MINING_ADDRESS, v)).wait();
+  await (await m.stake(v)).wait();
+  alert("Stake berhasil!"); await refresh();
+}
+
+async function doClaim(){
+  if(!mining) return alert("Mining belum di-deploy, Claim belum bisa.");
+  const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer);
+  await (await m.claim()).wait();
+  alert("Claim berhasil!"); await refresh();
+}
+
+async function doMine(){
+  if(!mining) return alert("Mining belum di-deploy, tunggu deploy dulu.");
+  const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer);
+  await (await m.mine()).wait();
+  alert("Mining berhasil!"); await refresh();
+}
+</script>
+</body>
+</html>

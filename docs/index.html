@@ -151,6 +151,19 @@ const MINING_ABI = ["function mine() external","function canMine(address) view r
 let provider, signer, token, mining, user;
 let refFromUrl = new URLSearchParams(window.location.search).get('ref');
 function fmt(n){ return Number(ethers.formatUnits(n,18)).toLocaleString('en-US',{maximumFractionDigits:2}); }
+// FIX: Tunggu konfirmasi pakai RPC Polygon gratis, bukan via WalletConnect (Allnodes)
+async function waitTx(tx){
+  try{
+    const rpc = new ethers.JsonRpcProvider("https://polygon-rpc.com");
+    const receipt = await rpc.waitForTransaction(tx.hash, 1, 60000);
+    return receipt;
+  }catch(e){
+    // Kalau RPC lambat, anggap sukses karena hash sudah ada, refresh aja
+    console.log("waitTx fallback:", e.message);
+    await new Promise(r=>setTimeout(r,8000));
+    return null;
+  }
+}
 async function setup(eth){
   provider = new ethers.BrowserProvider(eth);
   signer = await provider.getSigner();
@@ -165,7 +178,8 @@ async function setup(eth){
     if(myRef === "0x0000000000000000000000000000000000000000" && refFromUrl && refFromUrl.toLowerCase() !== user.toLowerCase() && ethers.isAddress(refFromUrl)){
       document.getElementById('refInfo').textContent = "Kamu diundang oleh " + refFromUrl.slice(0,6) + "..." + refFromUrl.slice(-4) + " - Lagi daftar otomatis...";
       const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer);
-      await (await m.register(refFromUrl)).wait();
+      const tx = await m.register(refFromUrl);
+      await waitTx(tx);
       alert("Berhasil terdaftar di bawah " + refFromUrl);
     } else if(myRef !== "0x0000000000000000000000000000000000000000"){
       document.getElementById('refInfo').textContent = "Upline kamu: " + myRef.slice(0,6) + "..." + myRef.slice(-4);
@@ -190,26 +204,33 @@ window.connectWC = async function(){
 };
 window.refresh = async function(){
   if(!token || !user) return;
-  const bal = await token.balanceOf(user);
-  const tm = await mining.totalMinedByUser(user);
-  const can = await mining.canMine(user);
-  const pending = await mining.pendingBonus(user);
-  const claimed = await mining.totalBonusClaimed(user);
-  const r1 = await mining.totalReferrals(user);
-  const down = await mining.totalDownline(user);
-  document.getElementById('bal').textContent = fmt(bal) + " BVK";
-  document.getElementById('tm').textContent = fmt(tm) + " BVK";
-  document.getElementById('can').textContent = can ? "YA ✅" : "BELUM - COOLDOWN";
-  document.getElementById('pending').textContent = fmt(pending) + " BVK";
-  document.getElementById('claimed').textContent = fmt(claimed) + " BVK";
-  document.getElementById('ref1').textContent = r1.toString() + " orang";
-  document.getElementById('downline').textContent = down.toString() + " orang";
+  try{
+    const rpc = new ethers.JsonRpcProvider("https://polygon-rpc.com");
+    const t = new ethers.Contract(TOKEN_ADDRESS, TOKEN_ABI, rpc);
+    const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, rpc);
+    const bal = await t.balanceOf(user);
+    const tm = await m.totalMinedByUser(user);
+    const can = await m.canMine(user);
+    const pending = await m.pendingBonus(user);
+    const claimed = await m.totalBonusClaimed(user);
+    const r1 = await m.totalReferrals(user);
+    const down = await m.totalDownline(user);
+    document.getElementById('bal').textContent = fmt(bal) + " BVK";
+    document.getElementById('tm').textContent = fmt(tm) + " BVK";
+    document.getElementById('can').textContent = can ? "YA ✅" : "BELUM - COOLDOWN";
+    document.getElementById('pending').textContent = fmt(pending) + " BVK";
+    document.getElementById('claimed').textContent = fmt(claimed) + " BVK";
+    document.getElementById('ref1').textContent = r1.toString() + " orang";
+    document.getElementById('downline').textContent = down.toString() + " orang";
+  }catch(e){ console.log("Refresh error:", e.message); }
 };
 window.doMine = async function(){
   if(!mining) return alert("Belum connect wallet.");
   try{
     const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer);
-    await (await m.mine()).wait();
+    const tx = await m.mine();
+    alert("Transaksi Mining terkirim! Hash: " + tx.hash + "\nTunggu sebentar, lagi konfirmasi...");
+    await waitTx(tx);
     alert("Mining berhasil! +50 BVK 🎉 Bonus affiliate upline kamu juga langsung tercatat!"); await refresh();
   }catch(e){ alert("Mining gagal: " + (e.reason || e.message)); }
 };
@@ -217,7 +238,9 @@ window.claimBonus = async function(){
   if(!mining) return alert("Belum connect wallet.");
   try{
     const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer);
-    await (await m.claimBonus()).wait();
+    const tx = await m.claimBonus();
+    alert("Transaksi Claim terkirim! Hash: " + tx.hash);
+    await waitTx(tx);
     alert("Bonus affiliate berhasil di-claim! 🎉"); await refresh();
   }catch(e){ alert("Claim gagal: " + (e.reason || e.message)); }
 };

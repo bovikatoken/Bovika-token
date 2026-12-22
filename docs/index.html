@@ -92,13 +92,11 @@ async function refresh(){
   if(!token || !user) return;
   try{
     const bal = await token.balanceOf(user);
-    let st=0n, rw=0n, tm=0n, can=false;
-    if(mining){
-      st = await mining.staked(user);
-      rw = await mining.getMiningReward(user);
-      tm = await mining.totalMinedByUser(user);
-      can = await mining.canMine(user);
-    }
+    let st=0n, rw=50000000000000000000n, tm=0n, can=false;
+if(mining){
+  tm = await mining.totalMinedByUser(user);
+  can = await mining.canMine(user);
+}
     document.getElementById('bal').textContent = Number(ethers.formatUnits(bal,18)).toLocaleString('en-US',{maximumFractionDigits:2}) + " BVK";
     document.getElementById('st').textContent = Number(ethers.formatUnits(st,18)).toLocaleString('en-US',{maximumFractionDigits:2});
     document.getElementById('rw').textContent = Number(ethers.formatUnits(rw,18)).toLocaleString('en-US',{maximumFractionDigits:2});

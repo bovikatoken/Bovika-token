@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"> 
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,69 +7,83 @@
 <link rel="icon" href="https://bovikatoken.github.io/logo.png">
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js"></script>
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#0a0f1e;color:#fff;text-align:center}
-header{padding:20px}
-.logo{width:90px;height:90px;border-radius:50%;object-fit:cover}
-h1{margin:10px 0 5px;font-size:32px}
-p{color:#aaa}
-.card{background:#111a33;border:1px solid #222;border-radius:16px;padding:20px;margin:15px auto;max-width:420px;text-align:left}
-.card h3{margin:0 0 10px}
-.big{font-size:28px;font-weight:bold}
-button{width:100%;padding:14px;border:0;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px}
-.btn-connect{background:#facc15;color:#000}
-.btn-mine{background:#a855f7;color:#fff}
-.small{font-size:12px;color:#888;margin-top:8px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:radial-gradient(600px 300px at 50% -50px,#1e2a5a,transparent),#070b1a;color:#fff;text-align:center;padding-bottom:30px}
+header{padding:28px 16px 5px}
+.logo-wrap{width:130px;height:130px;margin:0 auto;border-radius:50%;padding:4px;background:linear-gradient(135deg,#facc15,#a855f7,#22c55e);box-shadow:0 0 40px rgba(168,85,247,.6)}
+.logo{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff;display:block}
+h1{margin:14px 0 4px;font-size:36px;letter-spacing:2px}
+h1 span{color:#facc15}
+p.sub{color:#9aa3c7;margin:0;font-size:14px}
+.badge{display:inline-block;margin-top:12px;background:#1a2342;border:1px solid #2a3560;padding:6px 14px;border-radius:20px;font-size:12px;color:#a5f3fc}
+.card{background:linear-gradient(180deg,#141d3d,#0f1530);border:1px solid #26305c;border-radius:20px;padding:20px;margin:16px auto;max-width:430px;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.card h3{margin:0 0 10px;font-size:17px}
+.big{font-size:32px;font-weight:900;color:#facc15;line-height:1.1}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #26305c;font-size:15px}
+.row:last-child{border:0}
+.row b{color:#fff}
+.green{color:#4ade80;font-weight:bold}
+button{width:100%;padding:15px;border:0;border-radius:14px;font-weight:900;font-size:16px;cursor:pointer;margin-top:12px}
+.btn-connect{background:#facc15;color:#000;box-shadow:0 6px 20px rgba(250,204,21,.35)}
+.btn-mine{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font-size:18px;box-shadow:0 6px 20px rgba(168,85,247,.45);padding:17px}
+.btn-refresh{background:#fff;color:#000}
+.small{font-size:12px;color:#8b93b8;margin-top:10px;line-height:1.5;text-align:center}
+.addr{font-size:13px;background:#0a0f1e;padding:10px;border-radius:10px;word-break:break-all;color:#a5f3fc}
+.footer{font-size:11px;color:#666;margin-top:20px}
 </style>
 </head>
 <body>
 <header>
-<img class="logo" src="logo.png" onerror="this.src='https://bovikatoken.github.io/logo.png'">
-<h1>BOVIKA 🦆</h1>
-<p>Mine BVK • Polygon</p>
+<div class="logo-wrap"><img class="logo" src="logo.png" onerror="this.src='https://bovikatoken.github.io/logo.png'"></div>
+<h1>BOVIKA <span>🦆</span></h1>
+<p class="sub">Mine BVK • Polygon Network</p>
+<div class="badge">🔥 50 BVK / Mining • Tanpa Stake</div>
 </header>
 
 <div class="card">
-<h3>Wallet</h3>
-<div id="addr">Belum connect</div>
+<h3>👛 Wallet</h3>
+<div class="addr" id="addr">Belum connect</div>
 <button class="btn-connect" onclick="connect()">CONNECT WALLET</button>
-<div class="small">Buka website ini dari browser di dalam aplikasi wallet (TokenPocket / MetaMask / Trust / OKX). Pastikan jaringan di wallet sudah <b>Polygon</b>.</div>
+<div class="small">Buka dari browser di dalam wallet (TokenPocket / MetaMask / Trust / OKX). Jaringan harus <b>Polygon</b>.</div>
 </div>
 
 <div class="card">
-<h3>Saldo BVK</h3>
+<h3>💰 Saldo BVK</h3>
 <div class="big" id="bal">-</div>
-<div>Reward per Mining: <span id="rw">-</span></div>
-<div>Total Mined: <span id="tm">-</span></div>
-<div>Bisa Mining? <span id="can">-</span></div>
-<button onclick="refresh()">Refresh</button>
+<div style="margin-top:14px">
+<div class="row"><span>Reward / Mining</span><b>50 BVK</b></div>
+<div class="row"><span>Total Mined Kamu</span><b id="tm">-</b></div>
+<div class="row"><span>Bisa Mining?</span><b id="can" class="green">-</b></div>
+</div>
+<button class="btn-refresh" onclick="refresh()">↻ Refresh</button>
 </div>
 
-<div class="card">
-<h3>Mining</h3>
-<button class="btn-mine" onclick="doMine()">MINE SEKARANG</button>
-<div class="small" id="mineInfo">Mining 50 BVK per klik. Bisa mining lagi setelah cooldown habis.</div>
+<div class="card" style="text-align:center">
+<h3 style="text-align:left">⛏️ Mining</h3>
+<button class="btn-mine" onclick="doMine()">⛏️ MINE SEKARANG +50 BVK</button>
+<div class="small" id="mineInfo">Klik Mine, konfirmasi di wallet, saldo langsung nambah.</div>
 </div>
+
+<div class="footer">BOVIKA Token • Powered by Polygon</div>
 
 <script>
 const TOKEN_ADDRESS = "0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89";
 const MINING_ADDRESS = "0xd07d80C6725268ed6738Defc7F409d170f6335EC";
-const TOKEN_ABI = ["function balanceOf(address) view returns (uint256)","function approve(address,uint256) returns (bool)","function transfer(address,uint256) returns (bool)","function decimals() view returns (uint8)"];
-const MINING_ABI = ["function mine() external", "function canMine(address) external view returns (bool)", "function nextMineTime(address) external view returns (uint256)", "function totalMinedByUser(address) external view returns (uint256)"];
+const TOKEN_ABI = ["function balanceOf(address) view returns (uint256)"];
+const MINING_ABI = ["function mine() external","function canMine(address) view returns (bool)","function totalMinedByUser(address) view returns (uint256)"];
 
 let provider, signer, token, mining, user;
 
 async function connect(){
   const eth = window.ethereum?.providers?.find(p=>p.isMetaMask||p.isTrust||p.isCoinbaseWallet||p.isOKXWallet) || window.ethereum || window.tokenpocket;
-  if(!eth){ alert("Buka website ini dari dalam aplikasi wallet kamu (TokenPocket / MetaMask / Trust / OKX / Bitget) - pakai browser di dalam aplikasi itu."); return; }
+  if(!eth){ alert("Buka website ini dari dalam aplikasi wallet kamu."); return; }
   provider = new ethers.BrowserProvider(eth);
   await provider.send("eth_requestAccounts", []);
   signer = await provider.getSigner();
   user = await signer.getAddress();
   token = new ethers.Contract(TOKEN_ADDRESS, TOKEN_ABI, provider);
-  if(MINING_ADDRESS && !MINING_ADDRESS.includes("...")){
-    mining = new ethers.Contract(MINING_ADDRESS, MINING_ABI, provider);
-  }
-  document.getElementById('addr').textContent = "✅ Connect: " + user.slice(0,6) + "..." + user.slice(-4);
+  mining = new ethers.Contract(MINING_ADDRESS, MINING_ABI, provider);
+  document.getElementById('addr').textContent = "✅ " + user.slice(0,6) + "..." + user.slice(-4);
   await refresh();
 }
 
@@ -77,26 +91,8 @@ async function refresh(){
   if(!token || !user) return;
   try{
     const bal = await token.balanceOf(user);
-    let rw=50000000000000000000n, tm=0n, can=false;
-    if(mining){
-      tm = await mining.totalMinedByUser(user);
-      can = await mining.canMine(user);
-    }
-    document.getElementById('bal').textContent = Number(ethers.formatUnits(bal,18)).toLocaleString('en-US',{maximumFractionDigits:2}) + " BVK";
-    document.getElementById('rw').textContent = Number(ethers.formatUnits(rw,18)).toLocaleString('en-US',{maximumFractionDigits:2});
-    document.getElementById('tm').textContent = Number(ethers.formatUnits(tm,18)).toLocaleString('en-US',{maximumFractionDigits:2});
-    document.getElementById('can').textContent = mining ? (can ? "YA" : "BELUM") : "BELUM (Mining belum di-deploy)";
-  }catch(e){ alert("Gagal baca saldo: pastikan wallet di jaringan Polygon. " + e.message); }
-}
-
-async function doMine(){
-  if(!mining) return alert("Mining belum di-deploy, tunggu deploy dulu.");
-  try{
-    const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer);
-    await (await m.mine()).wait();
-    alert("Mining berhasil! +50 BVK"); await refresh();
-  }catch(e){ alert("Mining gagal: " + (e.reason || e.message)); }
-}
-</script>
-</body>
-</html>
+    const tm = await mining.totalMinedByUser(user);
+    const can = await mining.canMine(user);
+    document.getElementById('bal').textContent = Number(ethers.formatUnits(bal,18)).toLocaleString('en-US',{maximumFractionDigits:0}) + " BVK";
+    document.getElementById('tm').textContent = Number(ethers.formatUnits(tm,18)).toLocaleString('en-US',{maximumFractionDigits:0}) + " BVK";
+    document.getElementById('can').textContent = can

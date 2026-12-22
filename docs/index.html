@@ -11,37 +11,43 @@
 </script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:radial-gradient(600px 300px at 50% -50px,#1e2a5a,transparent),#070b1a;color:#fff;text-align:center;padding-bottom:30px}
-.topbar{background:#0a0f1e;border-bottom:1px solid #26305c;padding:10px 8px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:99}
-.soc{display:flex;align-items:center;gap:5px;background:#1a2342;border:1px solid #2a3560;color:#fff;text-decoration:none;padding:8px 12px;border-radius:20px;font-size:13px;font-weight:700}
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(180deg,#ff0000,#ff7f00,#ffff00,#00ff00,#0000ff,#8b00ff,#ff00ff,#070b1a);background-attachment:fixed;color:#fff;text-align:center;padding-bottom:30px}
+body::before{content:"";position:fixed;inset:0;background:rgba(7,11,26,.82);z-index:-1}
+/* TULISAN PELANGI */
+.rainbow-text{background:linear-gradient(90deg,#ff0000,#ff7f00,#ffff00,#00ff00,#00ffff,#ff00ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:900}
+.topbar{background:rgba(10,15,30,.95);border-bottom:3px solid #ff00ff;padding:10px 8px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:99}
+/* TOMBOL SOSMED HIJAU */
+.soc{display:flex;align-items:center;gap:5px;background:linear-gradient(90deg,#22c55e,#16a34a,#4ade80);border:2px solid #fff;color:#fff;text-decoration:none;padding:9px 13px;border-radius:20px;font-size:13px;font-weight:900;box-shadow:0 3px 10px rgba(34,197,94,.6)}
 .soc span{font-size:15px}
 header{padding:20px 16px 5px}
-.logo-wrap{width:120px;height:120px;margin:0 auto;border-radius:20px;box-shadow:0 0 20px rgba(168,85,247,.5)}
-.logo{width:100%;height:100%;border-radius:20px;object-fit:cover;display:block}
-p.sub{color:#9aa3c7;margin:0;font-size:14px}
-.badge{display:inline-block;margin-top:12px;background:#1a2342;border:1px solid #2a3560;padding:6px 14px;border-radius:20px;font-size:12px;color:#a5f3fc}
-.card{background:linear-gradient(180deg,#141d3d,#0f1530);border:1px solid #26305c;border-radius:20px;padding:20px;margin:16px auto;max-width:430px;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.card h3{margin:0 0 10px;font-size:17px}
-.big{font-size:32px;font-weight:900;color:#facc15}
-.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #26305c;font-size:15px}
-button{width:100%;padding:15px;border:0;border-radius:14px;font-weight:900;font-size:16px;cursor:pointer;margin-top:12px}
-.btn-connect{background:#facc15;color:#000}
-.btn-wc{background:#3b82f6;color:#fff}
-.btn-mine{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font-size:18px;padding:17px}
-.btn-refresh{background:#fff;color:#000}
-.btn-claim{background:linear-gradient(90deg,#22c55e,#16a34a);color:#fff}
-.btn-copy{background:#1a2342;color:#a5f3fc;border:1px solid #2a3560;padding:10px;font-size:13px;margin-top:8px}
-.small{font-size:12px;color:#8b93b8;margin-top:10px;line-height:1.5;text-align:center}
-.addr{font-size:13px;background:#0a0f1e;padding:10px;border-radius:10px;word-break:break-all;color:#a5f3fc}
-.bar{height:12px;background:#0a0f1e;border-radius:10px;overflow:hidden;margin:6px 0 14px}
+.logo-wrap{width:130px;height:130px;margin:0 auto;border-radius:20px;box-shadow:0 0 25px rgba(255,0,255,.7);border:4px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#ff0000,#ff7f00,#ffff00,#00ff00,#0000ff,#8b00ff) border-box}
+.logo{width:100%;height:100%;border-radius:16px;object-fit:cover;display:block}
+p.sub{color:#fff;margin:0;font-size:14px;font-weight:700}
+.badge{display:inline-block;margin-top:12px;background:linear-gradient(90deg,#ff0000,#ff7f00,#ffff00,#00ff00,#0000ff,#8b00ff);padding:7px 15px;border-radius:20px;font-size:12px;color:#fff;font-weight:900;border:2px solid #fff}
+.card{background:linear-gradient(180deg,rgba(20,29,61,.95),rgba(15,21,48,.95));border:3px solid transparent;background-clip:padding-box;border-image:linear-gradient(90deg,#ff0000,#ff7f00,#ffff00,#00ff00,#0000ff,#8b00ff) 1;border-radius:20px;padding:20px;margin:16px auto;max-width:430px;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.card h3{margin:0 0 10px;font-size:17px;background:linear-gradient(90deg,#ff0000,#ff7f00,#ffff00,#00ff00,#00ffff,#ff00ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.big{font-size:32px;font-weight:900;background:linear-gradient(90deg,#ffff00,#00ff00,#00ffff,#ff00ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #ff00ff;font-size:15px}
+.row b{color:#ffff00}
+button{width:100%;padding:15px;border:0;border-radius:14px;font-weight:900;font-size:16px;cursor:pointer;margin-top:12px;border:2px solid #fff}
+.btn-connect{background:linear-gradient(90deg,#ff0000,#ff7f00,#ffff00);color:#000}
+.btn-wc{background:linear-gradient(90deg,#00ff00,#00ffff,#0000ff);color:#fff}
+.btn-mine{background:linear-gradient(90deg,#ff0000,#ff00ff,#8b00ff,#0000ff);color:#fff;font-size:18px;padding:17px}
+.btn-refresh{background:linear-gradient(90deg,#ffff00,#00ff00,#00ffff);color:#000}
+.btn-claim{background:linear-gradient(90deg,#00ff00,#ffff00,#ff7f00);color:#000}
+.btn-copy{background:linear-gradient(90deg,#8b00ff,#ff00ff,#ff0000);color:#fff;padding:10px;font-size:13px;margin-top:8px}
+.small{font-size:12px;color:#e0e0e0;margin-top:10px;line-height:1.5;text-align:center}
+.addr{font-size:13px;background:#0a0f1e;padding:10px;border-radius:10px;word-break:break-all;color:#00ffff;border:1px solid #ff00ff}
+.bar{height:14px;background:#0a0f1e;border-radius:10px;overflow:hidden;margin:6px 0 14px;border:1px solid #fff}
 .bar i{display:block;height:100%}
-.pill{display:inline-block;background:#1a2342;border:1px solid #2a3560;padding:5px 10px;border-radius:20px;font-size:12px;margin:3px;color:#a5f3fc}
-.ca-box{background:#0a0f1e;padding:12px;border-radius:12px;word-break:break-all;font-size:13px;color:#facc15;margin-top:6px}
-h2{font-size:22px;margin:28px 0 0}
+.pill{display:inline-block;background:linear-gradient(90deg,#ff0000,#ff7f00,#ffff00,#00ff00,#0000ff);padding:5px 10px;border-radius:20px;font-size:12px;margin:3px;color:#fff;font-weight:700;border:1px solid #fff}
+.ca-box{background:#0a0f1e;padding:12px;border-radius:12px;word-break:break-all;font-size:13px;color:#ffff00;margin-top:6px;border:1px solid #00ff00}
+h2{font-size:24px;margin:28px 0 0;background:linear-gradient(90deg,#ff0000,#ff7f00,#ffff00,#00ff00,#00ffff,#ff00ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .center{text-align:center}
 table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
-td,th{padding:8px;border-bottom:1px dashed #26305c;text-align:left}
-.down-item{background:#0a0f1e;border:1px solid #26305c;border-radius:12px;padding:10px;margin-top:8px;font-size:13px}
+td,th{padding:8px;border-bottom:1px dashed #ff00ff;text-align:left}
+th{color:#ffff00}
+.down-item{background:#0a0f1e;border:2px solid #00ff00;border-radius:12px;padding:10px;margin-top:8px;font-size:13px}
 </style>
 </head>
 <body>
@@ -56,8 +62,8 @@ td,th{padding:8px;border-bottom:1px dashed #26305c;text-align:left}
 <header>
 <div class="logo-wrap"><img class="logo" src="IMG-20261222-WA0145.webp"></div>
 <p class="sub">Mine BVK • Polygon Network • Affiliate 20 Level</p>
-<div class="badge">🔥 50 BVK / Mining • Bonus Affiliate s/d 20 BVK</div>
-<div class="small">👆 Follow semua sosmed BOVIKA di atas ya!</div>
+<div class="badge">🌈 🔥 50 BVK / Mining • Bonus Affiliate s/d 20 BVK 🌈</div>
+<div class="small">🌈 Follow semua sosmed BOVIKA di atas ya! Tombol hijau = klik langsung follow! 🌈</div>
 </header>
 <div class="card">
 <h3>👛 Wallet</h3>
@@ -72,13 +78,13 @@ td,th{padding:8px;border-bottom:1px dashed #26305c;text-align:left}
 <div style="margin-top:14px">
 <div class="row"><span>Reward / Mining</span><b>50 BVK</b></div>
 <div class="row"><span>Total Mined Kamu</span><b id="tm">-</b></div>
-<div class="row"><span>Bisa Mining?</span><b id="can" style="color:#4ade80">-</b></div>
+<div class="row"><span>Bisa Mining?</span><b id="can" style="color:#00ff00">-</b></div>
 </div>
 <button class="btn-refresh" onclick="refresh()">↻ Refresh</button>
 </div>
 <div class="card" style="text-align:center">
 <h3 style="text-align:left">⛏️ Mining</h3>
-<button class="btn-mine" onclick="doMine()">⛏️ MINE SEKARANG +50 BVK</button>
+<button class="btn-mine" onclick="doMine()">🌈 ⛏️ MINE SEKARANG +50 BVK 🌈</button>
 </div>
 <div class="card">
 <h3>🤝 Affiliate 20 Level</h3>
@@ -88,7 +94,7 @@ td,th{padding:8px;border-bottom:1px dashed #26305c;text-align:left}
 <div style="margin-top:14px">
 <div class="row"><span>Referral Langsung (Level 1)</span><b id="ref1">-</b></div>
 <div class="row"><span>Total Downline (20 Level)</span><b id="downline">-</b></div>
-<div class="row"><span>Bonus Pending</span><b id="pending" style="color:#facc15">-</b></div>
+<div class="row"><span>Bonus Pending</span><b id="pending" style="color:#ffff00">-</b></div>
 <div class="row"><span>Total Bonus Sudah Di-Claim</span><b id="claimed">-</b></div>
 <div class="row"><span>Upline Kamu</span><b id="myUpline" style="font-size:12px">-</b></div>
 </div>
@@ -103,29 +109,29 @@ td,th{padding:8px;border-bottom:1px dashed #26305c;text-align:left}
 <h3 style="margin-top:18px">📋 Daftar Hasil Referral Kamu</h3>
 <div id="downList"><div class="small">Connect dulu, daftar downline akan muncul di sini.</div></div>
 <button class="btn-copy" onclick="refresh()">↻ Refresh Daftar Downline</button>
-<div class="small">Angka Referral di atas dari kontrak langsung. Daftar detail pakai getLogs, kalau RPC membatasi (401) daftar detail tidak bisa tampil, tapi angka di atas tetap valid.</div>
+<div class="small">Angka Referral di atas dari kontrak langsung.</div>
 </div>
 <h2>🦆 TOKENOMIC BOVIKA</h2>
-<p class="sub">Total Supply: <b style="color:#facc15">168.000.000 BVK</b></p>
+<p class="sub">Total Supply: <b class="rainbow-text">168.000.000 BVK</b></p>
 <div class="card">
 <h3>🥧 Alokasi Token</h3>
-<b>50% Mining - 84.000.000 BVK ⛏️</b>
-<div class="bar"><i style="width:50%;background:#facc15"></i></div>
-<b>20% Liquidity Pool - 33.600.000 BVK 💧</b>
-<div class="bar"><i style="width:20%;background:#3b82f6"></i></div>
-<b>15% Community & Affiliate - 25.200.000 BVK 🎁</b>
-<div class="bar"><i style="width:15%;background:#22c55e"></i></div>
+<b style="color:#ffff00">50% Mining - 84.000.000 BVK ⛏️</b>
+<div class="bar"><i style="width:50%;background:linear-gradient(90deg,#ff0000,#ff7f00,#ffff00)"></i></div>
+<b style="color:#00ffff">20% Liquidity Pool - 33.600.000 BVK 💧</b>
+<div class="bar"><i style="width:20%;background:linear-gradient(90deg,#00ffff,#0000ff)"></i></div>
+<b style="color:#00ff00">15% Community & Affiliate - 25.200.000 BVK 🎁</b>
+<div class="bar"><i style="width:15%;background:linear-gradient(90deg,#00ff00,#ffff00)"></i></div>
 <div class="small" style="text-align:left">Dipakai untuk Bonus Affiliate 20 Level + Airdrop. Total bonus affiliate max 40% (20 BVK) per mining teman.</div>
-<b>10% Team & Development - 16.800.000 BVK 🔒</b>
-<div class="bar"><i style="width:10%;background:#a855f7"></i></div>
-<b>5% Marketing - 8.400.000 BVK 📣</b>
-<div class="bar"><i style="width:5%;background:#ec4899"></i></div>
+<b style="color:#ff00ff">10% Team & Development - 16.800.000 BVK 🔒</b>
+<div class="bar"><i style="width:10%;background:linear-gradient(90deg,#ff00ff,#8b00ff)"></i></div>
+<b style="color:#ff7f00">5% Marketing - 8.400.000 BVK 📣</b>
+<div class="bar"><i style="width:5%;background:linear-gradient(90deg,#ff7f00,#ff0000)"></i></div>
 </div>
 <div class="card">
 <h3>📊 Data BOVIKA</h3>
 <div class="row"><span>Nama Token</span><b>BOVIKA</b></div>
 <div class="row"><span>Symbol</span><b>$BVK</b></div>
-<div class="row"><span>Network</span><b>Polygon</b></div>
+<div class="row"><span>Network</span><b>Polygon Chain</b></div>
 <div class="row"><span>Chain ID</span><b>137</b></div>
 <div class="row"><span>Total Supply</span><b>168.000.000 BVK</b></div>
 <div class="row"><span>Decimals</span><b>18</b></div>
@@ -136,7 +142,7 @@ td,th{padding:8px;border-bottom:1px dashed #26305c;text-align:left}
 <span class="pill">✅ 0% Tax</span>
 <span class="pill">✅ No Mint</span>
 <span class="pill">✅ No Burn</span>
-<span class="pill">✅ Polygon</span>
+<span class="pill">🌈 Polygon</span>
 </div>
 </div>
 <div class="card">
@@ -280,7 +286,7 @@ window.claimBonus = async function(){
 window.copyRef = async function(){
   const t = document.getElementById('myRefLink').textContent.trim();
   if(t.includes("Connect dulu")) return alert("Connect dulu!");
-  try{ await navigator.clipboard.writeText(t); alert("Link referral berhasil di-copy! Share sekarang!"); }
+  try{ await navigator.clipboard.writeText(t); alert("Link referral berhasil di-copy!"); }
   catch(e){ prompt("Copy manual:", t); }
 };
 window.copyCA = async function(id){

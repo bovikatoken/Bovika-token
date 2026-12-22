@@ -50,4 +50,63 @@ button{width:100%;padding:15px;border:0;border-radius:14px;font-weight:900;font-
 <div class="card">
 <h3>💰 Saldo BVK</h3>
 <div class="big" id="bal">-</div>
-<div style="margin
+<div style="margin-top:14px">
+<div class="row"><span>Reward / Mining</span><b>50 BVK</b></div>
+<div class="row"><span>Total Mined Kamu</span><b id="tm">-</b></div>
+<div class="row"><span>Bisa Mining?</span><b id="can" class="green">-</b></div>
+</div>
+<button class="btn-refresh" onclick="refresh()">↻ Refresh</button>
+</div>
+
+<div class="card" style="text-align:center">
+<h3 style="text-align:left">⛏️ Mining</h3>
+<button class="btn-mine" onclick="doMine()">⛏️ MINE SEKARANG +50 BVK</button>
+<div class="small" id="mineInfo">Klik Mine, konfirmasi di wallet, saldo langsung nambah.</div>
+</div>
+
+<div class="footer">BOVIKA Token • Powered by Polygon</div>
+
+<script>
+const TOKEN_ADDRESS = "0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89";
+const MINING_ADDRESS = "0xd07d80C6725268ed6738Defc7F409d170f6335EC";
+const TOKEN_ABI = ["function balanceOf(address) view returns (uint256)"];
+const MINING_ABI = ["function mine() external","function canMine(address) view returns (bool)","function totalMinedByUser(address) view returns (uint256)"];
+
+let provider, signer, token, mining, user;
+
+async function connect(){
+  const eth = window.ethereum?.providers?.find(p=>p.isMetaMask||p.isTrust||p.isCoinbaseWallet||p.isOKXWallet) || window.ethereum || window.tokenpocket;
+  if(!eth){ alert("Buka website ini dari dalam aplikasi wallet kamu."); return; }
+  provider = new ethers.BrowserProvider(eth);
+  await provider.send("eth_requestAccounts", []);
+  signer = await provider.getSigner();
+  user = await signer.getAddress();
+  token = new ethers.Contract(TOKEN_ADDRESS, TOKEN_ABI, provider);
+  mining = new ethers.Contract(MINING_ADDRESS, MINING_ABI, provider);
+  document.getElementById('addr').textContent = "✅ " + user.slice(0,6) + "..." + user.slice(-4);
+  await refresh();
+}
+
+async function refresh(){
+  if(!token || !user) return;
+  try{
+    const bal = await token.balanceOf(user);
+    const tm = await mining.totalMinedByUser(user);
+    const can = await mining.canMine(user);
+    document.getElementById('bal').textContent = Number(ethers.formatUnits(bal,18)).toLocaleString('en-US',{maximumFractionDigits:0}) + " BVK";
+    document.getElementById('tm').textContent = Number(ethers.formatUnits(tm,18)).toLocaleString('en-US',{maximumFractionDigits:0}) + " BVK";
+    document.getElementById('can').textContent = can ? "YA ✅" : "BELUM - COOLDOWN";
+  }catch(e){ alert("Gagal baca saldo: pastikan jaringan Polygon. " + e.message); }
+}
+
+async function doMine(){
+  if(!mining) return alert("Belum connect wallet.");
+  try{
+    const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer);
+    await (await m.mine()).wait();
+    alert("Mining berhasil! +50 BVK 🎉"); await refresh();
+  }catch(e){ alert("Mining gagal: " + (e.reason || e.message)); }
+}
+</script>
+</body>
+</html>

@@ -57,13 +57,14 @@ td,th{padding:8px;border-bottom:1px dashed #26305c;text-align:left}
 <div class="logo-wrap"><img class="logo" src="IMG-20261222-WA0145.webp"></div>
 <p class="sub">Mine BVK • Polygon Network • Affiliate 20 Level</p>
 <div class="badge">🔥 50 BVK / Mining • Bonus Affiliate s/d 20 BVK</div>
+<div class="small">👆 Follow semua sosmed BOVIKA di atas ya!</div>
 </header>
 <div class="card">
 <h3>👛 Wallet</h3>
 <div class="addr" id="addr">Belum connect</div>
 <button class="btn-connect" onclick="connect()">CONNECT WALLET (di dalam Wallet App)</button>
 <button class="btn-wc" onclick="connectWC()">🔗 CONNECT VIA GOOGLE CHROME</button>
-<div class="small" id="refInfo">Tidak ada referrer.</div>
+<div class="small" id="refInfo">Tidak ada referrer. Daftar via link teman untuk masuk jaringan.</div>
 </div>
 <div class="card">
 <h3>💰 Saldo BVK</h3>
@@ -92,7 +93,7 @@ td,th{padding:8px;border-bottom:1px dashed #26305c;text-align:left}
 <div class="row"><span>Upline Kamu</span><b id="myUpline" style="font-size:12px">-</b></div>
 </div>
 <button class="btn-claim" onclick="claimBonus()">💰 CLAIM BONUS AFFILIATE</button>
-<div class="small">Level 1-5 = 5% (2,5 BVK) • Level 6-10 = 2% (1 BVK) • Level 11-20 = 0,5% (0,25 BVK) • Total Max 40%</div>
+<div class="small">Ajak teman mining, kamu dapat bonus tiap mereka mining!<br>Level 1-5 = 5% (2,5 BVK) • Level 6-10 = 2% (1 BVK) • Level 11-20 = 0,5% (0,25 BVK) • Total Max 40%</div>
 <table>
 <tr><th>Level</th><th>Komisi</th><th>Per Mining</th></tr>
 <tr><td>1 - 5</td><td>5%</td><td>2,5 BVK</td></tr>
@@ -102,7 +103,7 @@ td,th{padding:8px;border-bottom:1px dashed #26305c;text-align:left}
 <h3 style="margin-top:18px">📋 Daftar Hasil Referral Kamu</h3>
 <div id="downList"><div class="small">Connect dulu, daftar downline akan muncul di sini.</div></div>
 <button class="btn-copy" onclick="refresh()">↻ Refresh Daftar Downline</button>
-<div class="small">Kalau RPC sibuk, daftar detailnya mungkin gagal load, tapi angka Referral di atas tetap dari kontrak.</div>
+<div class="small">Angka Referral di atas dari kontrak langsung. Daftar detail pakai getLogs, kalau RPC membatasi (401) daftar detail tidak bisa tampil, tapi angka di atas tetap valid.</div>
 </div>
 <h2>🦆 TOKENOMIC BOVIKA</h2>
 <p class="sub">Total Supply: <b style="color:#facc15">168.000.000 BVK</b></p>
@@ -114,6 +115,7 @@ td,th{padding:8px;border-bottom:1px dashed #26305c;text-align:left}
 <div class="bar"><i style="width:20%;background:#3b82f6"></i></div>
 <b>15% Community & Affiliate - 25.200.000 BVK 🎁</b>
 <div class="bar"><i style="width:15%;background:#22c55e"></i></div>
+<div class="small" style="text-align:left">Dipakai untuk Bonus Affiliate 20 Level + Airdrop. Total bonus affiliate max 40% (20 BVK) per mining teman.</div>
 <b>10% Team & Development - 16.800.000 BVK 🔒</b>
 <div class="bar"><i style="width:10%;background:#a855f7"></i></div>
 <b>5% Marketing - 8.400.000 BVK 📣</b>
@@ -130,6 +132,12 @@ td,th{padding:8px;border-bottom:1px dashed #26305c;text-align:left}
 <div class="row"><span>Tax Buy / Sell</span><b>0% / 0%</b></div>
 <div class="row"><span>Mint / Burn</span><b>No / No</b></div>
 <div class="row"><span>Mining Reward</span><b>50 BVK / Mining</b></div>
+<div style="margin-top:12px" class="center">
+<span class="pill">✅ 0% Tax</span>
+<span class="pill">✅ No Mint</span>
+<span class="pill">✅ No Burn</span>
+<span class="pill">✅ Polygon</span>
+</div>
 </div>
 <div class="card">
 <h3>📜 Smart Contract</h3>
@@ -140,6 +148,15 @@ td,th{padding:8px;border-bottom:1px dashed #26305c;text-align:left}
 <b>Mining V2 Safe + Affiliate Contract:</b>
 <div class="ca-box" id="ca2">0x64e88eb01CC046c82E02AC7e45f5d89Bf9caF9B1</div>
 <button class="btn-copy" onclick="copyCA('ca2')">📋 Copy Mining V2 Contract</button>
+<div class="small">Selalu cek CA sama persis, hati-hati CA palsu!</div>
+</div>
+<div class="card" style="text-align:center">
+<h3 style="text-align:left">🌐 Follow BOVIKA</h3>
+<div class="small" style="font-size:14px;color:#fff;line-height:2">
+X: @bovikatoken • IG: @bovikatoken<br>
+TikTok: @bovikatoken • Threads: @bovikatoken<br>
+FB: BOVIKA • Telegram: @bovikatokencommunity
+</div>
 </div>
 <script type="module">
 import { EthereumProvider } from "@walletconnect/ethereum-provider";
@@ -165,14 +182,13 @@ async function loadDownline(){
   if(!user) return;
   const box = document.getElementById('downList');
   try{
-    const rpc = new ethers.JsonRpcProvider(RPC_URL);
-    const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, rpc);
+    const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, provider);
     const iface = new ethers.Interface(MINING_ABI);
     const topic = iface.getEvent("Registered").topicHash;
-    const latest = await rpc.getBlockNumber();
-    const from = Math.max(99470000, latest - 500000);
-    const logs = await rpc.getLogs({ address: MINING_ADDRESS, fromBlock: from, toBlock: "latest", topics: [topic, null, ethers.zeroPadValue(user.toLowerCase(),32)] });
-    if(logs.length === 0){ box.innerHTML = '<div class="small">Belum ada yang daftar pakai link kamu di 500k blok terakhir. Share link referral kamu sekarang! Angka Referral di atas tetap dari kontrak.</div>'; return; }
+    const latest = await provider.getBlockNumber();
+    const from = Math.max(99470000, latest - 200000);
+    const logs = await provider.getLogs({ address: MINING_ADDRESS, fromBlock: from, toBlock: "latest", topics: [topic, null, ethers.zeroPadValue(user.toLowerCase(),32)] });
+    if(logs.length === 0){ box.innerHTML = '<div class="small">Belum ada yang daftar pakai link kamu. Share link referral kamu sekarang! Angka Referral di atas tetap dari kontrak.</div>'; return; }
     let html = "";
     for(let i=0;i<logs.length;i++){
       const parsed = iface.parseLog(logs[i]);
@@ -181,7 +197,7 @@ async function loadDownline(){
       html += '<div class="down-item">👤 ' + addr.slice(0,6) + '...' + addr.slice(-4) + ' <br>Level 1 • Total Mining: ' + fmt(mined) + ' BVK<br><span style="color:#8b93b8;font-size:11px">' + addr + '</span></div>';
     }
     box.innerHTML = html;
-  }catch(e){ box.innerHTML = '<div class="small">RPC lagi sibuk / membatasi getLogs (401). Angka Referral di atas tetap valid dari kontrak. Coba Refresh lagi 1-2 menit lagi.</div>'; }
+  }catch(e){ box.innerHTML = '<div class="small">Daftar detail tidak bisa di-load karena RPC membatasi getLogs (401). Tapi angka Referral Langsung di atas tetap valid dari kontrak.</div>'; }
 }
 async function setup(eth){
   provider = new ethers.BrowserProvider(eth);
@@ -195,7 +211,7 @@ async function setup(eth){
   try{
     const myRef = await mining.referrer(user);
     if(myRef === "0x0000000000000000000000000000000000000000" && refFromUrl && refFromUrl.toLowerCase() !== user.toLowerCase() && ethers.isAddress(refFromUrl)){
-      document.getElementById('refInfo').textContent = "Kamu diundang oleh " + refFromUrl.slice(0,6) + "..." + refFromUrl.slice(-4);
+      document.getElementById('refInfo').textContent = "Kamu diundang oleh " + refFromUrl.slice(0,6) + "..." + refFromUrl.slice(-4) + " - Lagi daftar otomatis...";
       const mm = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer);
       const tx = await mm.register(refFromUrl);
       await waitTx(tx);
@@ -204,7 +220,7 @@ async function setup(eth){
       document.getElementById('refInfo').textContent = "Upline kamu: " + myRef.slice(0,6) + "..." + myRef.slice(-4);
       document.getElementById('myUpline').textContent = myRef.slice(0,6) + "..." + myRef.slice(-4);
     }
-  }catch(e){ console.log(e.message); }
+  }catch(e){ console.log("Register info:", e.message); }
   await refresh();
 }
 window.connect = async function(){
@@ -223,9 +239,8 @@ window.connectWC = async function(){
 };
 window.refresh = async function(){
   if(!token || !user){ alert("Connect dulu!"); return; }
-  const rpc = new ethers.JsonRpcProvider(RPC_URL);
-  const t = new ethers.Contract(TOKEN_ADDRESS, TOKEN_ABI, rpc);
-  const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, rpc);
+  const t = new ethers.Contract(TOKEN_ADDRESS, TOKEN_ABI, provider);
+  const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, provider);
   const bal = await safeCall(()=>t.balanceOf(user));
   document.getElementById('bal').textContent = bal===null ? "-" : fmt(bal) + " BVK";
   const tm = await safeCall(()=>m.totalMinedByUser(user));
@@ -240,16 +255,16 @@ window.refresh = async function(){
   document.getElementById('ref1').textContent = r1===null ? "-" : r1.toString() + " orang";
   const down = await safeCall(()=>m.totalDownline(user));
   document.getElementById('downline').textContent = down===null ? (r1===null ? "-" : r1.toString() + " orang") : down.toString() + " orang";
-  await loadDownline();
+  try{ await loadDownline(); }catch(e){ console.log("downline skip"); }
 };
 window.doMine = async function(){
   if(!mining) return alert("Belum connect wallet.");
   try{
     const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer);
     const tx = await m.mine();
-    alert("Transaksi Mining terkirim! Hash: " + tx.hash);
+    alert("Transaksi Mining terkirim! Hash: " + tx.hash + "\nTunggu sebentar, lagi konfirmasi...");
     await waitTx(tx);
-    alert("Mining berhasil! +50 BVK 🎉"); await refresh();
+    alert("Mining berhasil! +50 BVK 🎉 Bonus affiliate upline kamu juga langsung tercatat!"); await refresh();
   }catch(e){ alert("Mining gagal: " + (e.reason || e.message)); }
 };
 window.claimBonus = async function(){
@@ -265,7 +280,7 @@ window.claimBonus = async function(){
 window.copyRef = async function(){
   const t = document.getElementById('myRefLink').textContent.trim();
   if(t.includes("Connect dulu")) return alert("Connect dulu!");
-  try{ await navigator.clipboard.writeText(t); alert("Link referral berhasil di-copy!"); }
+  try{ await navigator.clipboard.writeText(t); alert("Link referral berhasil di-copy! Share sekarang!"); }
   catch(e){ prompt("Copy manual:", t); }
 };
 window.copyCA = async function(id){

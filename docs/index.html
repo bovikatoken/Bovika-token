@@ -17,10 +17,7 @@ p{color:#aaa}
 .big{font-size:28px;font-weight:bold}
 button{width:100%;padding:14px;border:0;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px}
 .btn-connect{background:#facc15;color:#000}
-.btn-stake{background:#22c55e;color:#fff}
-.btn-claim{background:#3b82f6;color:#fff}
 .btn-mine{background:#a855f7;color:#fff}
-input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0a0f1e;color:#fff;box-sizing:border-box;margin-top:10px}
 .small{font-size:12px;color:#888;margin-top:8px}
 </style>
 </head>
@@ -28,7 +25,7 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;backgroun
 <header>
 <img class="logo" src="logo.png" onerror="this.src='https://bovikatoken.github.io/logo.png'">
 <h1>BOVIKA 🦆</h1>
-<p>Mine BVK • Stake • Claim • Polygon</p>
+<p>Mine BVK • Polygon</p>
 </header>
 
 <div class="card">
@@ -41,28 +38,16 @@ input{width:100%;padding:12px;border-radius:10px;border:1px solid #333;backgroun
 <div class="card">
 <h3>Saldo BVK</h3>
 <div class="big" id="bal">-</div>
-<div style="margin-top:12px">Stake: <span id="st">-</span></div>
-<div>Reward: <span id="rw">-</span></div>
+<div>Reward per Mining: <span id="rw">-</span></div>
 <div>Total Mined: <span id="tm">-</span></div>
 <div>Bisa Mining? <span id="can">-</span></div>
 <button onclick="refresh()">Refresh</button>
 </div>
 
 <div class="card">
-<h3>Stake BVK</h3>
-<input id="stakeAmt" placeholder="Jumlah BVK">
-<button class="btn-stake" onclick="doStake()">Stake</button>
-</div>
-
-<div class="card">
-<h3>Claim Reward</h3>
-<button class="btn-claim" onclick="doClaim()">Claim</button>
-</div>
-
-<div class="card">
 <h3>Mining</h3>
 <button class="btn-mine" onclick="doMine()">MINE SEKARANG</button>
-<div class="small" id="mineInfo">Mining belum di-deploy, fitur ini akan aktif setelah kontrak mining di-deploy.</div>
+<div class="small" id="mineInfo">Mining 50 BVK per klik. Bisa mining lagi setelah cooldown habis.</div>
 </div>
 
 <script>
@@ -92,43 +77,25 @@ async function refresh(){
   if(!token || !user) return;
   try{
     const bal = await token.balanceOf(user);
-    let st=0n, rw=50000000000000000000n, tm=0n, can=false;
-if(mining){
-  tm = await mining.totalMinedByUser(user);
-  can = await mining.canMine(user);
-}
+    let rw=50000000000000000000n, tm=0n, can=false;
+    if(mining){
+      tm = await mining.totalMinedByUser(user);
+      can = await mining.canMine(user);
+    }
     document.getElementById('bal').textContent = Number(ethers.formatUnits(bal,18)).toLocaleString('en-US',{maximumFractionDigits:2}) + " BVK";
-    document.getElementById('st').textContent = Number(ethers.formatUnits(st,18)).toLocaleString('en-US',{maximumFractionDigits:2});
     document.getElementById('rw').textContent = Number(ethers.formatUnits(rw,18)).toLocaleString('en-US',{maximumFractionDigits:2});
     document.getElementById('tm').textContent = Number(ethers.formatUnits(tm,18)).toLocaleString('en-US',{maximumFractionDigits:2});
     document.getElementById('can').textContent = mining ? (can ? "YA" : "BELUM") : "BELUM (Mining belum di-deploy)";
   }catch(e){ alert("Gagal baca saldo: pastikan wallet di jaringan Polygon. " + e.message); }
 }
 
-async function doStake(){
-  if(!mining) return alert("Mining belum di-deploy, Stake belum bisa.");
-  const amt = document.getElementById('stakeAmt').value;
-  if(!amt) return alert("Isi jumlah dulu");
-  const v = ethers.parseUnits(amt,18);
-  const t = new ethers.Contract(TOKEN_ADDRESS, TOKEN_ABI, signer);
-  const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer);
-  await (await t.approve(MINING_ADDRESS, v)).wait();
-  await (await m.stake(v)).wait();
-  alert("Stake berhasil!"); await refresh();
-}
-
-async function doClaim(){
-  if(!mining) return alert("Mining belum di-deploy, Claim belum bisa.");
-  const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer);
-  await (await m.claim()).wait();
-  alert("Claim berhasil!"); await refresh();
-}
-
 async function doMine(){
   if(!mining) return alert("Mining belum di-deploy, tunggu deploy dulu.");
-  const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer);
-  await (await m.mine()).wait();
-  alert("Mining berhasil!"); await refresh();
+  try{
+    const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer);
+    await (await m.mine()).wait();
+    alert("Mining berhasil! +50 BVK"); await refresh();
+  }catch(e){ alert("Mining gagal: " + (e.reason || e.message)); }
 }
 </script>
 </body>

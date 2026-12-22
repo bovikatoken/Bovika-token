@@ -34,4 +34,160 @@ button{width:100%;padding:15px;border:0;border-radius:14px;font-weight:900;font-
 .pill{display:inline-block;background:#1a2342;border:1px solid #2a3560;padding:5px 10px;border-radius:20px;font-size:12px;margin:3px;color:#a5f3fc}
 .ca-box{background:#0a0f1e;padding:12px;border-radius:12px;word-break:break-all;font-size:13px;color:#facc15;margin-top:6px}
 h2{font-size:22px;margin:28px 0 0}
-.center
+.center{text-align:center}
+</style>
+</head>
+<body>
+<header>
+<div class="logo-wrap"><img class="logo" src="IMG-20261222-WA0145.webp"></div>
+<p class="sub">Mine BVK • Polygon Network</p>
+<div class="badge">🔥 50 BVK / Mining • Tanpa Stake</div>
+</header>
+
+<!-- WALLET -->
+<div class="card">
+<h3>👛 Wallet</h3>
+<div class="addr" id="addr">Belum connect</div>
+<button class="btn-connect" onclick="connect()">CONNECT WALLET (di dalam Wallet App)</button>
+<button class="btn-wc" onclick="connectWC()">🔗 CONNECT VIA GOOGLE CHROME (WalletConnect)</button>
+<div class="small">Dari Chrome HP: klik tombol biru, scan QR pake TokenPocket / MetaMask.</div>
+</div>
+
+<!-- SALDO -->
+<div class="card">
+<h3>💰 Saldo BVK</h3>
+<div class="big" id="bal">-</div>
+<div style="margin-top:14px">
+<div class="row"><span>Reward / Mining</span><b>50 BVK</b></div>
+<div class="row"><span>Total Mined Kamu</span><b id="tm">-</b></div>
+<div class="row"><span>Bisa Mining?</span><b id="can" style="color:#4ade80">-</b></div>
+</div>
+<button class="btn-refresh" onclick="refresh()">↻ Refresh</button>
+</div>
+
+<!-- MINING -->
+<div class="card" style="text-align:center">
+<h3 style="text-align:left">⛏️ Mining</h3>
+<button class="btn-mine" onclick="doMine()">⛏️ MINE SEKARANG +50 BVK</button>
+</div>
+
+<!-- TOKENOMIC -->
+<h2>🦆 TOKENOMIC BOVIKA</h2>
+<p class="sub">Total Supply: <b style="color:#facc15">168.000.000 BVK</b></p>
+
+<div class="card">
+<h3>🥧 Alokasi Token</h3>
+<b>50% Mining - 84.000.000 BVK ⛏️</b>
+<div class="bar"><i style="width:50%;background:#facc15"></i></div>
+<b>20% Liquidity Pool - 33.600.000 BVK 💧</b>
+<div class="bar"><i style="width:20%;background:#3b82f6"></i></div>
+<b>15% Community & Airdrop - 25.200.000 BVK 🎁</b>
+<div class="bar"><i style="width:15%;background:#22c55e"></i></div>
+<b>10% Team & Development - 16.800.000 BVK 🔒</b>
+<div class="bar"><i style="width:10%;background:#a855f7"></i></div>
+<b>5% Marketing - 8.400.000 BVK 📣</b>
+<div class="bar"><i style="width:5%;background:#ec4899"></i></div>
+<div class="small">Team & Dev Locked - buat bangun ekosistem jangka panjang.</div>
+</div>
+
+<!-- DATA BOVIKA -->
+<div class="card">
+<h3>📊 Data BOVIKA</h3>
+<div class="row"><span>Nama Token</span><b>BOVIKA</b></div>
+<div class="row"><span>Symbol</span><b>$BVK</b></div>
+<div class="row"><span>Network</span><b>Polygon</b></div>
+<div class="row"><span>Chain ID</span><b>137</b></div>
+<div class="row"><span>Total Supply</span><b>168.000.000 BVK</b></div>
+<div class="row"><span>Decimals</span><b>18</b></div>
+<div class="row"><span>Tax Buy / Sell</span><b>0% / 0%</b></div>
+<div class="row"><span>Mint / Burn</span><b>No / No</b></div>
+<div class="row"><span>Mining Reward</span><b>50 BVK / Mining</b></div>
+<div style="margin-top:12px" class="center">
+<span class="pill">✅ 0% Tax</span>
+<span class="pill">✅ No Mint</span>
+<span class="pill">✅ No Burn</span>
+<span class="pill">✅ Polygon</span>
+</div>
+</div>
+
+<!-- SMART CONTRACT -->
+<div class="card">
+<h3>📜 Smart Contract</h3>
+<b>Token Contract (BVK):</b>
+<div class="ca-box" id="ca1">0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89</div>
+<button class="btn-copy" onclick="copyCA('ca1')">📋 Copy Token Contract</button>
+<br><br>
+<b>Mining Contract:</b>
+<div class="ca-box" id="ca2">0xd07d80C6725268ed6738Defc7F409d170f6335EC</div>
+<button class="btn-copy" onclick="copyCA('ca2')">📋 Copy Mining Contract</button>
+<div class="small">Cek di PolygonScan. Selalu pastikan CA sama persis, hati-hati CA palsu!</div>
+</div>
+
+<!-- SOSMED -->
+<div class="card" style="text-align:center">
+<h3 style="text-align:left">🌐 Link Resmi</h3>
+<div class="small" style="font-size:14px;color:#fff;line-height:2">
+X: @bovika_token<br>
+IG: @bovikatoken<br>
+Telegram: BOVIKA Community<br>
+TikTok: @bovikatoken
+</div>
+</div>
+
+<script type="module">
+import { EthereumProvider } from "@walletconnect/ethereum-provider";
+const TOKEN_ADDRESS = "0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89";
+const MINING_ADDRESS = "0xd07d80C6725268ed6738Defc7F409d170f6335EC";
+const PROJECT_ID = "418b790263a6c28e6c51ff91d3245ee4";
+const TOKEN_ABI = ["function balanceOf(address) view returns (uint256)"];
+const MINING_ABI = ["function mine() external","function canMine(address) view returns (bool)","function totalMinedByUser(address) view returns (uint256)"];
+let provider, signer, token, mining, user;
+
+async function setup(eth){
+  provider = new ethers.BrowserProvider(eth);
+  signer = await provider.getSigner();
+  user = await signer.getAddress();
+  token = new ethers.Contract(TOKEN_ADDRESS, TOKEN_ABI, provider);
+  mining = new ethers.Contract(MINING_ADDRESS, MINING_ABI, provider);
+  document.getElementById('addr').textContent = "✅ " + user.slice(0,6) + "..." + user.slice(-4);
+  await refresh();
+}
+window.connect = async function(){
+  try{
+    const eth = window.tokenpocket?.ethereum || window.ethereum || window.tokenpocket;
+    if(!eth) return alert("Buka dari dalam wallet, atau pakai tombol biru WalletConnect");
+    await setup(eth);
+  }catch(e){ alert("Connect gagal: " + e.message); }
+};
+window.connectWC = async function(){
+  try{
+    const wc = await EthereumProvider.init({ projectId: PROJECT_ID, chains: [137], showQrModal: true, methods: ["eth_sendTransaction","eth_signTransaction","personal_sign","eth_signTypedData"], events: ["chainChanged","accountsChanged"] });
+    await wc.connect();
+    await setup(wc);
+  }catch(e){ alert("WalletConnect gagal: " + e.message); }
+};
+window.refresh = async function(){
+  if(!token || !user) return;
+  const bal = await token.balanceOf(user);
+  const tm = await mining.totalMinedByUser(user);
+  const can = await mining.canMine(user);
+  document.getElementById('bal').textContent = Number(ethers.formatUnits(bal,18)).toLocaleString('en-US',{maximumFractionDigits:0}) + " BVK";
+  document.getElementById('tm').textContent = Number(ethers.formatUnits(tm,18)).toLocaleString('en-US',{maximumFractionDigits:0}) + " BVK";
+  document.getElementById('can').textContent = can ? "YA ✅" : "BELUM - COOLDOWN";
+};
+window.doMine = async function(){
+  if(!mining) return alert("Belum connect wallet.");
+  try{
+    const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer);
+    await (await m.mine()).wait();
+    alert("Mining berhasil! +50 BVK 🎉"); await refresh();
+  }catch(e){ alert("Mining gagal: " + (e.reason || e.message)); }
+};
+window.copyCA = async function(id){
+  const t = document.getElementById(id).textContent.trim();
+  try{ await navigator.clipboard.writeText(t); alert("CA berhasil di-copy!"); }
+  catch(e){ prompt("Copy manual:", t); }
+};
+</script>
+</body>
+</html>

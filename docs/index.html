@@ -11,11 +11,11 @@
 </script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#070D2B;color:#EDEDF2;text-align:center;padding-bottom:30px}
+body{margin:0;font-family:Arial,sans-serif;background:#070D2B;color:#EDEDF2;text-align:center;padding-bottom:30px;overflow-x:hidden}
 .topbar{background:#0A0F2A;border-bottom:1px solid #2A3560;padding:12px 8px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:99}
 .soc{display:flex;align-items:center;gap:5px;background:#1E9E52;border:1px solid #2BBF66;color:#fff;text-decoration:none;padding:9px 13px;border-radius:20px;font-size:13px;font-weight:700}
 .soc span{font-size:15px}
-header{padding:22px 16px 5px}
+header{padding:22px 16px 5px;position:relative;z-index:2}
 .eyebrow{color:#F5C344;letter-spacing:3px;font-size:12px;font-weight:900}
 .logo-wrap{width:110px;height:110px;margin:14px auto;border-radius:22px;box-shadow:0 0 30px rgba(245,195,68,.4);border:2px solid #F5C344}
 .logo{width:100%;height:100%;border-radius:20px;object-fit:cover;display:block}
@@ -23,7 +23,7 @@ h1{font-size:30px;margin:8px 0;line-height:1.2}
 h1 span{color:#F5C344}
 p.sub{color:#AAB0D0;margin:0;font-size:14px;line-height:1.6}
 .badge{display:inline-block;margin-top:14px;background:#141B3A;border:1px solid #F5C344;padding:8px 16px;border-radius:20px;font-size:12px;color:#F5C344;font-weight:800}
-.card{background:linear-gradient(180deg,#131A3F,#0E1433);border:1px solid #2E3A6E;border-radius:24px;padding:22px;margin:16px auto;max-width:430px;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.card{background:linear-gradient(180deg,#131A3F,#0E1433);border:1px solid #2E3A6E;border-radius:24px;padding:22px;margin:16px auto;max-width:430px;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.4);position:relative;z-index:2}
 .card h3{margin:0 0 6px;font-size:18px;color:#fff}
 .card .desc{color:#AAB0D0;font-size:13px;margin:0 0 12px}
 .big{font-size:34px;font-weight:900;color:#fff}
@@ -50,7 +50,7 @@ button{width:100%;padding:16px;border:0;border-radius:14px;font-weight:900;font-
 .pool .claim{border-top:1px dashed #2A3560;padding-top:10px;display:flex;justify-content:space-between;color:#AAB0D0;font-size:13px}
 .pill{display:inline-block;background:#1A2342;border:1px solid #2A3560;padding:5px 10px;border-radius:20px;font-size:12px;margin:3px;color:#EDEDEF}
 .ca-box{background:#070D2B;padding:12px;border-radius:12px;word-break:break-all;font-size:13px;color:#F5C344;margin-top:6px;border:1px solid #2A3560}
-h2{font-size:24px;margin:28px 0 0;color:#fff}
+h2{font-size:24px;margin:28px 0 0;color:#fff;position:relative;z-index:2}
 h2 span{color:#F5C344}
 .center{text-align:center}
 table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
@@ -63,9 +63,50 @@ th{color:#F5C344}
 .legend div{background:#0E1433;border:1px solid #2A3560;border-radius:12px;padding:12px;text-align:left;font-size:14px}
 .legend b{color:#F5C344}
 .legend span{color:#AAB0D0;font-size:12px}
+/* === BEBEK TERBANG BOVIKA === */
+.sky{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden}
+.duck{position:absolute;left:-120px;font-size:52px;animation:fly linear infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.duck span{display:block;animation:flap .35s ease-in-out infinite alternate, bob .6s ease-in-out infinite alternate}
+.duck1{top:8%;animation-duration:11s;animation-delay:0s;font-size:56px}
+.duck2{top:18%;animation-duration:15s;animation-delay:3s;font-size:38px;opacity:.9}
+.duck3{top:28%;animation-duration:19s;animation-delay:6s;font-size:44px;opacity:.85}
+.duck4{top:12%;animation-duration:13s;animation-delay:8s;font-size:30px;opacity:.8}
+.duck5{top:38%;animation-duration:22s;animation-delay:1s;font-size:34px;opacity:.7}
+@keyframes fly{
+  0%{transform:translateX(-120px) translateY(0)}
+  25%{transform:translateX(25vw) translateY(-20px)}
+  50%{transform:translateX(50vw) translateY(10px)}
+  75%{transform:translateX(75vw) translateY(-15px)}
+  100%{transform:translateX(110vw) translateY(0)}
+}
+@keyframes flap{
+  from{transform:rotate(-8deg) scaleY(1)}
+  to{transform:rotate(8deg) scaleY(.92)}
+}
+@keyframes bob{
+  from{transform:translateY(0)}
+  to{transform:translateY(-8px)}
+}
+.cloud{position:absolute;background:#fff;opacity:.08;border-radius:50px;animation:cloudMove linear infinite}
+.cloud1{width:120px;height:30px;top:10%;animation-duration:40s}
+.cloud2{width:80px;height:22px;top:22%;animation-duration:55s;animation-delay:10s}
+@keyframes cloudMove{
+  from{left:-150px}
+  to{left:110vw}
+}
 </style>
 </head>
 <body>
+<!-- BEBEK TERBANG -->
+<div class="sky">
+<div class="cloud cloud1"></div>
+<div class="cloud cloud2"></div>
+<div class="duck duck1"><span>🦆</span></div>
+<div class="duck duck2"><span>🦆</span></div>
+<div class="duck duck3"><span>🦆</span></div>
+<div class="duck duck4"><span>🦆</span></div>
+<div class="duck duck5"><span>🦆</span></div>
+</div>
 <div class="topbar">
 <a class="soc" href="https://x.com/bovikatoken" target="_blank"><span>𝕏</span> X</a>
 <a class="soc" href="https://www.instagram.com/bovikatoken" target="_blank"><span>📸</span> IG</a>
@@ -185,7 +226,7 @@ th{color:#F5C344}
 <span class="pill">✅ 0% Tax</span>
 <span class="pill">✅ No Mint</span>
 <span class="pill">✅ No Burn</span>
-<span class="pill">🌈 Polygon</span>
+<span class="pill">🦆 BOVIKA TERBANG!</span>
 </div>
 </div>
 <div class="card">
@@ -206,7 +247,7 @@ X: @bovikatoken • IG: @bovikatoken<br>
 TikTok: @bovikatoken • Threads: @bovikatoken<br>
 FB: BOVIKA • Telegram: @bovikatokencommunity
 </div>
-<div class="small">Community. Opportunity. A shared future.</div>
+<div class="small">Community. Opportunity. A shared future. 🦆</div>
 </div>
 <script type="module">
 import { EthereumProvider } from "@walletconnect/ethereum-provider";

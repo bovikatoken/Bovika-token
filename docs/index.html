@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BOVIKA - Mine + Hunt + Staking BVK</title>
+<title>BOVIKA - Mine + Hunt Koin + Staking BVK</title>
 <link rel="icon" href="IMG-20261222-WA0145.webp">
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js"></script>
 <script type="importmap">
@@ -65,11 +65,13 @@ th{color:#F5C344}
 .legend div{background:#0E1433;border:1px solid #2A3560;border-radius:12px;padding:12px;text-align:left;font-size:14px}
 .legend b{color:#F5C344}
 .legend span{color:#AAB0D0;font-size:12px}
-.sky{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden}
+/* === KOIN LOGO TERBANG - GEDE + MAJU + BISA DI-TAP === */
+.sky{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:60;overflow:hidden}
 .duck{position:absolute;left:-180px;animation:flyMaju linear infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6));cursor:pointer;pointer-events:auto !important}
 .duck:active{transform:scale(1.2)}
-.duck .flip{display:block;transform:scaleX(-1)}
+.duck .flip{display:block;transform:none}
 .duck .flap{display:block;animation:flapMaju .4s ease-in-out infinite alternate}
+.coin-logo{width:1em;height:1em;border-radius:50%;object-fit:cover;box-shadow:0 0 20px rgba(245,195,68,.8);border:2px solid #F5C344;vertical-align:middle}
 .duck1{top:6%;animation-duration:10s;animation-delay:0s;font-size:110px}
 .duck2{top:16%;animation-duration:14s;animation-delay:2s;font-size:85px;opacity:.95}
 .duck3{top:26%;animation-duration:18s;animation-delay:5s;font-size:95px;opacity:.9}
@@ -93,11 +95,11 @@ th{color:#F5C344}
 <div class="sky">
 <div class="cloud cloud1"></div>
 <div class="cloud cloud2"></div>
-<div class="duck duck1" onclick="tapDuckHunt(this)"><span class="flip"><span class="flap">🦆</span></span></div>
-<div class="duck duck2" onclick="tapDuckHunt(this)"><span class="flip"><span class="flap">🦆</span></span></div>
-<div class="duck duck3" onclick="tapDuckHunt(this)"><span class="flip"><span class="flap">🦆</span></span></div>
-<div class="duck duck4" onclick="tapDuckHunt(this)"><span class="flip"><span class="flap">🦆</span></span></div>
-<div class="duck duck5" onclick="tapDuckHunt(this)"><span class="flip"><span class="flap">🦆</span></span></div>
+<div class="duck duck1" onclick="tapDuckHunt(this)"><span class="flip"><span class="flap"><img class="coin-logo" src="IMG-20261222-WA0145.webp"></span></span></div>
+<div class="duck duck2" onclick="tapDuckHunt(this)"><span class="flip"><span class="flap"><img class="coin-logo" src="IMG-20261222-WA0145.webp"></span></span></div>
+<div class="duck duck3" onclick="tapDuckHunt(this)"><span class="flip"><span class="flap"><img class="coin-logo" src="IMG-20261222-WA0145.webp"></span></span></div>
+<div class="duck duck4" onclick="tapDuckHunt(this)"><span class="flip"><span class="flap"><img class="coin-logo" src="IMG-20261222-WA0145.webp"></span></span></div>
+<div class="duck duck5" onclick="tapDuckHunt(this)"><span class="flip"><span class="flap"><img class="coin-logo" src="IMG-20261222-WA0145.webp"></span></span></div>
 <div id="tapPopup"></div>
 </div>
 <div class="topbar">
@@ -112,8 +114,8 @@ th{color:#F5C344}
 <div class="eyebrow">BACKOFFICE OVERVIEW</div>
 <div class="logo-wrap"><img class="logo" src="IMG-20261222-WA0145.webp"></div>
 <h1>Welcome back to<br><span>BOVIKA.</span></h1>
-<p class="sub">Mine • Hunt Bebek • Streak • Stake • Affiliate 20 Level</p>
-<div class="badge">🦆 TAP BEBEK = +1 BVK • 🔥 STREAK 7 HARI = +50 BVK • ⛏️ MINING 50 BVK</div>
+<p class="sub">Mine • Hunt Koin • Streak • Stake • Affiliate 20 Level</p>
+<div class="badge">🪙 TAP KOIN = +1 BVK • 🔥 STREAK 7 HARI = +50 BVK • ⛏️ MINING 50 BVK</div>
 </header>
 <div class="card">
 <h3>👛 Wallet</h3>
@@ -125,20 +127,21 @@ th{color:#F5C344}
 <div class="small" id="refInfo">Tidak ada referrer. Daftar via link teman untuk masuk jaringan.</div>
 </div>
 <div class="card" style="border:2px solid #F5C344">
-<h3>🦆 Bebek Hunt + 🔥 Streak</h3>
-<p class="desc">Tap bebek yang terbang di atas! Tiap tap = +1 BVK. Max 10 tap / hari. Check-in tiap hari biar streak nggak putus!</p>
+<h3>🪙 Koin Hunt + 🔥 Streak</h3>
+<p class="desc">Tap koin logo BOVIKA yang terbang di atas! Tiap tap = +1 BVK. Max 10 tap / hari. Check-in tiap hari biar streak nggak putus!</p>
 <div class="streak-box">
 <div style="font-size:48px">🔥</div>
 <div style="font-size:36px;font-weight:900;color:#F5C344"><span id="myStreak">0</span> Hari Streak</div>
 <div class="small" style="color:#EDEDEF">Streak kamu sekarang!</div>
 <div style="margin-top:14px;text-align:left">
-<div class="row"><span>Sisa Tap Bebek Hari Ini</span><b id="huntLeft" style="color:#B89AE8">-</b></div>
+<div class="row"><span>Sisa Tap Koin Hari Ini</span><b id="huntLeft" style="color:#B89AE8">-</b></div>
 <div class="row"><span>Hari 1 Check-in</span><b>+1 BVK</b></div>
 <div class="row"><span>Hari 3 Check-in</span><b>+5 BVK</b></div>
 <div class="row"><span>Hari 7 Check-in</span><b style="color:#2EB872">+50 BVK! 🎉</b></div>
 </div>
 <button class="btn-mine" onclick="doCheckin()">🔥 CHECK-IN HARI INI</button>
-<div class="small">Tap bebek di atas ⬆️ buat dapet +1 BVK! Bolos 1 hari = streak reset ke 0!</div>
+<button class="btn-mine" onclick="tapDuckHunt(this)" style="background:linear-gradient(90deg,#2EB872,#2E7DE8);margin-top:10px">🪙 TAP KOIN DISINI JUGA BISA! +1 BVK</button>
+<div class="small">Tap koin di atas ⬆️ atau tombol hijau ini! Bolos 1 hari = streak reset ke 0!</div>
 </div>
 </div>
 <div class="card">
@@ -205,7 +208,7 @@ th{color:#F5C344}
 <div class="card">
 <div class="pool"><div class="pool-top"><div><b>Mining Pool</b><div style="color:#AAB0D0;font-size:13px">Mining rewards • daily</div></div><div class="pct">50%<small>SHARE</small></div></div><div class="live">LIVE FUND • TOTAL SUPPLY</div><div class="val">84,000,000 <span style="font-size:14px;color:#F5C344">BVK</span></div><div class="claim"><span>Claim fund</span><span>—</span></div></div>
 <div class="pool"><div class="pool-top"><div><b>Level Matching</b><div style="color:#AAB0D0;font-size:13px">Matching pool • daily shares</div></div><div class="pct" style="color:#2E7DE8">40%<small>SHARE</small></div></div><div class="live">LIVE FUND • AFFILIATE MAX</div><div class="val">20 <span style="font-size:14px;color:#F5C344">BVK / Mining</span></div><div class="claim"><span>Claim fund</span><span>—</span></div></div>
-<div class="pool"><div class="pool-top"><div><b>Duck Hunt + Streak Pool</b><div style="color:#AAB0D0;font-size:13px">Tap Bebek + Check-in • daily</div></div><div class="pct" style="color:#2EB872">15%<small>SHARE</small></div></div><div class="live">LIVE FUND • HUNT & STREAK</div><div class="val">25,200,000 <span style="font-size:14px;color:#F5C344">BVK</span></div><div class="claim"><span>Claim fund</span><span>—</span></div></div>
+<div class="pool"><div class="pool-top"><div><b>Koin Hunt + Streak Pool</b><div style="color:#AAB0D0;font-size:13px">Tap Koin + Check-in • daily</div></div><div class="pct" style="color:#2EB872">15%<small>SHARE</small></div></div><div class="live">LIVE FUND • HUNT & STREAK</div><div class="val">25,200,000 <span style="font-size:14px;color:#F5C344">BVK</span></div><div class="claim"><span>Claim fund</span><span>—</span></div></div>
 <div class="pool"><div class="pool-top"><div><b>Leaders Rank Pool</b><div style="color:#AAB0D0;font-size:13px">Global downline • weekly</div></div><div class="pct" style="color:#F5C344">20%<small>SHARE</small></div></div><div class="live">LIVE FUND • LIQUIDITY</div><div class="val">33,600,000 <span style="font-size:14px;color:#F5C344">BVK</span></div><div class="claim"><span>Claim fund</span><span>—</span></div></div>
 <div class="pool"><div class="pool-top"><div><b>DAO Members Pool</b><div style="color:#AAB0D0;font-size:13px">Community & Affiliate • weekly</div></div><div class="pct" style="color:#B89AE8">15%<small>SHARE</small></div></div><div class="live">LIVE FUND • COMMUNITY</div><div class="val">25,200,000 <span style="font-size:14px;color:#F5C344">BVK</span></div><div class="claim"><span>Claim fund</span><span>—</span></div></div>
 </div>
@@ -220,9 +223,9 @@ th{color:#F5C344}
 <div class="row"><span>Tax Buy / Sell</span><b>0% / 0%</b></div>
 <div class="row"><span>Mint / Burn</span><b>No / No</b></div>
 <div class="row"><span>Mining Reward</span><b>50 BVK / Mining</b></div>
-<div class="row"><span>Hunt Reward</span><b>1 BVK / Tap Bebek</b></div>
+<div class="row"><span>Hunt Reward</span><b>1 BVK / Tap Koin</b></div>
 <div class="row"><span>Streak 7 Hari</span><b>+50 BVK</b></div>
-<div style="margin-top:12px" class="center"><span class="pill">✅ 0% Tax</span><span class="pill">✅ No Mint</span><span class="pill">🦆 TAP BEBEK = CUAN!</span></div>
+<div style="margin-top:12px" class="center"><span class="pill">✅ 0% Tax</span><span class="pill">✅ No Mint</span><span class="pill">🪙 TAP KOIN = CUAN!</span></div>
 </div>
 <div class="card">
 <h3>📜 Smart Contract</h3>
@@ -232,12 +235,12 @@ th{color:#F5C344}
 <b style="color:#EDEDEF">Mining V2 Safe + Affiliate:</b>
 <div class="ca-box" id="ca2">0x64e88eb01CC046c82E02AC7e45f5d89Bf9caF9B1</div>
 <button class="btn-copy" onclick="copyCA('ca2')">📋 Copy Mining V2 Contract</button><br><br>
-<b style="color:#EDEDEF">Duck Hunt + Streak:</b>
+<b style="color:#EDEDEF">Koin Hunt + Streak:</b>
 <div class="ca-box" id="ca3">0x1d8aD5221Fa6Ca95127b2C603b1Bcb0ccE5fd8eF</div>
 <button class="btn-copy" onclick="copyCA('ca3')">📋 Copy Hunt Contract</button>
 <div class="small">Selalu cek CA sama persis, hati-hati CA palsu!</div>
 </div>
-<div class="card" style="text-align:center"><h3 style="text-align:left">🌐 Follow BOVIKA</h3><div class="small" style="font-size:14px;color:#EDEDEF;line-height:2">X: @bovikatoken • IG: @bovikatoken<br>TikTok: @bovikatoken • Threads: @bovikatoken<br>FB: BOVIKA • Telegram: @bovikatokencommunity</div><div class="small">Community. Opportunity. A shared future. 🦆</div></div>
+<div class="card" style="text-align:center"><h3 style="text-align:left">🌐 Follow BOVIKA</h3><div class="small" style="font-size:14px;color:#EDEDEF;line-height:2">X: @bovikatoken • IG: @bovikatoken<br>TikTok: @bovikatoken • Threads: @bovikatoken<br>FB: BOVIKA • Telegram: @bovikatokencommunity</div><div class="small">Community. Opportunity. A shared future. 🪙</div></div>
 <script type="module">
 import { EthereumProvider } from "@walletconnect/ethereum-provider";
 const TOKEN_ADDRESS = "0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89";
@@ -354,16 +357,15 @@ window.refresh = async function(){
 window.doMine = async function(){ if(!mining) return alert("Belum connect wallet."); try{ const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer); const tx = await m.mine(); alert("Transaksi Mining terkirim! Hash: " + tx.hash); await waitTx(tx); alert("Mining berhasil! +50 BVK 🎉"); await refresh(); }catch(e){ alert("Mining gagal: " + (e.reason || e.message)); } };
 window.claimBonus = async function(){ if(!mining) return alert("Belum connect wallet."); try{ const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer); const tx = await m.claimBonus(); alert("Transaksi Claim terkirim! Hash: " + tx.hash); await waitTx(tx); alert("Bonus affiliate berhasil di-claim! 🎉"); await refresh(); }catch(e){ alert("Claim gagal: " + (e.reason || e.message)); } };
 window.tapDuckHunt = async function(el){
-  if(!signer) return alert("Connect wallet dulu buat berburu bebek!");
+  if(!signer) return alert("Connect wallet dulu buat berburu koin!");
   try{
     const popup = document.getElementById('tapPopup');
-    popup.textContent = "+1 BVK 🦆"; popup.style.display = "block"; popup.classList.remove('tap-anim'); void popup.offsetWidth; popup.classList.add('tap-anim');
-    el.style.transition = "transform .3s"; el.style.transform = "scale(1.4) rotate(20deg)"; el.style.opacity = "0";
-    setTimeout(()=>{ el.style.opacity="1"; el.style.transform=""; }, 800);
+    popup.textContent = "+1 BVK 🪙"; popup.style.display = "block"; popup.classList.remove('tap-anim'); void popup.offsetWidth; popup.classList.add('tap-anim');
+    if(el && el.style){ el.style.transition = "transform .3s"; el.style.transform = "scale(1.4) rotate(20deg)"; el.style.opacity = "0"; setTimeout(()=>{ el.style.opacity="1"; el.style.transform=""; }, 800); }
     const h = new ethers.Contract(HUNT_ADDRESS, HUNT_ABI, signer);
     const tx = await h.tapDuck();
     await waitTx(tx);
-    alert("KENA! 🦆💥 Kamu dapet +1 BVK dari bebek!"); await refresh();
+    alert("KENA! 🪙💥 Kamu dapet +1 BVK dari koin!"); await refresh();
   }catch(e){ alert("Tap gagal: " + (e.reason || e.message) + "\n\nCek: 1. Udah 10x tap hari ini? 2. Kontrak Hunt udah diisi BVK belum?"); }
 };
 window.doCheckin = async function(){

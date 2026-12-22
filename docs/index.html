@@ -12,7 +12,17 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:radial-gradient(600px 300px at 50% -50px,#1e2a5a,transparent),#070b1a;color:#fff;text-align:center;padding-bottom:30px}
-header{padding:28px 16px 5px}
+/* SOSMED ATAS */
+.topbar{background:#0a0f1e;border-bottom:1px solid #26305c;padding:10px 8px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:99}
+.soc{display:flex;align-items:center;gap:5px;background:#1a2342;border:1px solid #2a3560;color:#fff;text-decoration:none;padding:8px 12px;border-radius:20px;font-size:13px;font-weight:700}
+.soc span{font-size:15px}
+.soc-x{background:#000}
+.soc-ig{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af)}
+.soc-tt{background:#000}
+.soc-fb{background:#1877f2}
+.soc-th{background:#000}
+.soc-tg{background:#229ed9}
+header{padding:20px 16px 5px}
 .logo-wrap{width:120px;height:120px;margin:0 auto;border-radius:20px;box-shadow:0 0 20px rgba(168,85,247,.5)}
 .logo{width:100%;height:100%;border-radius:20px;object-fit:cover;display:block}
 p.sub{color:#9aa3c7;margin:0;font-size:14px}
@@ -41,10 +51,22 @@ td,th{padding:8px;border-bottom:1px dashed #26305c;text-align:left}
 </style>
 </head>
 <body>
+
+<!-- LOGO MEDIA SOSIAL DI ATAS WEBSITE -->
+<div class="topbar">
+<a class="soc soc-x" href="https://x.com/bovikatoken" target="_blank"><span>𝕏</span> X</a>
+<a class="soc soc-ig" href="https://www.instagram.com/bovikatoken" target="_blank"><span>📸</span> IG</a>
+<a class="soc soc-tt" href="https://vm.tiktok.com/ZS9apH1chNRG4-3euP8/" target="_blank"><span>🎵</span> TikTok</a>
+<a class="soc soc-fb" href="https://www.facebook.com/profile.php?id=61597502653076" target="_blank"><span>f</span> FB</a>
+<a class="soc soc-th" href="https://www.threads.com/@bovikatoken" target="_blank"><span>@</span> Threads</a>
+<a class="soc soc-tg" href="https://t.me/bovikatokencommunity" target="_blank"><span>✈️</span> Telegram</a>
+</div>
+
 <header>
 <div class="logo-wrap"><img class="logo" src="IMG-20261222-WA0145.webp"></div>
 <p class="sub">Mine BVK • Polygon Network • Affiliate 20 Level</p>
 <div class="badge">🔥 50 BVK / Mining • Bonus Affiliate s/d 20 BVK</div>
+<div class="small">👆 Follow semua sosmed BOVIKA di atas ya, biar nggak ketinggalan info Airdrop!</div>
 </header>
 
 <div class="card">
@@ -141,6 +163,15 @@ td,th{padding:8px;border-bottom:1px dashed #26305c;text-align:left}
 <div class="small">Selalu cek CA sama persis, hati-hati CA palsu!</div>
 </div>
 
+<div class="card" style="text-align:center">
+<h3 style="text-align:left">🌐 Follow BOVIKA</h3>
+<div class="small" style="font-size:14px;color:#fff;line-height:2">
+X: @bovikatoken • IG: @bovikatoken<br>
+TikTok: @bovikatoken • Threads: @bovikatoken<br>
+FB: BOVIKA • Telegram: @bovikatokencommunity
+</div>
+</div>
+
 <script type="module">
 import { EthereumProvider } from "@walletconnect/ethereum-provider";
 const TOKEN_ADDRESS = "0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89";
@@ -151,15 +182,12 @@ const MINING_ABI = ["function mine() external","function canMine(address) view r
 let provider, signer, token, mining, user;
 let refFromUrl = new URLSearchParams(window.location.search).get('ref');
 function fmt(n){ return Number(ethers.formatUnits(n,18)).toLocaleString('en-US',{maximumFractionDigits:2}); }
-// FIX: Tunggu konfirmasi pakai RPC Polygon gratis, bukan via WalletConnect (Allnodes)
 async function waitTx(tx){
   try{
     const rpc = new ethers.JsonRpcProvider("https://polygon-rpc.com");
     const receipt = await rpc.waitForTransaction(tx.hash, 1, 60000);
     return receipt;
   }catch(e){
-    // Kalau RPC lambat, anggap sukses karena hash sudah ada, refresh aja
-    console.log("waitTx fallback:", e.message);
     await new Promise(r=>setTimeout(r,8000));
     return null;
   }

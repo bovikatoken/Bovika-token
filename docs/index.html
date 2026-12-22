@@ -167,33 +167,36 @@ const TOKEN_ABI = ["function balanceOf(address) view returns (uint256)"];
 const MINING_ABI = ["function mine() external","function canMine(address) view returns (bool)","function totalMinedByUser(address) view returns (uint256)","function register(address) external","function referrer(address) view returns (address)","function pendingBonus(address) view returns (uint256)","function totalBonusClaimed(address) view returns (uint256)","function totalReferrals(address) view returns (uint256)","function totalDownline(address) view returns (uint256)","function claimBonus() external","event Registered(address indexed user, address indexed referrer)"];
 let provider, signer, token, mining, user;
 let refFromUrl = new URLSearchParams(window.location.search).get('ref');
-function fmt(n){ return Number(ethers.formatUnits(n,18)).toLocaleString('en-US',{maximumFractionDigits:2}); }
+function fmt(n){ try{ return Number(ethers.formatUnits(n,18)).toLocaleString('en-US',{maximumFractionDigits:2}); }catch(e){ return "0"; } }
 async function waitTx(tx){
   try{
     const rpc = new ethers.JsonRpcProvider("https://polygon-rpc.com");
     await rpc.waitForTransaction(tx.hash, 1, 60000);
   }catch(e){ await new Promise(r=>setTimeout(r,8000)); }
 }
+// FIX: tiap panggil kontrak dibungkus try sendiri, jadi kalau 1 gagal, yang lain tetap jalan
+async function safeCall(fn, fallback){
+  try{ const v = await fn(); return v; }catch(e){ console.log("safeCall gagal:", e.message); return fallback; }
+}
 async function loadDownline(){
   if(!user) return;
+  const box = document.getElementById('downList');
   try{
     const rpc = new ethers.JsonRpcProvider("https://polygon-rpc.com");
     const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, rpc);
     const iface = new ethers.Interface(MINING_ABI);
     const topic = iface.getEvent("Registered").topicHash;
     const logs = await rpc.getLogs({ address: MINING_ADDRESS, fromBlock: 99470000, toBlock: "latest", topics: [topic, null, ethers.zeroPadValue(user.toLowerCase(),32)] });
-    const box = document.getElementById('downList');
     if(logs.length === 0){ box.innerHTML = '<div class="small">Belum ada yang daftar pakai link kamu. Share link referral kamu sekarang!</div>'; return; }
     let html = "";
     for(let i=0;i<logs.length;i++){
       const parsed = iface.parseLog(logs[i]);
       const addr = parsed.args.user;
-      let mined = "0";
-      try{ mined = fmt(await m.totalMinedByUser(addr)); }catch(e){}
-      html += '<div class="down-item">👤 ' + addr.slice(0,6) + '...' + addr.slice(-4) + ' <br>Level 1 • Total Mining: ' + mined + ' BVK<br><span style="color:#8b93b8;font-size:11px">' + addr + '</span></div>';
+      const mined = await safeCall(()=>m.totalMinedByUser(addr), 0n);
+      html += '<div class="down-item">👤 ' + addr.slice(0,6) + '...' + addr.slice(-4) + ' <br>Level 1 • Total Mining: ' + fmt(mined) + ' BVK<br><span style="color:#8b93b8;font-size:11px">' + addr + '</span></div>';
     }
     box.innerHTML = html;
-  }catch(e){ document.getElementById('downList').innerHTML = '<div class="small">Gagal load daftar: ' + e.message + '. Coba Refresh lagi.</div>'; }
+  }catch(e){ box.innerHTML = '<div class="small">Gagal load daftar, tapi referral kamu tetap tercatat di kontrak. Coba Refresh lagi.<br>(' + e.message.slice(0,80) + ')</div>'; }
 }
 async function setup(eth){
   provider = new ethers.BrowserProvider(eth);
@@ -234,27 +237,25 @@ window.connectWC = async function(){
   }catch(e){ alert("WalletConnect gagal: " + e.message); }
 };
 window.refresh = async function(){
-  if(!token || !user) return;
-  try{
-    const rpc = new ethers.JsonRpcProvider("https://polygon-rpc.com");
-    const t = new ethers.Contract(TOKEN_ADDRESS, TOKEN_ABI, rpc);
-    const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, rpc);
-    const bal = await t.balanceOf(user);
-    const tm = await m.totalMinedByUser(user);
-    const can = await m.canMine(user);
-    const pending = await m.pendingBonus(user);
-    const claimed = await m.totalBonusClaimed(user);
-    const r1 = await m.totalReferrals(user);
-    const down = await m.totalDownline(user);
-    document.getElementById('bal').textContent = fmt(bal) + " BVK";
-    document.getElementById('tm').textContent = fmt(tm) + " BVK";
-    document.getElementById('can').textContent = can ? "YA ✅" : "BELUM - COOLDOWN";
-    document.getElementById('pending').textContent = fmt(pending) + " BVK";
-    document.getElementById('claimed').textContent = fmt(claimed) + " BVK";
-    document.getElementById('ref1').textContent = r1.toString() + " orang";
-    document.getElementById('downline').textContent = down.toString() + " orang";
-    await loadDownline();
-  }catch(e){ console.log("Refresh error:", e.message); }
+  if(!token || !user){ alert("Connect dulu!"); return; }
+  const rpc = new ethers.JsonRpcProvider("https://polygon-rpc.com");
+  const t = new ethers.Contract(TOKEN_ADDRESS, TOKEN_ABI, rpc);
+  const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, rpc);
+  const bal = await safeCall(()=>t.balanceOf(user), 0n);
+  document.getElementById('bal').textContent = fmt(bal) + " BVK";
+  const tm = await safeCall(()=>m.totalMinedByUser(user), 0n);
+  document.getElementById('tm').textContent = fmt(tm) + " BVK";
+  const can = await safeCall(()=>m.canMine(user), false);
+  document.getElementById('can').textContent = can ? "YA ✅" : "BELUM - COOLDOWN";
+  const pending = await safeCall(()=>m.pendingBonus(user), 0n);
+  document.getElementById('pending').textContent = fmt(pending) + " BVK";
+  const claimed = await safeCall(()=>m.totalBonusClaimed(user), 0n);
+  document.getElementById('claimed').textContent = fmt(claimed) + " BVK";
+  const r1 = await safeCall(()=>m.totalReferrals(user), 0n);
+  document.getElementById('ref1').textContent = r1.toString() + " orang";
+  const down = await safeCall(()=>m.totalDownline(user), r1);
+  document.getElementById('downline').textContent = down.toString() + " orang";
+  await loadDownline();
 };
 window.doMine = async function(){
   if(!mining) return alert("Belum connect wallet.");

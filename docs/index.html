@@ -27,7 +27,6 @@ p.sub{color:#AAB0D0;margin:0;font-size:14px;line-height:1.6}
 .card h3{margin:0 0 6px;font-size:18px;color:#fff}
 .card .desc{color:#AAB0D0;font-size:13px;margin:0 0 12px}
 .big{font-size:34px;font-weight:900;color:#fff}
-.big span{color:#F5C344}
 .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #2A3560;font-size:15px}
 .row span{color:#EDEDF2}
 .row b{color:#F5C344;font-weight:900}
@@ -51,7 +50,6 @@ button{width:100%;padding:16px;border:0;border-radius:14px;font-weight:900;font-
 .pill{display:inline-block;background:#1A2342;border:1px solid #2A3560;padding:5px 10px;border-radius:20px;font-size:12px;margin:3px;color:#EDEDEF}
 .ca-box{background:#070D2B;padding:12px;border-radius:12px;word-break:break-all;font-size:13px;color:#F5C344;margin-top:6px;border:1px solid #2A3560}
 h2{font-size:24px;margin:28px 0 0;color:#fff;position:relative;z-index:2}
-h2 span{color:#F5C344}
 .center{text-align:center}
 table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
 td,th{padding:9px;border-bottom:1px solid #2A3560;text-align:left;color:#EDEDEF}
@@ -63,43 +61,43 @@ th{color:#F5C344}
 .legend div{background:#0E1433;border:1px solid #2A3560;border-radius:12px;padding:12px;text-align:left;font-size:14px}
 .legend b{color:#F5C344}
 .legend span{color:#AAB0D0;font-size:12px}
-/* === BEBEK TERBANG BOVIKA === */
-/* === BEBEK TERBANG BOVIKA - MAJU KE KIRI + GEDE === */
+/* === BEBEK GEDE + MAJU - 3 LAPIS BIAR NGGAK GAGAL === */
 .sky{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden}
-.duck{position:absolute;right:-150px;left:auto;animation:flyLeft linear infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
-.duck span{display:block;animation:flap2 .4s ease-in-out infinite alternate}
-.duck1{top:8%;animation-duration:11s;animation-delay:0s;font-size:95px}
-.duck2{top:18%;animation-duration:15s;animation-delay:3s;font-size:70px;opacity:.95}
-.duck3{top:28%;animation-duration:19s;animation-delay:6s;font-size:80px;opacity:.9}
-.duck4{top:12%;animation-duration:13s;animation-delay:8s;font-size:55px;opacity:.85}
-.duck5{top:38%;animation-duration:22s;animation-delay:1s;font-size:60px;opacity:.8}
-@keyframes flyLeft{
+.duck{position:absolute;left:-180px;animation:flyMaju linear infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6))}
+.duck .flip{display:block;transform:scaleX(-1)}
+.duck .flap{display:block;animation:flapMaju .4s ease-in-out infinite alternate}
+.duck1{top:6%;animation-duration:10s;animation-delay:0s;font-size:110px}
+.duck2{top:16%;animation-duration:14s;animation-delay:2s;font-size:85px;opacity:.95}
+.duck3{top:26%;animation-duration:18s;animation-delay:5s;font-size:95px;opacity:.9}
+.duck4{top:10%;animation-duration:12s;animation-delay:7s;font-size:65px;opacity:.85}
+.duck5{top:36%;animation-duration:21s;animation-delay:1s;font-size:70px;opacity:.8}
+@keyframes flyMaju{
   0%{transform:translateX(0) translateY(0)}
-  25%{transform:translateX(-25vw) translateY(-20px)}
-  50%{transform:translateX(-50vw) translateY(10px)}
-  75%{transform:translateX(-75vw) translateY(-15px)}
-  100%{transform:translateX(-110vw) translateY(0)}
+  25%{transform:translateX(30vw) translateY(-25px)}
+  50%{transform:translateX(60vw) translateY(15px)}
+  75%{transform:translateX(85vw) translateY(-20px)}
+  100%{transform:translateX(115vw) translateY(0)}
 }
-@keyframes flap2{
+@keyframes flapMaju{
   from{transform:rotate(-10deg) translateY(0)}
-  to{transform:rotate(10deg) translateY(-10px)}
+  to{transform:rotate(10deg) translateY(-12px)}
 }
-.cloud{position:absolute;background:#fff;opacity:.08;border-radius:50px;animation:cloudMove2 linear infinite}
-.cloud1{width:120px;height:30px;top:10%;animation-duration:40s}
-.cloud2{width:80px;height:22px;top:22%;animation-duration:55s;animation-delay:10s}
-@keyframes cloudMove2{
-  from{right:-150px}
-  to{right:110vw}
-}
-<!-- BEBEK TERBANG -->
+.cloud{position:absolute;background:#fff;opacity:.08;border-radius:50px;animation:cloudMaju linear infinite}
+.cloud1{width:140px;height:32px;top:9%;animation-duration:40s}
+.cloud2{width:90px;height:24px;top:22%;animation-duration:55s;animation-delay:10s}
+@keyframes cloudMaju{from{left:-160px}to{left:110vw}}
+</style>
+</head>
+<body>
+<!-- BEBEK GEDE + MAJU -->
 <div class="sky">
 <div class="cloud cloud1"></div>
 <div class="cloud cloud2"></div>
-<div class="duck duck1"><span>🦆</span></div>
-<div class="duck duck2"><span>🦆</span></div>
-<div class="duck duck3"><span>🦆</span></div>
-<div class="duck duck4"><span>🦆</span></div>
-<div class="duck duck5"><span>🦆</span></div>
+<div class="duck duck1"><span class="flip"><span class="flap">🦆</span></span></div>
+<div class="duck duck2"><span class="flip"><span class="flap">🦆</span></span></div>
+<div class="duck duck3"><span class="flip"><span class="flap">🦆</span></span></div>
+<div class="duck duck4"><span class="flip"><span class="flap">🦆</span></span></div>
+<div class="duck duck5"><span class="flip"><span class="flap">🦆</span></span></div>
 </div>
 <div class="topbar">
 <a class="soc" href="https://x.com/bovikatoken" target="_blank"><span>𝕏</span> X</a>
@@ -110,7 +108,7 @@ th{color:#F5C344}
 <a class="soc" href="https://t.me/bovikatokencommunity" target="_blank"><span>✈️</span> Telegram</a>
 </div>
 <header>
-<div class="eyebrow">BACK OFFICE OVERVIEW</div>
+<div class="eyebrow">BACKOFFICE OVERVIEW</div>
 <div class="logo-wrap"><img class="logo" src="IMG-20261222-WA0145.webp"></div>
 <h1>Welcome back to<br><span>BOVIKA.</span></h1>
 <p class="sub">Connect your wallet to see your deposits, rewards and community activity.</p>

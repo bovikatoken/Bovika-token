@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BOVIKA - Mine + Hunt Koin + Staking BVK</title>
+<title>BOVIKA - Mine + Hunt Koin BVK</title>
 <link rel="icon" href="IMG-20261222-WA0053.jpg">
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js"></script>
 <script type="importmap">
@@ -15,7 +15,7 @@ body{margin:0;font-family:Arial,sans-serif;background:#070D2B;color:#EDEDF2;text
 .topbar{background:#0A0F2A;border-bottom:1px solid #2A3560;padding:12px 8px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:99}
 .soc{display:flex;align-items:center;gap:5px;background:#1E9E52;border:1px solid #2BBF66;color:#fff;text-decoration:none;padding:9px 13px;border-radius:20px;font-size:13px;font-weight:700}
 .soc span{font-size:15px}
-header{padding:22px 16px 5px;position:relative;z-index:2}
+header{padding:145px 16px 5px;position:relative;z-index:2}
 .eyebrow{color:#F5C344;letter-spacing:3px;font-size:12px;font-weight:900}
 .logo-wrap{width:110px;height:110px;margin:14px auto;border-radius:22px;box-shadow:0 0 30px rgba(245,195,68,.4);border:2px solid #F5C344}
 .logo{width:100%;height:100%;border-radius:20px;object-fit:cover;display:block}
@@ -37,8 +37,6 @@ button{width:100%;padding:16px;border:0;border-radius:14px;font-weight:900;font-
 .btn-refresh{background:#EDEDF2;color:#1A1A1A}
 .btn-claim{background:#2EB872;color:#fff}
 .btn-copy{background:#1A2342;color:#8AD8FF;border:1px solid #2A3560;padding:11px;font-size:13px;margin-top:8px}
-.btn-stake{background:linear-gradient(90deg,#8A6AD9,#2E7DE8);color:#fff}
-.btn-unstake{background:#E88A8A;color:#1A1A1A}
 .small{font-size:12px;color:#AAB0D0;margin-top:10px;line-height:1.6;text-align:center}
 .addr{font-size:13px;background:#070D2B;padding:12px;border-radius:12px;word-break:break-all;color:#8AD8FF;border:1px solid #2A3560}
 input{width:100%;padding:15px;border-radius:12px;border:1px solid #2A3560;background:#070D2B;color:#fff;font-size:16px;font-weight:700;text-align:center;margin-top:10px;outline:none}
@@ -59,34 +57,26 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
 td,th{padding:9px;border-bottom:1px solid #2A3560;text-align:left;color:#EDEDEF}
 th{color:#F5C344}
 .down-item{background:#070D2B;border:1px solid #2A3560;border-radius:12px;padding:11px;margin-top:8px;font-size:13px;color:#EDEDEF}
-.donut{width:180px;height:180px;border-radius:50%;margin:16px auto;background:conic-gradient(#F5C344 0 50%,#2E7DE8 50% 70%,#2EB872 70% 85%,#8A6AD9 85% 95%,#E88A8A 95% 100%);display:flex;align-items:center;justify-content:center}
-.donut-in{width:120px;height:120px;background:#0E1433;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.legend{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.legend div{background:#0E1433;border:1px solid #2A3560;border-radius:12px;padding:12px;text-align:left;font-size:14px}
-.legend b{color:#F5C344}
-.legend span{color:#AAB0D0;font-size:12px}
-.sky{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:60;overflow:hidden}
-.duck{position:absolute;left:-180px;animation:flyMaju linear infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6));cursor:pointer;pointer-events:auto !important}
+.sky{position:fixed;top:0;left:0;width:100%;height:140px;pointer-events:none;z-index:60;overflow:hidden}
+.duck{position:absolute;left:-80px;animation:flyMaju linear infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6));cursor:pointer;pointer-events:auto !important}
 .duck:active{transform:scale(1.2)}
 .duck .flip{display:block;transform:none}
 .duck .flap{display:block;animation:flapMaju .4s ease-in-out infinite alternate}
-.coin-logo{width:1em;height:1em;border-radius:50%;object-fit:cover;box-shadow:0 0 20px rgba(245,195,68,.8);border:2px solid #F5C344;vertical-align:middle}
-.duck1{top:6%;animation-duration:10s;animation-delay:0s;font-size:110px}
-.duck2{top:16%;animation-duration:14s;animation-delay:2s;font-size:85px;opacity:.95}
-.duck3{top:26%;animation-duration:18s;animation-delay:5s;font-size:95px;opacity:.9}
-.duck4{top:10%;animation-duration:12s;animation-delay:7s;font-size:65px;opacity:.85}
-.duck5{top:36%;animation-duration:21s;animation-delay:1s;font-size:70px;opacity:.8}
-@keyframes flyMaju{0%{transform:translateX(0) translateY(0)}25%{transform:translateX(30vw) translateY(-25px)}50%{transform:translateX(60vw) translateY(15px)}75%{transform:translateX(85vw) translateY(-20px)}100%{transform:translateX(115vw) translateY(0)}}
-@keyframes flapMaju{from{transform:rotate(-10deg) translateY(0)}to{transform:rotate(10deg) translateY(-12px)}}
+.coin-logo{width:1em;height:1em;border-radius:50%;object-fit:cover;box-shadow:0 0 12px rgba(245,195,68,.8);border:2px solid #F5C344;vertical-align:middle}
+.duck1{top:8px;animation-duration:10s;animation-delay:0s;font-size:52px}
+.duck2{top:55px;animation-duration:14s;animation-delay:2s;font-size:42px;opacity:.95}
+.duck3{top:25px;animation-duration:18s;animation-delay:5s;font-size:48px;opacity:.9}
+.duck4{top:75px;animation-duration:12s;animation-delay:7s;font-size:36px;opacity:.85}
+.duck5{top:5px;animation-duration:21s;animation-delay:1s;font-size:40px;opacity:.8}
+@keyframes flyMaju{0%{transform:translateX(0) translateY(0)}50%{transform:translateX(55vw) translateY(8px)}100%{transform:translateX(115vw) translateY(0)}}
+@keyframes flapMaju{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(8deg) translateY(-6px)}}
 .cloud{position:absolute;background:#fff;opacity:.08;border-radius:50px;animation:cloudMaju linear infinite}
-.cloud1{width:140px;height:32px;top:9%;animation-duration:40s}
-.cloud2{width:90px;height:24px;top:22%;animation-duration:55s;animation-delay:10s}
-@keyframes cloudMaju{from{left:-160px}to{left:110vw}}
+.cloud1{width:100px;height:22px;top:10px;animation-duration:40s}
+.cloud2{width:70px;height:18px;top:60px;animation-duration:55s;animation-delay:10s}
+@keyframes cloudMaju{from{left:-120px}to{left:110vw}}
 #tapPopup{position:fixed;z-index:999;pointer-events:none;font-size:32px;font-weight:900;color:#F5C344;text-shadow:0 2px 10px #000;display:none;left:50%;top:30%}
 .tap-anim{animation:tapPop 1s ease-out forwards}
 @keyframes tapPop{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-80px) scale(1.5)}}
-.stake-box{background:linear-gradient(180deg,#1A2342,#0E1433);border:1px solid #8A6AD9;border-radius:20px;padding:18px;margin-top:12px}
-.apy-big{font-size:42px;font-weight:900;color:#B89AE8;text-align:center}
 .streak-box{background:linear-gradient(180deg,#2A1A00,#0E1433);border:2px solid #F5C344;border-radius:20px;padding:18px;text-align:center}
 </style>
 </head>
@@ -113,7 +103,7 @@ th{color:#F5C344}
 <div class="eyebrow">BACKOFFICE OVERVIEW</div>
 <div class="logo-wrap"><img class="logo" src="IMG-20261222-WA0053.jpg"></div>
 <h1>Welcome back to<br><span>BOVIKA.</span></h1>
-<p class="sub">Mine • Hunt Koin • Streak • Stake • Affiliate 20 Level</p>
+<p class="sub">Mine • Hunt Koin • Streak • Affiliate 20 Level</p>
 <div class="badge">🪙 TAP KOIN = +1 BVK • 🔥 STREAK 7 HARI = +50 BVK • ⛏️ MINING 50 BVK</div>
 </header>
 <div class="card">
@@ -158,25 +148,6 @@ th{color:#F5C344}
 <h3 style="text-align:left">⛏️ Mining</h3>
 <p class="desc" style="text-align:left">Mine daily • 50 BVK per mining • Cooldown 24 jam</p>
 <button class="btn-mine" onclick="doMine()">⛏️ MINE SEKARANG +50 BVK</button>
-</div>
-<div class="card">
-<h3>💰 Staking BVK</h3>
-<p class="desc">Kunci BVK kamu, dapet reward otomatis! Lock 30 hari.</p>
-<div class="stake-box">
-<div class="apy-big">10% <span style="font-size:16px;color:#EDEDEF">/ 30 Hari</span></div>
-<div class="small" style="color:#B89AE8">≈ 120% APY • Reward dibayar BVK</div>
-<div style="margin-top:16px">
-<div class="row"><span>BVK Kamu Yang Di-Stake</span><b id="myStaked" style="color:#B89AE8">-</b></div>
-<div class="row"><span>Reward Staking Pending</span><b id="stakeReward" style="color:#2EB872">-</b></div>
-<div class="row"><span>Total BVK Di-Stake Semua User</span><b id="totalStaked">-</b></div>
-</div>
-<input id="stakeAmount" type="number" placeholder="Jumlah BVK mau di-stake, contoh: 1000">
-<button class="btn-stake" onclick="doStake()">💰 STAKE BVK SEKARANG</button>
-<button class="btn-claim" onclick="claimStakeReward()">🎁 CLAIM REWARD STAKING</button>
-<input id="unstakeAmount" type="number" placeholder="Jumlah BVK mau di-unstake">
-<button class="btn-unstake" onclick="doUnstake()">🔓 UNSTAKE BVK (Setelah 30 Hari)</button>
-<div class="small">Deploy kontrak Staking dulu di Remix, baru fitur ini aktif. Kontrak Hunt & Streak sudah aktif!</div>
-</div>
 </div>
 <div class="card">
 <h3>🤝 Affiliate 20 Level</h3>
@@ -245,14 +216,12 @@ import { EthereumProvider } from "@walletconnect/ethereum-provider";
 const TOKEN_ADDRESS = "0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89";
 const MINING_ADDRESS = "0x64e88eb01CC046c82E02AC7e45f5d89Bf9caF9B1";
 const HUNT_ADDRESS = "0x1d8aD5221Fa6Ca95127b2C603b1Bcb0ccE5fd8eF";
-const STAKING_ADDRESS = "0xSTAKING_CONTRACT_BARU_KAMU";
 const PROJECT_ID = "418b790263a6c28e6c51ff91d3245ee4";
 const RPC_URL = "https://polygon-bor-rpc.publicnode.com";
-const TOKEN_ABI = ["function balanceOf(address) view returns (uint256)","function approve(address spender, uint256 amount) external returns (bool)","function allowance(address owner, address spender) view returns (uint256)"];
+const TOKEN_ABI = ["function balanceOf(address) view returns (uint256)"];
 const MINING_ABI = ["function mine() external","function canMine(address) view returns (bool)","function totalMinedByUser(address) view returns (uint256)","function register(address) external","function referrer(address) view returns (address)","function pendingBonus(address) view returns (uint256)","function totalBonusClaimed(address) view returns (uint256)","function totalReferrals(address) view returns (uint256)","function totalDownline(address) view returns (uint256)","function claimBonus() external","event Registered(address indexed user, address indexed referrer)"];
-const STAKING_ABI = ["function stake(uint256 amount) external","function unstake(uint256 amount) external","function claimReward() external","function pendingReward(address user) view returns (uint256)","function getStaked(address user) view returns (uint256)","function totalStaked() view returns (uint256)"];
 const HUNT_ABI = ["function tapDuck() external","function checkin() external","function getHuntLeft(address) view returns (uint256)","function getStreak(address) view returns (uint256)"];
-let provider, signer, token, mining, staking, user;
+let provider, signer, token, mining, user;
 let refFromUrl = new URLSearchParams(window.location.search).get('ref');
 function fmt(n){ if(n===null||n===undefined) return "-"; try{ return Number(ethers.formatUnits(n,18)).toLocaleString('en-US',{maximumFractionDigits:2}); }catch(e){ return "-"; } }
 async function waitTx(tx){ try{ const rpc = new ethers.JsonRpcProvider(RPC_URL); await rpc.waitForTransaction(tx.hash, 1, 60000); }catch(e){ await new Promise(r=>setTimeout(r,8000)); } }
@@ -283,26 +252,12 @@ async function loadHunt(){
     if(left!==null) document.getElementById('huntLeft').textContent = left.toString() + "x tap lagi";
   }catch(e){ console.log("hunt:", e.message); }
 }
-async function loadStaking(){
-  if(!user) return;
-  try{
-    if(!ethers.isAddress(STAKING_ADDRESS)) { document.getElementById('myStaked').textContent = "Deploy dulu!"; return; }
-    const s = new ethers.Contract(STAKING_ADDRESS, STAKING_ABI, provider);
-    const my = await safeCall(()=>s.getStaked(user));
-    document.getElementById('myStaked').textContent = my===null ? "-" : fmt(my) + " BVK";
-    const rew = await safeCall(()=>s.pendingReward(user));
-    document.getElementById('stakeReward').textContent = rew===null ? "-" : fmt(rew) + " BVK";
-    const tot = await safeCall(()=>s.totalStaked());
-    document.getElementById('totalStaked').textContent = tot===null ? "-" : fmt(tot) + " BVK";
-  }catch(e){ console.log("loadStaking:", e.message); }
-}
 async function setup(eth){
   provider = new ethers.BrowserProvider(eth);
   signer = await provider.getSigner();
   user = await signer.getAddress();
   token = new ethers.Contract(TOKEN_ADDRESS, TOKEN_ABI, provider);
   mining = new ethers.Contract(MINING_ADDRESS, MINING_ABI, provider);
-  if(ethers.isAddress(STAKING_ADDRESS)) staking = new ethers.Contract(STAKING_ADDRESS, STAKING_ABI, provider);
   document.getElementById('addr').textContent = "✅ " + user.slice(0,6) + "..." + user.slice(-4);
   const base = window.location.origin + window.location.pathname;
   document.getElementById('myRefLink').textContent = base + "?ref=" + user;
@@ -350,7 +305,7 @@ window.refresh = async function(){
   document.getElementById('ref1').textContent = r1===null ? "-" : r1.toString() + " orang";
   const down = await safeCall(()=>m.totalDownline(user));
   document.getElementById('downline').textContent = down===null ? (r1===null ? "-" : r1.toString() + " orang") : down.toString() + " orang";
-  await loadHunt(); await loadStaking();
+  await loadHunt();
   try{ await loadDownline(); }catch(e){ console.log("downline skip"); }
 };
 window.doMine = async function(){ if(!mining) return alert("Belum connect wallet."); try{ const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer); const tx = await m.mine(); alert("Transaksi Mining terkirim! Hash: " + tx.hash); await waitTx(tx); alert("Mining berhasil! +50 BVK 🎉"); await refresh(); }catch(e){ alert("Mining gagal: " + (e.reason || e.message)); } };
@@ -376,34 +331,6 @@ window.doCheckin = async function(){
     await waitTx(tx);
     alert("Check-in berhasil! 🔥 Streak kamu nambah!"); await refresh();
   }catch(e){ alert("Check-in gagal: " + (e.reason || e.message)); }
-};
-window.doStake = async function(){
-  if(!signer) return alert("Connect wallet dulu!");
-  if(!ethers.isAddress(STAKING_ADDRESS)) return alert("Kontrak Staking belum di-deploy! Deploy dulu di Remix, lalu ganti STAKING_ADDRESS.");
-  const val = document.getElementById('stakeAmount').value;
-  if(!val || Number(val) <= 0) return alert("Isi jumlah BVK yang mau di-stake dulu!");
-  try{
-    const amount = ethers.parseUnits(val, 18);
-    const tk = new ethers.Contract(TOKEN_ADDRESS, TOKEN_ABI, signer);
-    const allowance = await tk.allowance(user, STAKING_ADDRESS);
-    if(allowance < amount){ alert("Step 1/2: Approve BVK dulu..."); const tx1 = await tk.approve(STAKING_ADDRESS, amount); await waitTx(tx1); }
-    alert("Step 2/2: Stake BVK...");
-    const s = new ethers.Contract(STAKING_ADDRESS, STAKING_ABI, signer);
-    const tx2 = await s.stake(amount); alert("Stake terkirim! Hash: " + tx2.hash); await waitTx(tx2);
-    alert("Berhasil Stake " + val + " BVK! 🎉"); await refresh();
-  }catch(e){ alert("Stake gagal: " + (e.reason || e.message)); }
-};
-window.doUnstake = async function(){
-  if(!signer) return alert("Connect wallet dulu!");
-  if(!ethers.isAddress(STAKING_ADDRESS)) return alert("Kontrak Staking belum di-deploy!");
-  const val = document.getElementById('unstakeAmount').value;
-  if(!val || Number(val) <= 0) return alert("Isi jumlah BVK yang mau di-unstake dulu!");
-  try{ const s = new ethers.Contract(STAKING_ADDRESS, STAKING_ABI, signer); const tx = await s.unstake(ethers.parseUnits(val, 18)); alert("Unstake terkirim! Hash: " + tx.hash); await waitTx(tx); alert("Berhasil Unstake " + val + " BVK! 🎉"); await refresh(); }catch(e){ alert("Unstake gagal: " + (e.reason || e.message)); }
-};
-window.claimStakeReward = async function(){
-  if(!signer) return alert("Connect wallet dulu!");
-  if(!ethers.isAddress(STAKING_ADDRESS)) return alert("Kontrak Staking belum di-deploy!");
-  try{ const s = new ethers.Contract(STAKING_ADDRESS, STAKING_ABI, signer); const tx = await s.claimReward(); alert("Claim Reward Staking terkirim! Hash: " + tx.hash); await waitTx(tx); alert("Reward Staking berhasil di-claim! 🎉"); await refresh(); }catch(e){ alert("Claim reward gagal: " + (e.reason || e.message)); }
 };
 window.copyRef = async function(){ const t = document.getElementById('myRefLink').textContent.trim(); if(t.includes("Connect dulu")) return alert("Connect dulu!"); try{ await navigator.clipboard.writeText(t); alert("Link referral berhasil di-copy!"); }catch(e){ prompt("Copy manual:", t); } };
 window.copyCA = async function(id){ const t = document.getElementById(id).textContent.trim(); try{ await navigator.clipboard.writeText(t); alert("CA berhasil di-copy!"); }catch(e){ prompt("Copy manual:", t); } };

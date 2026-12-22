@@ -64,39 +64,33 @@ th{color:#F5C344}
 .legend b{color:#F5C344}
 .legend span{color:#AAB0D0;font-size:12px}
 /* === BEBEK TERBANG BOVIKA === */
+/* === BEBEK TERBANG BOVIKA - MAJU KE KIRI + GEDE === */
 .sky{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden}
-.duck{position:absolute;left:-120px;font-size:52px;animation:fly linear infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
-.duck span{display:block;animation:flap .35s ease-in-out infinite alternate, bob .6s ease-in-out infinite alternate}
-.duck1{top:8%;animation-duration:11s;animation-delay:0s;font-size:56px}
-.duck2{top:18%;animation-duration:15s;animation-delay:3s;font-size:38px;opacity:.9}
-.duck3{top:28%;animation-duration:19s;animation-delay:6s;font-size:44px;opacity:.85}
-.duck4{top:12%;animation-duration:13s;animation-delay:8s;font-size:30px;opacity:.8}
-.duck5{top:38%;animation-duration:22s;animation-delay:1s;font-size:34px;opacity:.7}
-@keyframes fly{
-  0%{transform:translateX(-120px) translateY(0)}
-  25%{transform:translateX(25vw) translateY(-20px)}
-  50%{transform:translateX(50vw) translateY(10px)}
-  75%{transform:translateX(75vw) translateY(-15px)}
-  100%{transform:translateX(110vw) translateY(0)}
+.duck{position:absolute;right:-150px;left:auto;animation:flyLeft linear infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.duck span{display:block;animation:flap2 .4s ease-in-out infinite alternate}
+.duck1{top:8%;animation-duration:11s;animation-delay:0s;font-size:95px}
+.duck2{top:18%;animation-duration:15s;animation-delay:3s;font-size:70px;opacity:.95}
+.duck3{top:28%;animation-duration:19s;animation-delay:6s;font-size:80px;opacity:.9}
+.duck4{top:12%;animation-duration:13s;animation-delay:8s;font-size:55px;opacity:.85}
+.duck5{top:38%;animation-duration:22s;animation-delay:1s;font-size:60px;opacity:.8}
+@keyframes flyLeft{
+  0%{transform:translateX(0) translateY(0)}
+  25%{transform:translateX(-25vw) translateY(-20px)}
+  50%{transform:translateX(-50vw) translateY(10px)}
+  75%{transform:translateX(-75vw) translateY(-15px)}
+  100%{transform:translateX(-110vw) translateY(0)}
 }
-@keyframes flap{
-  from{transform:rotate(-8deg) scaleY(1)}
-  to{transform:rotate(8deg) scaleY(.92)}
+@keyframes flap2{
+  from{transform:rotate(-10deg) translateY(0)}
+  to{transform:rotate(10deg) translateY(-10px)}
 }
-@keyframes bob{
-  from{transform:translateY(0)}
-  to{transform:translateY(-8px)}
-}
-.cloud{position:absolute;background:#fff;opacity:.08;border-radius:50px;animation:cloudMove linear infinite}
+.cloud{position:absolute;background:#fff;opacity:.08;border-radius:50px;animation:cloudMove2 linear infinite}
 .cloud1{width:120px;height:30px;top:10%;animation-duration:40s}
 .cloud2{width:80px;height:22px;top:22%;animation-duration:55s;animation-delay:10s}
-@keyframes cloudMove{
-  from{left:-150px}
-  to{left:110vw}
+@keyframes cloudMove2{
+  from{right:-150px}
+  to{right:110vw}
 }
-</style>
-</head>
-<body>
 <!-- BEBEK TERBANG -->
 <div class="sky">
 <div class="cloud cloud1"></div>

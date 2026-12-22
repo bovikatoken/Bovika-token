@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BOVIKA - Mine BVK</title>
+<title>BOVIKA - Mine BVK | Tokenomic</title>
 <link rel="icon" href="IMG-20261222-WA0145.webp">
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js"></script>
 <script type="importmap">
@@ -26,90 +26,12 @@ button{width:100%;padding:15px;border:0;border-radius:14px;font-weight:900;font-
 .btn-wc{background:#3b82f6;color:#fff}
 .btn-mine{background:linear-gradient(90deg,#a855f7,#ec4899);color:#fff;font-size:18px;padding:17px}
 .btn-refresh{background:#fff;color:#000}
+.btn-copy{background:#1a2342;color:#a5f3fc;border:1px solid #2a3560;padding:10px;font-size:13px;margin-top:8px}
 .small{font-size:12px;color:#8b93b8;margin-top:10px;line-height:1.5;text-align:center}
 .addr{font-size:13px;background:#0a0f1e;padding:10px;border-radius:10px;word-break:break-all;color:#a5f3fc}
-</style>
-</head>
-<body>
-<header>
-<div class="logo-wrap"><img class="logo" src="IMG-20261222-WA0145.webp"></div>
-<p class="sub">Mine BVK • Polygon Network</p>
-<div class="badge">🔥 50 BVK / Mining • Tanpa Stake</div>
-</header>
-
-<div class="card">
-<h3>👛 Wallet</h3>
-<div class="addr" id="addr">Belum connect</div>
-<button class="btn-connect" onclick="connect()">CONNECT WALLET (di dalam Wallet App)</button>
-<button class="btn-wc" onclick="connectWC()">🔗 CONNECT VIA GOOGLE CHROME (WalletConnect)</button>
-<div class="small">Dari Chrome HP: klik tombol biru, scan QR pake TokenPocket / MetaMask.</div>
-</div>
-
-<div class="card">
-<h3>💰 Saldo BVK</h3>
-<div class="big" id="bal">-</div>
-<div style="margin-top:14px">
-<div class="row"><span>Reward / Mining</span><b>50 BVK</b></div>
-<div class="row"><span>Total Mined Kamu</span><b id="tm">-</b></div>
-<div class="row"><span>Bisa Mining?</span><b id="can" style="color:#4ade80">-</b></div>
-</div>
-<button class="btn-refresh" onclick="refresh()">↻ Refresh</button>
-</div>
-
-<div class="card" style="text-align:center">
-<h3 style="text-align:left">⛏️ Mining</h3>
-<button class="btn-mine" onclick="doMine()">⛏️ MINE SEKARANG +50 BVK</button>
-</div>
-
-<script type="module">
-import { EthereumProvider } from "@walletconnect/ethereum-provider";
-const TOKEN_ADDRESS = "0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89";
-const MINING_ADDRESS = "0xd07d80C6725268ed6738Defc7F409d170f6335EC";
-const PROJECT_ID = "418b790263a6c28e6c51ff91d3245ee4";
-const TOKEN_ABI = ["function balanceOf(address) view returns (uint256)"];
-const MINING_ABI = ["function mine() external","function canMine(address) view returns (bool)","function totalMinedByUser(address) view returns (uint256)"];
-let provider, signer, token, mining, user;
-
-async function setup(eth){
-  provider = new ethers.BrowserProvider(eth);
-  signer = await provider.getSigner();
-  user = await signer.getAddress();
-  token = new ethers.Contract(TOKEN_ADDRESS, TOKEN_ABI, provider);
-  mining = new ethers.Contract(MINING_ADDRESS, MINING_ABI, provider);
-  document.getElementById('addr').textContent = "✅ " + user.slice(0,6) + "..." + user.slice(-4);
-  await refresh();
-}
-window.connect = async function(){
-  try{
-    const eth = window.tokenpocket?.ethereum || window.ethereum || window.tokenpocket;
-    if(!eth) return alert("Buka dari dalam wallet, atau pakai tombol biru WalletConnect");
-    await setup(eth);
-  }catch(e){ alert("Connect gagal: " + e.message); }
-};
-window.connectWC = async function(){
-  try{
-    const wc = await EthereumProvider.init({ projectId: PROJECT_ID, chains: [137], showQrModal: true, methods: ["eth_sendTransaction","eth_signTransaction","personal_sign","eth_signTypedData"], events: ["chainChanged","accountsChanged"] });
-    await wc.connect();
-    await setup(wc);
-  }catch(e){ alert("WalletConnect gagal: " + e.message); }
-};
-window.refresh = async function(){
-  if(!token || !user) return;
-  const bal = await token.balanceOf(user);
-  const tm = await mining.totalMinedByUser(user);
-  const can = await mining.canMine(user);
-  document.getElementById('bal').textContent = Number(ethers.formatUnits(bal,18)).toLocaleString('en-US',{maximumFractionDigits:0}) + " BVK";
-  document.getElementById('tm').textContent = Number(ethers.formatUnits(tm,18)).toLocaleString('en-US',{maximumFractionDigits:0}) + " BVK";
-  document.getElementById('can').textContent = can ? "YA ✅" : "BELUM - COOLDOWN";
-};
-window.doMine = async function(){
-  if(!mining) return alert("Belum connect wallet.");
-  try{
-    const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer);
-    await (await m.mine()).wait();
-    alert("Mining berhasil! +50 BVK 🎉"); await refresh();
-  }catch(e){ alert("Mining gagal: " + (e.reason || e.message)); }
-};
-</script>
-</body>
-</html>
+.bar{height:12px;background:#0a0f1e;border-radius:10px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%}
+.pill{display:inline-block;background:#1a2342;border:1px solid #2a3560;padding:5px 10px;border-radius:20px;font-size:12px;margin:3px;color:#a5f3fc}
+.ca-box{background:#0a0f1e;padding:12px;border-radius:12px;word-break:break-all;font-size:13px;color:#facc15;margin-top:6px}
+h2{font-size:22px;margin:28px 0 0}
+.center

@@ -22,7 +22,6 @@ a{color:#F5C344;text-decoration:none}
 .card h2{font-size:18px;margin-bottom:6px}
 .card h3{font-size:15px;margin:14px 0 6px;color:#F5C344}
 .card p{font-size:13px;color:#AAB0D0;line-height:1.6}
-.card ul{font-size:13px;color:#AAB0D0;line-height:1.8;margin-left:18px}
 .big-num{font-size:36px;font-weight:900;color:#F5C344;text-align:center;margin:10px 0}
 .coin-btn{width:150px;height:150px;border-radius:50%;border:6px solid #F5C344;background:#000;cursor:pointer;display:block;margin:14px auto;box-shadow:0 0 30px rgba(245,195,68,.5);overflow:hidden;padding:0}
 .coin-btn img{width:100%;height:100%;object-fit:cover}
@@ -38,7 +37,7 @@ a{color:#F5C344;text-decoration:none}
 .mini{background:#070D2B;border:1px solid #2A3560;border-radius:14px;padding:12px;text-align:center}
 .mini b{font-size:18px;color:#F5C344;display:block}
 .mini span{font-size:11px;color:#AAB0D0}
-input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #2A3560;background:#070D2B;color:#fff;margin-top:10px}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid #2A3560;background:#070D2B;color:#fff;margin-top:10px}
 .small{font-size:11px;color:#888;text-align:center;line-height:1.6;margin-top:12px}
 .row{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px dashed #2A3560}
 .row:last-child{border:0}
@@ -74,6 +73,18 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #2A3560
       <div class="mini"><b>8,920</b><span>Bebek Terbunuh</span></div>
       <div class="mini"><b>45,600</b><span>BVK Di-Mining</span></div>
     </div>
+  </div>
+
+  <!-- KARTU SALDO - BARU! -->
+  <div class="card" style="text-align:center;border:2px solid #F5C344;background:linear-gradient(180deg,#1A234D,#131A3F);">
+    <div style="font-size:13px;color:#AAB0D0;">💰 SALDO BVK KAMU</div>
+    <div style="font-size:42px;font-weight:900;color:#F5C344;margin:6px 0;"><span id="saldoUtama">0</span> BVK</div>
+    <div style="font-size:12px;color:#AAB0D0;">Bebek kena hari ini: <b style="color:#fff;" id="saldoTap">0</b> / 10 • Streak: <b style="color:#fff;" id="saldoStreak">0</b> hari 🔥</div>
+    <div style="display:flex;gap:8px;margin-top:12px;">
+      <button onclick="tapCoin()" style="flex:1;padding:12px;border:0;border-radius:12px;background:#F5C344;color:#000;font-weight:900;cursor:pointer;">🦆 TAP BERBURU</button>
+      <button onclick="doMining()" style="flex:1;padding:12px;border:0;border-radius:12px;background:#2EB872;color:#fff;font-weight:900;cursor:pointer;">⛏️ MINING</button>
+    </div>
+    <div style="font-size:11px;color:#888;margin-top:8px;">Wallet: <b id="saldoWallet" style="color:#F5C344;">Belum Connect</b></div>
   </div>
 
   <div class="card">
@@ -179,7 +190,7 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #2A3560
   </div>
 
   <div class="card">
-    <h2>❓ FAQ - PERTANYAAN SERING DITANYA</h2>
+    <h2>❓ FAQ</h2>
     <div class="faq"><b>1. Duck Hunter itu apa?</b><p>Kamu adalah Hunter, bebek adalah buruan. Tap koin / bebek = berburu. 1 Tap = +1 BVK.</p></div>
     <div class="faq"><b>2. Berapa max berburu per hari?</b><p>Max 10x Tap / hari. Check-in 1x / hari. Mining 1x / hari.</p></div>
     <div class="faq"><b>3. Kenapa Streak saya reset?</b><p>Karena bolos check-in 1 hari. Streak harus check-in tiap hari tanpa putus!</p></div>
@@ -197,10 +208,25 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #2A3560
     <div class="row"><span>Tax Beli / Jual</span><b>0% / 0%</b></div>
     <div class="row"><span>Mint</span><b>No Mint</b></div>
     <div class="row"><span>Staking</span><b>TIDAK ADA</b></div>
-    <div style="margin-top:12px;text-align:center;">
+  </div>
+
+  <!-- MEDIA SOSIAL - BARU! -->
+  <div class="card" style="text-align:center;">
+    <h2>📱 FOLLOW BOVIKA!</h2>
+    <p>Join komunitas, biar nggak ketinggalan info airdrop & update!</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;">
+      <a href="https://instagram.com/bovikatoken" target="_blank" style="background:#E1306C;color:#fff;padding:14px;border-radius:12px;font-weight:900;display:block;">📸 Instagram<br><span style="font-size:11px;font-weight:400;">@bovikatoken</span></a>
+      <a href="https://t.me/bovikatoken" target="_blank" style="background:#229ED9;color:#fff;padding:14px;border-radius:12px;font-weight:900;display:block;">✈️ Telegram<br><span style="font-size:11px;font-weight:400;">@bovikatoken</span></a>
+      <a href="https://x.com/bovikatoken" target="_blank" style="background:#000;color:#fff;padding:14px;border-radius:12px;font-weight:900;display:block;border:1px solid #333;">𝕏 Twitter / X<br><span style="font-size:11px;font-weight:400;">@bovikatoken</span></a>
+      <a href="https://tiktok.com/@bovikatoken" target="_blank" style="background:#111;color:#fff;padding:14px;border-radius:12px;font-weight:900;display:block;border:1px solid #333;">🎵 TikTok<br><span style="font-size:11px;font-weight:400;">@bovikatoken</span></a>
+    </div>
+    <div style="margin-top:12px;">
+      <a href="https://wa.me/6281234567890?text=Halo%20BOVIKA!%20Mau%20tanya%20tentang%20BVK" target="_blank" style="background:#25D366;color:#fff;padding:14px;border-radius:12px;font-weight:900;display:block;">💬 Chat Admin via WhatsApp</a>
+    </div>
+    <p style="font-size:11px;margin-top:10px;">Ganti nomor WA di atas sama nomor WA admin kamu yang asli ya!</p>
+    <div style="margin-top:12px;">
       <a href="https://polygonscan.com" target="_blank">🔍 Polygonscan</a> • 
-      <a href="https://instagram.com/bovikatoken" target="_blank">📸 Instagram</a> • 
-      <a href="https://t.me/bovikatoken" target="_blank">✈️ Telegram</a>
+      <a href="https://instagram.com/bovikatoken" target="_blank">📸 @bovikatoken</a>
     </div>
   </div>
 
@@ -247,6 +273,10 @@ function render(){
     document.getElementById('connectBtn').textContent = w.slice(0,6)+'...'+w.slice(-4);
     document.getElementById('refLink').value = 'https://bovikatoken.github.io/Bovika-token/?ref='+w;
   }
+  const s1 = document.getElementById('saldoUtama'); if(s1) s1.textContent = huntBalance;
+  const s2 = document.getElementById('saldoTap'); if(s2) s2.textContent = tapCount;
+  const s3 = document.getElementById('saldoStreak'); if(s3) s3.textContent = streak;
+  const s4 = document.getElementById('saldoWallet'); if(s4) s4.textContent = w ? w.slice(0,6)+'...'+w.slice(-4) : 'Belum Connect';
   renderHistory();
   updateMiningTimer();
 }

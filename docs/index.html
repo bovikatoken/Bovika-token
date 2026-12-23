@@ -73,7 +73,7 @@ input{font-family:'Lucidity Condensed','Archivo Narrow','Arial Narrow',sans-seri
 <button class="btn" id="disconnectBtn" onclick="disconnectWallet()" style="display:none;background:#444;color:#fff;">❌ Disconnect</button>
 <button class="btn g" id="claimRefBtn" onclick="claimRef()">💰 Klaim Penghasilan Affiliate</button>
 </div>
-<div id="manualBox" style="display:none;max-width:520px;margin:10px auto 0;background:#070D2B;border:1px dashed #F5C344;border-radius:12px;padding:12px;">
+<div id="manualBox" style="display:block;max-width:520px;margin:10px auto 0;background:#070D2B;border:1px dashed #F5C344;border-radius:12px;padding:12px;">
 <p style="font-size:12px;">👛 Paste Alamat Wallet Kamu (0x...):</p>
 <input id="manualAddr" placeholder="0x..." style="width:100%;padding:12px;border-radius:10px;border:1px solid #2E3A6E;background:#0A0F2A;color:#fff;margin-top:6px;">
 <button class="btn y" onclick="pakaiAlamatManual()">✅ Pakai Alamat Ini</button>
@@ -237,7 +237,10 @@ var userAddr="";
 function shortAddr(a){return a.slice(0,6)+"..."+a.slice(-4);}
 function makeCallParams(toAddr,callData){
   var arr=[];
-  arr.push({to:toAddr,data:[STRIPPED]
+  var o={};
+  o.to=toAddr;
+  o.data=callData;
+  arr.push(o);
   arr.push(BLK);
   return arr;
 }
@@ -293,7 +296,7 @@ function disconnectWallet(){
   document.getElementById('walletInfo').style.display="none";
   document.getElementById('connectBtn').style.display="block";
   document.getElementById('disconnectBtn').style.display="none";
-  var box=document.getElementById('manualBox'); if(box) box.style.display="none";
+  var box=document.getElementById('manualBox'); if(box) box.style.display="block";
   document.getElementById('walletMsg').textContent="MetaMask • Paste Alamat • Polygon";
   updateRefUI();
 }

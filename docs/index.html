@@ -32,14 +32,12 @@ body{background:#070D2B;color:#fff;font-family:Arial;text-align:center}
 .dashGrid div{background:#070D2B;border-radius:12px;padding:10px}
 .dashGrid b{font-size:18px;display:block}
 .dashGrid span{font-size:11px;color:#AAB0D0}
-.layout-top{grid-column:1/-1}
-.layout-mid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px;align-items:start}
+.layout-mid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;align-items:start}
 .layout-mid .card{margin-top:0;height:100%}
 .layout-bottom{grid-column:1/-1}
 .badges{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
 .badges span{background:#070D2B;border:1px solid #F5C344;border-radius:20px;padding:8px 14px;font-size:12px;font-weight:900;color:#F5C344}
-@media(max-width:900px){.layout-mid{grid-template-columns:1fr 1fr}}
-@media(max-width:500px){.layout-mid{grid-template-columns:1fr}.wrap{max-width:440px}}
+@media(max-width:600px){.layout-mid{grid-template-columns:1fr}.wrap{max-width:440px}}
 </style>
 </head>
 <body>
@@ -82,31 +80,32 @@ body{background:#070D2B;color:#fff;font-family:Arial;text-align:center}
 </div>
 </div>
 
-<!-- TENGAH 3 KOLOM -->
+<!-- TENGAH 2 KOLOM - GABUNGAN -->
 <div class="layout-mid">
-<div class="card">
-<h2>🦆 DASHBOARD SAYA</h2>
-<p>Saldo BVK Anda</p>
-<div style="font-size:32px;font-weight:900;color:#F5C344;"><span id="saldo2">0</span> BVK</div>
+<!-- Kolom 1 : DASHBOARD + AFFILIATE GABUNG -->
+<div class="card" style="border:2px solid #2E7DE8;text-align:left;">
+<h2 style="text-align:center;">🦆 DASHBOARD SAYA</h2>
+<p style="text-align:center;">Saldo BVK Anda</p>
+<div style="font-size:32px;font-weight:900;color:#F5C344;text-align:center;"><span id="saldo2">0</span> BVK</div>
 <div class="row"><span>👥 Jumlah Affiliate:</span><b id="refCount" style="color:#2E7DE8;">0 Orang</b></div>
 <div class="row"><span>💰 Affiliate Belum Klaim:</span><b id="refEarn" style="color:#F5C344;">0 BVK</b></div>
-<p style="font-size:11px;">Total: Hunt + Mining + Affiliate = Saldo di atas!</p>
-</div>
-<div class="card" style="border:2px solid #2E7DE8;">
-<h2>👥 AFFILIATE</h2>
-<p>Bagikan link! 1 teman join = <b style="color:#F5C344;">+5 BVK!</b><br>10 Teman = +50 BVK<br>100 Teman = +500 BVK<br>1000 Teman = +5000 BVK</p>
+<p style="font-size:11px;text-align:center;">Total: Hunt + Mining + Affiliate = Saldo di atas!</p>
+<hr style="border:1px dashed #F5C344;margin:16px 0;">
+<h2 style="text-align:center;">👥 AFFILIATE</h2>
+<p style="text-align:center;">Bagikan link! 1 teman join = <b style="color:#F5C344;">+5 BVK!</b><br>10 Teman = +50 BVK<br>100 Teman = +500 BVK<br>1000 Teman = +5000 BVK</p>
 <div class="affBox">
 <p style="font-size:11px;">🔗 LINK REFERRAL KAMU:</p>
 <p id="refLink" style="font-size:11px;color:#fff;word-break:break-all;">https://bovikatoken.github.io/Bovika-token/?ref=BOVIKA</p>
 </div>
-<p id="refInfo" style="font-size:11px;margin-top:8px;">Konek wallet dulu biar link pakai alamat kamu!</p>
+<p id="refInfo" style="font-size:11px;margin-top:8px;text-align:center;">Konek wallet dulu biar link pakai alamat kamu!</p>
 <button class="btn b" onclick="copyRef()">📋 SALIN LINK REFERRAL</button>
-<p id="copyMsg" style="color:#2EB872;"></p>
+<p id="copyMsg" style="color:#2EB872;text-align:center;"></p>
 <p style="font-size:11px;">Kode Referral Teman:</p>
 <input id="refCodeInput" placeholder="Paste kode (0x...)" style="width:100%;padding:12px;border-radius:10px;border:1px solid #2E3A6E;background:#070D2B;color:#fff;margin-top:6px;">
 <button class="btn y" onclick="useRefCode()">🎁 PAKAI KODE +5 BVK</button>
-<p id="refCodeMsg" style="color:#2EB872;"></p>
+<p id="refCodeMsg" style="color:#2EB872;text-align:center;"></p>
 </div>
+<!-- Kolom 2 : TAP + MINING -->
 <div class="card" style="border:2px solid #F5C344;">
 <h2>🦆 TAP BEBEK HUNT!</h2>
 <button class="coin" id="coinBtn" onclick="tap()"><img src="Logo_20261223_082312_0000.png"></button>

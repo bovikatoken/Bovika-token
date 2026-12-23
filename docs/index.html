@@ -201,6 +201,83 @@ function mining(){
 function copy(){
   document.getElementById('copyMsg').textContent = '✅ Link tersalin! Bagikan ke teman!';
 }
+// ===== CONNECT WALLET =====
+var BVK_CA = "0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89";
+var userAddr = "";
+function shortAddr(a){ return a.slice(0,6)+"..."+a.slice(-4); }
+async function connectWallet(){
+  if(window.ethereum){
+    try{
+      document.getElementById('walletMsg').textContent = "⏳ Meminta koneksi...";
+      var accs = await window.ethereum.request({method:'eth_requestAccounts'});
+      userAddr = accs[0];
+      await loadWallet();
+      try{
+        await window.ethereum.request({method:'wallet_switchEthereumChain', params:[{chainId:'0x89'}]});
+      }catch(e){
+        if(e.code === 4902){
+          await window.ethereum.request({method:'wallet_addEthereumChain', params:[{chainId:'0x89', chainName:'Polygon Mainnet', nativeCurrency:{name:'POL', symbol:'POL', decimals:18}, rpcUrls:['https://polygon-rpc.com'], blockExplorerUrls:['https://polygonscan.com']}]});
+        }
+      }
+      await loadWallet();
+    }catch(e){
+      document.getElementById('walletMsg').textContent = "❌ Ditolak / Gagal: " + e.message;
+    }
+  } else {
+    var pilih = confirm("Wallet tidak ketemu di browser ini!\n\nOK = Buka di MetaMask App\nCancel = Masukkan Alamat Manual");
+    if(pilih){
+      window.open("https://metamask.app.link/dapp/bovikatoken.github.io/Bovika-token/", "_blank");
+    } else {
+      var manual = prompt("Paste alamat wallet kamu (0x...):");
+      if(manual && manual.startsWith("0x") && manual.length === 42){
+        userAddr = manual;
+        loadWallet();
+      } else if(manual){
+        alert("Alamat salah! Harus 0x... 42 karakter!");
+      }
+    }
+  }
+}
+async function loadWallet(){
+  if(!userAddr) return;
+  document.getElementById('walletStatus').textContent = "✅ Terkonek!";
+  document.getElementById('walletStatus').style.color = "#2EB872";
+  document.getElementById('walletInfo').style.display = "block";
+  document.getElementById('walletAddr').textContent = shortAddr(userAddr);
+  document.getElementById('walletGame').textContent = saldo + " BVK";
+  document.getElementById('connectBtn').style.display = "none";
+  document.getElementById('disconnectBtn').style.display = "block";
+  document.getElementById('walletMsg').textContent = "✅ Terkonek ke " + shortAddr(userAddr);
+  if(window.ethereum){
+    try{
+      var polHex = await window.ethereum.request({method:'eth_getBalance', params:[userAddr, 'latest']});
+      var pol = parseInt(polHex, 16) / 1e18;
+      document.getElementById('walletPOL').textContent = pol.toFixed(4) + " POL";
+      var data = "0x70a08231" + "000000000000000000000000" + userAddr.slice(2).toLowerCase();
+      var bvkHex = await window.ethereum.request({method:'eth_call', params:[{to:BVK_CA, data:data}, 'latest']});
+      var bvk = parseInt(bvkHex, 16) / 1e18;
+      document.getElementById('walletBVK').textContent = bvk.toLocaleString('id-ID') + " BVK";
+    }catch(e){
+      document.getElementById('walletBVK').textContent = "Cek di Polygonscan";
+    }
+  } else {
+    document.getElementById('walletPOL').textContent = "Buka di MetaMask untuk lihat";
+    document.getElementById('walletBVK').textContent = "Buka di MetaMask untuk lihat";
+  }
+}
+function disconnectWallet(){
+  userAddr = "";
+  document.getElementById('walletStatus').textContent = "Belum terkonek! Konek wallet biar saldo BVK asli kelihatan!";
+  document.getElementById('walletStatus').style.color = "#AAB0D0";
+  document.getElementById('walletInfo').style.display = "none";
+  document.getElementById('connectBtn').style.display = "block";
+  document.getElementById('disconnectBtn').style.display = "none";
+  document.getElementById('walletMsg').textContent = "Support: MetaMask • Trust Wallet • Browser Wallet";
+}
+if(window.ethereum && window.ethereum.selectedAddress){
+  userAddr = window.ethereum.selectedAddress;
+  loadWallet();
+}
 render();
 </script>
 </body>

@@ -164,8 +164,6 @@ input{font-family:'Lucidity Condensed','Archivo Narrow','Arial Narrow',sans-seri
 <p id="copyWalletMsg" style="color:#2EB872;text-align:center;"></p>
 <p style="font-size:11px;text-align:center;">⚠️ Hati-hati penipuan! Cuma pakai wallet resmi di atas! Admin nggak pernah minta kirim ke wallet lain!</p>
 </div>
-
-<!-- SATU KOTAK: HOLDER BOVIKA + TELEGRAM -->
 <div style="background:radial-gradient(circle at 50% 0%, #12205F 0%, #070D2B 60%);border:2px solid #229ED9;border-radius:24px;padding:28px 18px 22px;text-align:center;margin-top:12px;box-shadow:0 0 30px rgba(46,157,255,.45);">
 <img src="Logo_20261223_082312_0000.png" style="width:220px;max-width:75%;border-radius:50%;border:6px solid #F5C344;box-shadow:0 0 40px rgba(245,195,68,.6)">
 <h2 style="font-size:38px;color:#F5D67A;margin-top:18px;text-shadow:0 3px 0 #8A6D00">Holder Bovika</h2>
@@ -182,10 +180,9 @@ input{font-family:'Lucidity Condensed','Archivo Narrow','Arial Narrow',sans-seri
 </div>
 <p style="font-size:11px;color:#888;margin-top:16px;">© 2026 Bovika Token • DYOR</p>
 </div>
-
 </div>
 <script>
-var BLK='la'+'test';
+var BLK='latest';
 function getNum(k){try{var n=Number(localStorage.getItem(k));return isNaN(n)?0:n}catch(e){return 0}}
 function setNum(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 var today=new Date().toDateString();
@@ -283,15 +280,38 @@ async function loadWalletManual(){
   document.getElementById('walletPOL').textContent="⏳ Memuat...";
   document.getElementById('walletBVK').textContent="⏳ Memuat...";
   updateRefUI();
+  // CARA BARU: pakai Polygonscan API dulu (paling stabil), kalau gagal baru pakai RPC
   try{
-    var r1=await fetch("https://polygon-rpc.com",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_getBalance",params:makeBalParams(userAddr)})});
-    var j1=await r1.json(); var pol=parseInt(j1.result,16)/1e18;
-    document.getElementById('walletPOL').textContent=pol.toFixed(4)+" POL";
-    var data="0x70a08231"+"000000000000000000000000"+userAddr.slice(2).toLowerCase();
-    var r2=await fetch("https://polygon-rpc.com",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:2,method:"eth_call",params:makeCallParams(BVK_CA,data)})});
-    var j2=await r2.json(); var bvk=parseInt(j2.result,16)/1e18;
-    document.getElementById('walletBVK').textContent=bvk.toLocaleString('id-ID')+" BVK";
-  }catch(e){ document.getElementById('walletPOL').textContent="Cek di Polygonscan"; document.getElementById('walletBVK').textContent="Cek di Polygonscan"; }
+    var rp=await fetch("https://api.polygonscan.com/api?module=account&action=balance&address="+userAddr+"&tag=latest");
+    var jp=await rp.json();
+    if(jp && jp.result!==undefined && jp.result!==null && jp.result!==""){
+      var pol=Number(BigInt(jp.result))/1e18;
+      document.getElementById('walletPOL').textContent=pol.toFixed(4)+" POL";
+    }else{ throw new Error("pol fail"); }
+  }catch(e){
+    try{
+      var r1=await fetch("https://polygon-bor-rpc.publicnode.com",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_getBalance",params:makeBalParams(userAddr)})});
+      var j1=await r1.json();
+      if(j1 && j1.result){ var pol2=Number(BigInt(j1.result))/1e18; document.getElementById('walletPOL').textContent=pol2.toFixed(4)+" POL"; }
+      else{ document.getElementById('walletPOL').textContent="0 POL"; }
+    }catch(e2){ document.getElementById('walletPOL').textContent="Cek di Polygonscan"; }
+  }
+  try{
+    var rb=await fetch("https://api.polygonscan.com/api?module=account&action=tokenbalance&contractaddress="+BVK_CA+"&address="+userAddr+"&tag=latest");
+    var jb=await rb.json();
+    if(jb && jb.result!==undefined && jb.result!==null && jb.result!==""){
+      var bvk=Number(BigInt(jb.result))/1e18;
+      document.getElementById('walletBVK').textContent=bvk.toLocaleString('id-ID')+" BVK";
+    }else{ throw new Error("bvk fail"); }
+  }catch(e){
+    try{
+      var data="0x70a08231"+"000000000000000000000000"+userAddr.slice(2).toLowerCase();
+      var r2=await fetch("https://polygon-bor-rpc.publicnode.com",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:2,method:"eth_call",params:makeCallParams(BVK_CA,data)})});
+      var j2=await r2.json();
+      if(j2 && j2.result){ var bvk2=Number(BigInt(j2.result))/1e18; document.getElementById('walletBVK').textContent=bvk2.toLocaleString('id-ID')+" BVK"; }
+      else{ document.getElementById('walletBVK').textContent="0 BVK"; }
+    }catch(e2){ document.getElementById('walletBVK').textContent="Cek di Polygonscan"; }
+  }
 }
 function disconnectWallet(){
   userAddr="";

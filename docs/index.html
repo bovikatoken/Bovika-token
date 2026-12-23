@@ -44,7 +44,19 @@ body{background:#070D2B;color:#fff;font-family:Arial;text-align:center}
 <div class="row"><span>🦆 Saldo BVK di Wallet:</span><b id="walletBVK" style="color:#F5C344;">0 BVK</b></div>
 <div class="row"><span>🎮 Saldo Game:</span><b id="walletGame" style="color:#2EB872;">0 BVK</b></div>
 </div>
-<button class="btn y" id="connectBtn" onclick="connectWallet()">👛 CONNECT WALLET</button>
+<button class="btn y" id="connectBtn" onclick="openWalletModal()">👛 CONNECT WALLET</button>
+<div id="walletModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:999;align-items:center;justify-content:center;">
+<div style="background:#131A3F;border:2px solid #F5C344;border-radius:18px;padding:18px;width:92%;max-width:360px;text-align:left;">
+<h3 style="text-align:center;">👛 PILIH WALLET</h3>
+<p style="font-size:12px;color:#AAB0D0;text-align:center;">Pilih wallet kamu!</p>
+<button class="btn y" onclick="connectSpecific('metamask')">🦊 MetaMask</button>
+<button class="btn" style="background:#3375BB;" onclick="connectSpecific('trust')">🛡️ Trust Wallet</button>
+<button class="btn" style="background:#0052FF;" onclick="connectSpecific('coinbase')">🔵 Coinbase Wallet</button>
+<button class="btn" style="background:#3B99FC;" onclick="connectSpecific('walletconnect')">🔗 WalletConnect - Semua Wallet</button>
+<button class="btn" style="background:#2EB872;" onclick="connectSpecific('browser')">🌐 Browser / Alamat Manual</button>
+<button class="btn" style="background:#444;" onclick="closeWalletModal()">❌ BATAL</button>
+</div>
+</div>
 <button class="btn" id="disconnectBtn" onclick="disconnectWallet()" style="display:none;background:#444;color:#fff;">❌ DISCONNECT</button>
 <p id="walletMsg" style="font-size:11px;color:#AAB0D0;margin-top:6px;">Support: MetaMask • Trust Wallet • Browser Wallet<br>Network: Polygon (Chain ID: 137)</p>
 </div>

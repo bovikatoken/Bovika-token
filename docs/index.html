@@ -34,6 +34,21 @@ body{background:#070D2B;color:#fff;font-family:Arial;text-align:center}
 <div class="top"><img src="Logo_20261223_082312_0000.png"> BOVIKA TOKEN</div>
 <div class="wrap">
 
+<!-- WALLET CONNECT -->
+<div class="card" style="border:2px solid #F5C344;">
+<h2>👛 WALLET SAYA</h2>
+<p id="walletStatus" style="color:#AAB0D0;">Belum terkonek! Konek wallet biar saldo BVK asli kelihatan!</p>
+<div id="walletInfo" style="display:none;text-align:left;">
+<div class="row"><span>Alamat:</span><b id="walletAddr" style="font-size:11px;">-</b></div>
+<div class="row"><span>💜 Saldo POL:</span><b id="walletPOL" style="color:#A78BFA;">0 POL</b></div>
+<div class="row"><span>🦆 Saldo BVK di Wallet:</span><b id="walletBVK" style="color:#F5C344;">0 BVK</b></div>
+<div class="row"><span>🎮 Saldo Game:</span><b id="walletGame" style="color:#2EB872;">0 BVK</b></div>
+</div>
+<button class="btn y" id="connectBtn" onclick="connectWallet()">👛 CONNECT WALLET</button>
+<button class="btn" id="disconnectBtn" onclick="disconnectWallet()" style="display:none;background:#444;color:#fff;">❌ DISCONNECT</button>
+<p id="walletMsg" style="font-size:11px;color:#AAB0D0;margin-top:6px;">Support: MetaMask • Trust Wallet • Browser Wallet<br>Network: Polygon (Chain ID: 137)</p>
+</div>
+
 <div class="card">
 <h2>📱 FOLLOW BOVIKA</h2>
 <div class="sos">

@@ -20,7 +20,6 @@ body{background:#070D2B;color:#fff;font-family:Arial;text-align:center}
 .g{background:#2EB872;color:#fff}
 .b{background:#2E7DE8;color:#fff}
 .t{background:#229ED9;color:#fff}
-.d{background:#1A234D;color:#fff;border:1px solid #444}
 .btn:disabled{background:#444;color:#888;cursor:not-allowed}
 .coin{width:160px;height:160px;border-radius:50%;border:5px solid #F5C344;background:#000;margin:10px auto;overflow:hidden;padding:0}
 .coin img{width:100%;height:100%;object-fit:cover}
@@ -34,7 +33,6 @@ body{background:#070D2B;color:#fff;font-family:Arial;text-align:center}
 <div class="top"><img src="Logo_20261223_082312_0000.png"> BOVIKA TOKEN</div>
 <div class="wrap">
 
-<!-- WALLET CONNECT -->
 <div class="card" style="border:2px solid #F5C344;">
 <h2>👛 WALLET SAYA</h2>
 <p id="walletStatus" style="color:#AAB0D0;">Belum terkonek! Konek wallet biar saldo BVK asli kelihatan!</p>
@@ -140,7 +138,6 @@ var tapCount = getNum('bvk_tap_'+today);
 var miningTotal = getNum('bvk_total_mining') * 50;
 var miningCount = getNum('bvk_total_mining');
 var lastMining = getNum('bvk_last_mining_ts');
-
 function render(){
   document.getElementById('saldo').textContent = saldo;
   document.getElementById('hunt').textContent = Math.max(0, saldo - miningTotal);
@@ -148,7 +145,6 @@ function render(){
   document.getElementById('tap').textContent = tapCount;
   document.getElementById('miningCount').textContent = miningCount + 'x';
   document.getElementById('miningTotal').textContent = miningTotal + ' BVK';
-  // TAP LOCK - kalau udah 10x, kunci!
   if(tapCount >= 10){
     document.getElementById('tapBtn').disabled = true;
     document.getElementById('tapBtn').textContent = '🦆 HABIS 10x! BESOK LAGI!';
@@ -162,113 +158,64 @@ function render(){
 function updateMiningTimer(){
   var btn = document.getElementById('miningBtn');
   var timer = document.getElementById('miningTimer');
-  if(!lastMining){
-    timer.textContent = 'Siap Mining!';
-    btn.disabled = false;
-    btn.textContent = '⛏️ MULAI MINING';
-    return;
-  }
+  if(!lastMining){ timer.textContent = 'Siap Mining!'; btn.disabled = false; btn.textContent = '⛏️ MULAI MINING'; return; }
   var remain = 24*60*60*1000 - (Date.now() - lastMining);
-  if(remain <= 0){
-    timer.textContent = 'Siap Mining!';
-    btn.disabled = false;
-    btn.textContent = '⛏️ MULAI MINING';
-  } else {
-    var h = Math.floor(remain/3600000);
-    var m = Math.floor((remain%3600000)/60000);
-    var s = Math.floor((remain%60000)/1000);
+  if(remain <= 0){ timer.textContent = 'Siap Mining!'; btn.disabled = false; btn.textContent = '⛏️ MULAI MINING'; }
+  else{
+    var h = Math.floor(remain/3600000); var m = Math.floor((remain%3600000)/60000); var s = Math.floor((remain%60000)/1000);
     timer.textContent = h + ' jam ' + m + ' mnt ' + s + ' dtk lagi!';
-    btn.disabled = true;
-    btn.textContent = '⏳ MINING COOLDOWN - TUNGGU ' + h + ' JAM LAGI!';
+    btn.disabled = true; btn.textContent = '⏳ MINING COOLDOWN - TUNGGU ' + h + ' JAM LAGI!';
   }
 }
 setInterval(updateMiningTimer, 1000);
-
 function tap(){
   if(tapCount >= 10){ alert('Habis 10x hari ini! Besok lagi!'); return; }
   tapCount++; saldo++;
-  setNum('bvk_tap_'+today, tapCount);
-  setNum('bvk_hunt', saldo);
+  setNum('bvk_tap_'+today, tapCount); setNum('bvk_hunt', saldo);
   render();
   document.getElementById('msg').textContent = '🦆 KENA! +1 BVK! Total: ' + saldo + ' BVK';
 }
 function mining(){
   var now = Date.now();
-  if(now - lastMining < 24*60*60*1000){
-    var sisa = Math.ceil((24*60*60*1000 - (now - lastMining))/3600000);
-    alert('Mining cooldown! Tunggu ' + sisa + ' jam lagi!');
-    return;
-  }
-  saldo = saldo + 50;
-  miningCount++;
-  miningTotal = miningCount * 50;
-  lastMining = now;
-  setNum('bvk_hunt', saldo);
-  setNum('bvk_total_mining', miningCount);
-  setNum('bvk_last_mining_ts', now);
+  if(now - lastMining < 24*60*60*1000){ var sisa = Math.ceil((24*60*60*1000 - (now - lastMining))/3600000); alert('Mining cooldown! Tunggu ' + sisa + ' jam lagi!'); return; }
+  saldo = saldo + 50; miningCount++; miningTotal = miningCount * 50; lastMining = now;
+  setNum('bvk_hunt', saldo); setNum('bvk_total_mining', miningCount); setNum('bvk_last_mining_ts', now);
   render();
   document.getElementById('miningMsg').textContent = '⛏️ Mining +50 BVK! Total Mining: ' + miningTotal + ' BVK';
   alert('⛏️ Mining +50 BVK!');
 }
-function copy(){
-  document.getElementById('copyMsg').textContent = '✅ Link tersalin! Bagikan ke teman!';
-}
-// ===== CONNECT WALLET =====
+function copy(){ document.getElementById('copyMsg').textContent = '✅ Link tersalin! Bagikan ke teman!'; }
 var BVK_CA = "0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89";
 var userAddr = "";
 function shortAddr(a){ return a.slice(0,6)+"..."+a.slice(-4); }
-function openWalletModal(){
-  document.getElementById('walletModal').style.display = "flex";
-}
-function closeWalletModal(){
-  document.getElementById('walletModal').style.display = "none";
-}
+function openWalletModal(){ document.getElementById('walletModal').style.display = "flex"; }
+function closeWalletModal(){ document.getElementById('walletModal').style.display = "none"; }
 async function connectSpecific(type){
   closeWalletModal();
   if(type === 'browser'){
     var manual = prompt("Paste alamat wallet kamu (0x...):");
-    if(manual && manual.startsWith("0x") && manual.length === 42){
-      userAddr = manual;
-      loadWallet();
-    } else if(manual){
-      alert("Alamat salah! Harus 0x... 42 karakter!");
-    }
+    if(manual && manual.startsWith("0x") && manual.length === 42){ userAddr = manual; loadWallet(); }
+    else if(manual){ alert("Alamat salah! Harus 0x... 42 karakter!"); }
     return;
   }
   if(type === 'metamask'){
-    if(window.ethereum && window.ethereum.isMetaMask){
-      doConnect();
-    } else {
-      window.open("https://metamask.app.link/dapp/bovikatoken.github.io/Bovika-token/", "_blank");
-      alert("Membuka di MetaMask App...");
-    }
+    if(window.ethereum && window.ethereum.isMetaMask){ doConnect(); }
+    else { window.open("https://metamask.app.link/dapp/bovikatoken.github.io/Bovika-token/", "_blank"); alert("Membuka di MetaMask App..."); }
     return;
   }
   if(type === 'trust'){
-    if(window.ethereum && window.ethereum.isTrust){
-      doConnect();
-    } else {
-      window.open("https://link.trustwallet.com/open_url?coin_id=60&url=" + encodeURIComponent("https://bovikatoken.github.io/Bovika-token/"), "_blank");
-      alert("Membuka di Trust Wallet App...");
-    }
+    if(window.ethereum && window.ethereum.isTrust){ doConnect(); }
+    else { window.open("https://link.trustwallet.com/open_url?coin_id=60&url=" + encodeURIComponent("https://bovikatoken.github.io/Bovika-token/"), "_blank"); alert("Membuka di Trust Wallet App..."); }
     return;
   }
   if(type === 'coinbase'){
-    if(window.ethereum && window.ethereum.isCoinbaseWallet){
-      doConnect();
-    } else {
-      window.open("https://go.cb-w.com/dapp?cb_url=" + encodeURIComponent("https://bovikatoken.github.io/Bovika-token/"), "_blank");
-      alert("Membuka di Coinbase Wallet App...");
-    }
+    if(window.ethereum && window.ethereum.isCoinbaseWallet){ doConnect(); }
+    else { window.open("https://go.cb-w.com/dapp?cb_url=" + encodeURIComponent("https://bovikatoken.github.io/Bovika-token/"), "_blank"); alert("Membuka di Coinbase Wallet App..."); }
     return;
   }
   if(type === 'walletconnect'){
-    if(window.ethereum){
-      doConnect();
-    } else {
-      window.open("https://walletconnect.com/", "_blank");
-      alert("Install wallet yang support WalletConnect!");
-    }
+    if(window.ethereum){ doConnect(); }
+    else { window.open("https://walletconnect.com/", "_blank"); alert("Install wallet yang support WalletConnect!"); }
     return;
   }
 }
@@ -278,18 +225,13 @@ async function doConnect(){
     var accs = await window.ethereum.request({method:'eth_requestAccounts'});
     userAddr = accs[0];
     await loadWallet();
-    try{
-      await window.ethereum.request({method:'wallet_switchEthereumChain', params:[{chainId:'0x89'}]});
-    }catch(e){
-      if(e.code === 4902){
-        await window.ethereum.request({method:'wallet_addEthereumChain', params:[{chainId:'0x89', chainName:'Polygon Mainnet', nativeCurrency:{name:'POL', symbol:'POL', decimals:18}, rpcUrls:['https://polygon-rpc.com'], blockExplorerUrls:['https://polygonscan.com']}]});
-      }
-    }
+    try{ await window.ethereum.request({method:'wallet_switchEthereumChain', params:[{chainId:'0x89'}]}); }
+    catch(e){ if(e.code === 4902){ await window.ethereum.request({method:'wallet_addEthereumChain', params:[{chainId:'0x89', chainName:'Polygon Mainnet', nativeCurrency:{name:'POL', symbol:'POL', decimals:18}, rpcUrls:['https://polygon-rpc.com'], blockExplorerUrls:['https://polygonscan.com']}] }); } }
     await loadWallet();
-  }catch(e){
-    document.getElementById('walletMsg').textContent = "❌ Ditolak / Gagal: " + e.message;
-  }
+  }catch(e){ document.getElementById('walletMsg').textContent = "❌ Ditolak / Gagal: " + e.message; }
 }
+// INI YANG KEMARIN HILANG! UDAH DITAMBAHIN LAGI!
+async function loadWallet(){
   if(!userAddr) return;
   document.getElementById('walletStatus').textContent = "✅ Terkonek!";
   document.getElementById('walletStatus').style.color = "#2EB872";
@@ -308,9 +250,7 @@ async function doConnect(){
       var bvkHex = await window.ethereum.request({method:'eth_call', params:[{to:BVK_CA, data:data}, 'latest']});
       var bvk = parseInt(bvkHex, 16) / 1e18;
       document.getElementById('walletBVK').textContent = bvk.toLocaleString('id-ID') + " BVK";
-    }catch(e){
-      document.getElementById('walletBVK').textContent = "Cek di Polygonscan";
-    }
+    }catch(e){ document.getElementById('walletBVK').textContent = "Cek di Polygonscan"; }
   } else {
     document.getElementById('walletPOL').textContent = "Buka di MetaMask untuk lihat";
     document.getElementById('walletBVK').textContent = "Buka di MetaMask untuk lihat";
@@ -325,10 +265,7 @@ function disconnectWallet(){
   document.getElementById('disconnectBtn').style.display = "none";
   document.getElementById('walletMsg').textContent = "Support: MetaMask • Trust Wallet • Browser Wallet";
 }
-if(window.ethereum && window.ethereum.selectedAddress){
-  userAddr = window.ethereum.selectedAddress;
-  loadWallet();
-}
+if(window.ethereum && window.ethereum.selectedAddress){ userAddr = window.ethereum.selectedAddress; loadWallet(); }
 render();
 </script>
 </body>

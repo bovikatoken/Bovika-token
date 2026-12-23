@@ -3,337 +3,220 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BOVIKA - Mine + Hunt Koin BVK</title>
-<link rel="icon" href="IMG-20261222-WA0053.jpg">
-<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.2/dist/ethers.umd.min.js"></script>
-<script type="importmap">
-{"imports":{"@walletconnect/ethereum-provider":"https://esm.sh/@walletconnect/ethereum-provider@2.21.0"}}
-</script>
+<title>BOVIKA TOKEN - Hunt, Mining & Rolet</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#070D2B;color:#EDEDF2;text-align:center;padding-bottom:30px;overflow-x:hidden}
-.topbar{background:#0A0F2A;border-bottom:1px solid #2A3560;padding:12px 8px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:99}
-.soc{display:flex;align-items:center;gap:5px;background:#1E9E52;border:1px solid #2BBF66;color:#fff;text-decoration:none;padding:9px 13px;border-radius:20px;font-size:13px;font-weight:700}
-.soc span{font-size:15px}
-header{padding:10px 16px 5px;position:relative;z-index:2}
-.eyebrow{color:#F5C344;letter-spacing:3px;font-size:12px;font-weight:900}
-.logo-wrap{width:110px;height:110px;margin:14px auto;border-radius:22px;box-shadow:0 0 30px rgba(245,195,68,.4);border:2px solid #F5C344}
-.logo{width:100%;height:100%;border-radius:20px;object-fit:cover;display:block}
-h1{font-size:30px;margin:8px 0;line-height:1.2}
-h1 span{color:#F5C344}
-p.sub{color:#AAB0D0;margin:0;font-size:14px;line-height:1.6}
-.badge{display:inline-block;margin-top:14px;background:#141B3A;border:1px solid #F5C344;padding:8px 16px;border-radius:20px;font-size:12px;color:#F5C344;font-weight:800}
-.card{background:linear-gradient(180deg,#131A3F,#0E1433);border:1px solid #2E3A6E;border-radius:24px;padding:22px;margin:16px auto;max-width:430px;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.4);position:relative;z-index:2}
-.card h3{margin:0 0 6px;font-size:18px;color:#fff}
-.card .desc{color:#AAB0D0;font-size:13px;margin:0 0 12px}
-.big{font-size:34px;font-weight:900;color:#fff}
-.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #2A3560;font-size:15px}
-.row span{color:#EDEDEF}
-.row b{color:#F5C344;font-weight:900}
-button{width:100%;padding:16px;border:0;border-radius:14px;font-weight:900;font-size:16px;cursor:pointer;margin-top:12px}
-.btn-connect{background:#F5C344;color:#1A1A1A}
-.btn-wc{background:#2E7DE8;color:#fff}
-.btn-mine{background:linear-gradient(90deg,#F5C344,#FF8A00);color:#1A1A1A;font-size:18px;padding:18px}
-.btn-refresh{background:#EDEDF2;color:#1A1A1A}
-.btn-claim{background:#2EB872;color:#fff}
-.btn-copy{background:#1A2342;color:#8AD8FF;border:1px solid #2A3560;padding:11px;font-size:13px;margin-top:8px}
-.small{font-size:12px;color:#AAB0D0;margin-top:10px;line-height:1.6;text-align:center}
-.addr{font-size:13px;background:#070D2B;padding:12px;border-radius:12px;word-break:break-all;color:#8AD8FF;border:1px solid #2A3560}
-.pool{border:1px solid #F5C34433;background:linear-gradient(180deg,#1A2342,#0E1433);border-radius:20px;padding:18px;margin-top:12px;text-align:left}
-.pool-top{display:flex;justify-content:space-between;align-items:flex-start}
-.pool-top b{font-size:18px;color:#fff}
-.pool-top .pct{font-size:28px;font-weight:900;color:#F5C344;text-align:right}
-.pool-top .pct small{display:block;font-size:11px;color:#AAB0D0;letter-spacing:2px;font-weight:700}
-.pool .live{color:#AAB0D0;font-size:11px;letter-spacing:2px;margin-top:12px}
-.pool .val{font-size:26px;font-weight:900;color:#fff;margin:4px 0}
-.pool .claim{border-top:1px dashed #2A3560;padding-top:10px;display:flex;justify-content:space-between;color:#AAB0D0;font-size:13px}
-.pill{display:inline-block;background:#1A2342;border:1px solid #2A3560;padding:5px 10px;border-radius:20px;font-size:12px;margin:3px;color:#EDEDEF}
-.ca-box{background:#070D2B;padding:12px;border-radius:12px;word-break:break-all;font-size:13px;color:#F5C344;margin-top:6px;border:1px solid #2A3560}
-h2{font-size:24px;margin:28px 0 0;color:#fff;position:relative;z-index:2}
-.center{text-align:center}
-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
-td,th{padding:9px;border-bottom:1px solid #2A3560;text-align:left;color:#EDEDEF}
-th{color:#F5C344}
-.down-item{background:#070D2B;border:1px solid #2A3560;border-radius:12px;padding:11px;margin-top:8px;font-size:13px;color:#EDEDEF}
-/* === KOIN BARU: KOTAK KHUSUS, BUKAN FIXED LAGI === */
-.sky{position:relative;width:100%;height:135px;overflow:hidden;background:linear-gradient(180deg,#0A0F2A,#070D2B);border-bottom:1px solid #2A3560}
-.sky-title{position:absolute;top:6px;left:0;width:100%;font-size:11px;letter-spacing:2px;color:#F5C344;font-weight:800;z-index:1}
-.duck{position:absolute;left:-80px;animation:flyMaju linear infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.6));cursor:pointer;z-index:2}
-.duck:active{transform:scale(1.25)}
-.duck .flap{display:block;animation:flapMaju .5s ease-in-out infinite alternate}
-.coin-logo{width:1em;height:1em;border-radius:50%;object-fit:cover;box-shadow:0 0 14px rgba(245,195,68,.9);border:2px solid #F5C344;display:block;pointer-events:none}
-.duck1{top:28px;animation-duration:9s;animation-delay:0s;font-size:54px}
-.duck2{top:68px;animation-duration:13s;animation-delay:2s;font-size:44px}
-.duck3{top:42px;animation-duration:17s;animation-delay:5s;font-size:48px}
-.duck4{top:85px;animation-duration:11s;animation-delay:7s;font-size:36px}
-.duck5{top:30px;animation-duration:20s;animation-delay:1s;font-size:40px}
-@keyframes flyMaju{0%{transform:translateX(0)}100%{transform:translateX(115vw)}}
-@keyframes flapMaju{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(8deg) translateY(-6px)}}
-.cloud{position:absolute;background:#fff;opacity:.08;border-radius:50px;animation:cloudMaju linear infinite}
-.cloud1{width:100px;height:22px;top:12px;animation-duration:40s}
-.cloud2{width:70px;height:18px;top:65px;animation-duration:55s;animation-delay:10s}
-@keyframes cloudMaju{from{left:-120px}to{left:110vw}}
-#tapPopup{position:fixed;z-index:999;pointer-events:none;font-size:32px;font-weight:900;color:#F5C344;text-shadow:0 2px 10px #000;display:none;left:50%;top:30%}
-.tap-anim{animation:tapPop 1s ease-out forwards}
-@keyframes tapPop{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-80px) scale(1.5)}}
-.streak-box{background:linear-gradient(180deg,#2A1A00,#0E1433);border:2px solid #F5C344;border-radius:20px;padding:18px;text-align:center}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#070D2B;color:#fff}
+a{color:#F5C344;text-decoration:none}
+.top{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;background:#0A0F2A;border-bottom:1px solid #2A3560;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px}
+.logo img{width:36px;height:36px;border-radius:50%;border:2px solid #F5C344;object-fit:cover}
+.logo span{color:#F5C344}
+#connectBtn{background:#E8322A;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:900;cursor:pointer}
+.wrap{max-width:460px;margin:0 auto;padding:16px;padding-bottom:40px}
+.hero{text-align:center;padding:22px 10px;background:linear-gradient(180deg,#131A3F,#070D2B);border-radius:24px;border:1px solid #2E3A6E;margin-top:14px}
+.hero img{width:130px;height:130px;border-radius:50%;border:4px solid #F5C344;object-fit:cover;box-shadow:0 0 30px rgba(245,195,68,.5)}
+.hero h1{font-size:32px;line-height:1.1;margin-top:10px}.hero h1 span{color:#F5C344}
+.hero p{color:#AAB0D0;font-size:13px;margin-top:8px;line-height:1.5}
+.pill{display:inline-block;background:#1A234D;border:1px solid #2A3560;padding:6px 12px;border-radius:999px;font-size:12px;margin:4px 2px}
+.card{background:#131A3F;border:1px solid #2E3A6E;border-radius:20px;padding:18px;margin-top:14px}
+.card h2{font-size:18px;margin-bottom:6px}
+.card p{font-size:13px;color:#AAB0D0;line-height:1.6}
+.big-num{font-size:36px;font-weight:900;color:#F5C344;text-align:center;margin:10px 0}
+.coin-btn{width:140px;height:140px;border-radius:50%;border:6px solid #F5C344;background:#000;cursor:pointer;display:block;margin:14px auto;box-shadow:0 0 30px rgba(245,195,68,.5);overflow:hidden;padding:0}
+.coin-btn img{width:100%;height:100%;object-fit:cover}
+.coin-btn:active{transform:scale(.92)}
+.btn{width:100%;padding:16px;border:0;border-radius:14px;font-weight:900;font-size:16px;cursor:pointer;margin-top:10px}
+.btn-yellow{background:linear-gradient(90deg,#F5C344,#FF8A00);color:#000}
+.btn-blue{background:#2E7DE8;color:#fff}
+.btn-green{background:#2EB872;color:#fff}
+.btn-purple{background:linear-gradient(90deg,#B89AE8,#2E7DE8);color:#fff}
+.btn-red{background:#E8322A;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mini{background:#070D2B;border:1px solid #2A3560;border-radius:14px;padding:12px;text-align:center}
+.mini b{font-size:18px;color:#F5C344;display:block}
+.mini span{font-size:11px;color:#AAB0D0}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid #2A3560;background:#070D2B;color:#fff;margin-top:10px}
+.small{font-size:11px;color:#888;text-align:center;line-height:1.6;margin-top:12px}
+.row{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px dashed #2A3560}
+.row:last-child{border:0}
 </style>
 </head>
 <body>
-<div class="topbar">
-<a class="soc" href="https://x.com/bovikatoken" target="_blank"><span>𝕏</span> X</a>
-<a class="soc" href="https://www.instagram.com/bovikatoken" target="_blank"><span>📸</span> IG</a>
-<a class="soc" href="https://vm.tiktok.com/ZS9apH1chNRG4-3euP8/" target="_blank"><span>🎵</span> TikTok</a>
-<a class="soc" href="https://www.facebook.com/profile.php?id=61597502653076" target="_blank"><span>f</span> FB</a>
-<a class="soc" href="https://www.threads.com/@bovikatoken" target="_blank"><span>@</span> Threads</a>
-<a class="soc" href="https://t.me/bovikatokencommunity" target="_blank"><span>✈️</span> Telegram</a>
+<!-- LAPIS 1 : GERBANG -->
+<div id="walletGate" style="position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;">
+  <div style="font-size:12px;letter-spacing:4px;color:#F5C344;font-weight:900;">BACKOFFICE OVERVIEW</div>
+  <img src="Logo_20261223_082312_0000.png" alt="BOVIKA" style="width:170px;height:170px;margin:24px 0;border-radius:50%;border:3px solid #F5C344;object-fit:cover;box-shadow:0 0 40px rgba(245,195,68,.5);background:#000;">
+  <div style="font-size:34px;font-weight:900;line-height:1.1;">Welcome back to<br><span style="color:#F5C344;">BOVIKA TOKEN</span></div>
+  <p style="color:#AAB0D0;font-size:13px;margin:14px 0;line-height:1.6;">Connect wallet dulu untuk masuk ke<br>Dashboard Hunt, Mining &amp; Rolet</p>
+  <button onclick="connectGate()" style="background:#E8322A;color:#fff;border:0;padding:16px 32px;border-radius:999px;font-size:20px;font-weight:900;cursor:pointer;width:100%;max-width:320px;">Connect wallet</button>
+  <p id="gateMsg" style="color:#FF8A8A;font-size:12px;margin-top:12px;min-height:18px;"></p>
+  <p style="color:#666;font-size:11px;margin-top:10px;">Polygon Network • MetaMask / Trust Wallet / OKX Wallet</p>
+  <p style="color:#555;font-size:11px;margin-top:18px;">Community. Opportunity. A shared future.<br>Follow @bovikatoken</p>
 </div>
-<div class="sky">
-<div class="sky-title">🪙 TAP KOIN DI BAWAH INI = +1 BVK 🪙</div>
-<div class="cloud cloud1"></div>
-<div class="cloud cloud2"></div>
-<div class="duck duck1" onclick="tapDuckHunt(this)"><span class="flap"><img class="coin-logo" src="IMG-20261222-WA0053.jpg"></span></div>
-<div class="duck duck2" onclick="tapDuckHunt(this)"><span class="flap"><img class="coin-logo" src="IMG-20261222-WA0053.jpg"></span></div>
-<div class="duck duck3" onclick="tapDuckHunt(this)"><span class="flap"><img class="coin-logo" src="IMG-20261222-WA0053.jpg"></span></div>
-<div class="duck duck4" onclick="tapDuckHunt(this)"><span class="flap"><img class="coin-logo" src="IMG-20261222-WA0053.jpg"></span></div>
-<div class="duck duck5" onclick="tapDuckHunt(this)"><span class="flap"><img class="coin-logo" src="IMG-20261222-WA0053.jpg"></span></div>
-<div id="tapPopup"></div>
+<!-- LAPIS 2 : UTAMA -->
+<div id="mainContent" style="display:none;">
+<div class="top">
+  <div class="logo"><img src="Logo_20261223_082312_0000.png"> BOVIKA <span>TOKEN</span></div>
+  <button id="connectBtn" onclick="connectGate()">Connect Wallet</button>
 </div>
-<header>
-<div class="eyebrow">BACKOFFICE OVERVIEW</div>
-<div class="logo-wrap"><img class="logo" src="IMG-20261222-WA0053.jpg"></div>
-<h1>Welcome back to<br><span>BOVIKA TOKEN</span></h1>
-<p class="sub">Mine • Hunt Koin • Streak • Affiliate 20 Level</p>
-<div class="badge">🪙 TAP KOIN = +1 BVK • 🔥 STREAK 7 HARI = +50 BVK • ⛏️ MINING 50 BVK</div>
-</header>
-<div class="card">
-<h3>👛 Wallet</h3>
-<p class="desc">Connect to see your deposits, rewards, rank and referral activity.</p>
-<div class="addr" id="addr">Belum connect</div>
-<button class="btn-connect" onclick="connect()">CONNECT WALLET (di dalam Wallet App)</button>
-<button class="btn-wc" onclick="connectWC()">🔗 CONNECT VIA GOOGLE CHROME</button>
-<button class="btn-copy" onclick="resetWC()">🧹 Reset WalletConnect (kalau error 1555)</button>
-<div class="small" id="refInfo">Tidak ada referrer. Daftar via link teman untuk masuk jaringan.</div>
+<div class="wrap">
+  <div class="hero">
+    <img src="Logo_20261223_082312_0000.png" alt="BOVIKA Duck">
+    <h1>BOVIKA<br><span>TAP KOIN = CUAN!</span></h1>
+    <p>Tap koin, check-in harian, mining &amp; rolet.<br>Kumpulin BVK tiap hari, gratis!</p>
+    <div style="margin-top:12px;">
+      <span class="pill">🪙 168.000.000 BVK</span>
+      <span class="pill">⛓️ Polygon</span>
+      <span class="pill">💸 Tax 0%</span>
+      <span class="pill">🔒 No Mint</span>
+    </div>
+    <div style="margin-top:10px;font-size:12px;color:#AAB0D0;">Wallet: <b id="walletAddr" style="color:#F5C344;">-</b></div>
+  </div>
+  <div class="card">
+    <h2>🪙 HUNT KOIN</h2>
+    <p>Tap bebek = +1 BVK • Max 10x / hari • Check-in 1x / hari</p>
+    <div class="big-num"><span id="huntBalance">0</span> BVK</div>
+    <button class="coin-btn" onclick="tapCoin()"><img src="Logo_20261223_082312_0000.png"></button>
+    <div style="text-align:center;font-size:13px;">Tap hari ini: <b id="tapCount">0</b> / 10 • Streak: <b id="streak">0</b> hari 🔥</div>
+    <div style="text-align:center;font-size:11px;color:#888;margin-top:4px;">Klik bebeknya untuk Tap!</div>
+    <button class="btn btn-yellow" onclick="checkin()">✅ CHECK-IN HARIAN</button>
+    <div class="grid">
+      <div class="mini"><b>Hari 1</b><span>+1 BVK</span></div>
+      <div class="mini"><b>Hari 3</b><span>+5 BVK</span></div>
+      <div class="mini"><b>Hari 7</b><span>+50 BVK</span></div>
+      <div class="mini"><b>Bolos 1 Hari</b><span>Reset ke 0!</span></div>
+    </div>
+    <p id="huntMsg" style="text-align:center;margin-top:10px;color:#2EB872;font-weight:700;"></p>
+  </div>
+  <div class="card">
+    <h2>⛏️ MINING</h2>
+    <p>Mining 1x / hari = +50 BVK • Cooldown 24 jam</p>
+    <div class="big-num">+50 BVK</div>
+    <button class="btn btn-green" onclick="doMining()">⛏️ MULAI MINING</button>
+    <p id="miningMsg" style="text-align:center;margin-top:10px;color:#2EB872;font-weight:700;"></p>
+  </div>
+  <div class="card">
+    <h2>🎡 ROLET BOVIKA &amp; KRAX</h2>
+    <p>Spin rolet, taruhan poin, menang sampai 36x lipat! Hiburan saja.</p>
+    <a href="rolet.html"><button class="btn btn-yellow">🎡 MAIN ROLET BOVIKA</button></a>
+    <a href="rolet-krax.html"><button class="btn btn-purple">🎡 MAIN ROLET KRAX</button></a>
+  </div>
+  <div class="card">
+    <h2>👥 AFFILIATE 20 LEVEL</h2>
+    <p>Bagikan link kamu, dapet komisi sampai 20 level!</p>
+    <div class="row"><span>Level 1 - 5</span><b>5%</b></div>
+    <div class="row"><span>Level 6 - 10</span><b>2%</b></div>
+    <div class="row"><span>Level 11 - 20</span><b>0.5%</b></div>
+    <input id="refLink" readonly value="https://bovikatoken.github.io/Bovika-token/?ref=">
+    <button class="btn btn-blue" onclick="copyRef()">📋 SALIN LINK AFFILIATE</button>
+    <p id="refMsg" style="text-align:center;margin-top:8px;color:#2EB872;font-weight:700;"></p>
+  </div>
+  <div class="card">
+    <h2>ℹ️ INFO TOKEN</h2>
+    <div class="row"><span>Nama</span><b>BOVIKA</b></div>
+    <div class="row"><span>Symbol</span><b>BVK</b></div>
+    <div class="row"><span>Network</span><b>Polygon</b></div>
+    <div class="row"><span>Total Supply</span><b>168.000.000</b></div>
+    <div class="row"><span>Tax</span><b>0%</b></div>
+    <div class="row"><span>Mint</span><b>No Mint</b></div>
+    <div style="margin-top:12px;text-align:center;">
+      <a href="https://polygonscan.com" target="_blank">🔍 Polygonscan</a> • 
+      <a href="https://instagram.com/bovikatoken" target="_blank">📸 @bovikatoken</a>
+    </div>
+  </div>
+  <div class="card" style="text-align:center;">
+    <h2>⚠️ ATURAN MAIN</h2>
+    <p>1. Connect wallet dulu baru bisa main.<br>2. Tap bebek max 10x / hari, Check-in 1x / hari.<br>3. Mining 1x / hari, cooldown 24 jam.<br>4. Bolos check-in 1 hari = Streak reset ke 0.<br>5. Rolet pakai Poin Virtual, bukan uang asli.<br>6. Main secukupnya, 18+.</p>
+    <button class="btn btn-red" onclick="disconnectWallet()">🔌 DISCONNECT WALLET</button>
+  </div>
+  <p class="small">© 2026 BOVIKA TOKEN • Community. Opportunity. A shared future.<br>Game hiburan. Bukan ajakan investasi. DYOR.</p>
 </div>
-<div class="card" style="border:2px solid #F5C344">
-<h3>🪙 Koin Hunt + 🔥 Streak</h3>
-<p class="desc">Tap koin bebek topi pelangi yang terbang di atas! Tiap tap = +1 BVK. Max 10 tap / hari. Check-in tiap hari biar streak nggak putus!</p>
-<div class="streak-box">
-<div style="font-size:48px">🔥</div>
-<div style="font-size:36px;font-weight:900;color:#F5C344"><span id="myStreak">0</span> Hari Streak</div>
-<div class="small" style="color:#EDEDEF">Streak kamu sekarang!</div>
-<div style="margin-top:14px;text-align:left">
-<div class="row"><span>Sisa Tap Koin Hari Ini</span><b id="huntLeft" style="color:#B89AE8">-</b></div>
-<div class="row"><span>Hari 1 Check-in</span><b>+1 BVK</b></div>
-<div class="row"><span>Hari 3 Check-in</span><b>+5 BVK</b></div>
-<div class="row"><span>Hari 7 Check-in</span><b style="color:#2EB872">+50 BVK! 🎉</b></div>
 </div>
-<button class="btn-mine" onclick="doCheckin()">🔥 CHECK-IN HARI INI</button>
-<button class="btn-mine" onclick="tapDuckHunt(this)" style="background:linear-gradient(90deg,#2EB872,#2E7DE8);margin-top:10px">🪙 TAP KOIN DISINI JUGA BISA! +1 BVK</button>
-<div class="small">Tap koin di atas ⬆️ atau tombol hijau ini! Bolos 1 hari = streak reset ke 0!</div>
-</div>
-</div>
-<div class="card">
-<h3>💰 Saldo BVK</h3>
-<p class="desc">Live balance • Polygon Chain ID 137</p>
-<div class="big" id="bal">-</div>
-<div style="margin-top:14px">
-<div class="row"><span>Reward / Mining</span><b>50 BVK</b></div>
-<div class="row"><span>Total Mined Kamu</span><b id="tm">-</b></div>
-<div class="row"><span>Bisa Mining?</span><b id="can">-</b></div>
-</div>
-<button class="btn-refresh" onclick="refresh()">↻ Refresh</button>
-</div>
-<div class="card" style="text-align:center">
-<h3 style="text-align:left">⛏️ Mining</h3>
-<p class="desc" style="text-align:left">Mine daily • 50 BVK per mining • Cooldown 24 jam</p>
-<button class="btn-mine" onclick="doMine()">⛏️ MINE SEKARANG +50 BVK</button>
-</div>
-<div class="card">
-<h3>🤝 Affiliate 20 Level</h3>
-<p class="desc">Link Referral Kamu:</p>
-<div class="addr" id="myRefLink">Connect dulu untuk dapat link</div>
-<button class="btn-copy" onclick="copyRef()">📋 Copy Link Referral</button>
-<div style="margin-top:14px">
-<div class="row"><span>Referral Langsung (Level 1)</span><b id="ref1">-</b></div>
-<div class="row"><span>Total Downline (20 Level)</span><b id="downline">-</b></div>
-<div class="row"><span>Bonus Pending</span><b id="pending">-</b></div>
-<div class="row"><span>Total Bonus Sudah Di-Claim</span><b id="claimed">-</b></div>
-<div class="row"><span>Upline Kamu</span><b id="myUpline" style="font-size:12px">-</b></div>
-</div>
-<button class="btn-claim" onclick="claimBonus()">💰 CLAIM BONUS AFFILIATE</button>
-<div class="small">Level 1-5 = 5% (2,5 BVK) • Level 6-10 = 2% (1 BVK) • Level 11-20 = 0,5% (0,25 BVK) • Total Max 40%</div>
-<table>
-<tr><th>Level</th><th>Komisi</th><th>Per Mining</th></tr>
-<tr><td>1 - 5</td><td>5%</td><td>2,5 BVK</td></tr>
-<tr><td>6 - 10</td><td>2%</td><td>1 BVK</td></tr>
-<tr><td>11 - 20</td><td>0,5%</td><td>0,25 BVK</td></tr>
-</table>
-<h3 style="margin-top:18px">📋 Daftar Hasil Referral Kamu</h3>
-<div id="downList"><div class="small">Connect dulu, daftar downline akan muncul di sini.</div></div>
-<button class="btn-copy" onclick="refresh()">↻ Refresh Daftar Downline</button>
-</div>
-<h2>Live pool funds</h2>
-<p class="sub">Global Pool & Matching daily • Leaders & DAO every week</p>
-<div class="card">
-<div class="pool"><div class="pool-top"><div><b>Mining Pool</b><div style="color:#AAB0D0;font-size:13px">Mining rewards • daily</div></div><div class="pct">50%<small>SHARE</small></div></div><div class="live">LIVE FUND • TOTAL SUPPLY</div><div class="val">84,000,000 <span style="font-size:14px;color:#F5C344">BVK</span></div><div class="claim"><span>Claim fund</span><span>—</span></div></div>
-<div class="pool"><div class="pool-top"><div><b>Level Matching</b><div style="color:#AAB0D0;font-size:13px">Matching pool • daily shares</div></div><div class="pct" style="color:#2E7DE8">40%<small>SHARE</small></div></div><div class="live">LIVE FUND • AFFILIATE MAX</div><div class="val">20 <span style="font-size:14px;color:#F5C344">BVK / Mining</span></div><div class="claim"><span>Claim fund</span><span>—</span></div></div>
-<div class="pool"><div class="pool-top"><div><b>Koin Hunt + Streak Pool</b><div style="color:#AAB0D0;font-size:13px">Tap Koin + Check-in • daily</div></div><div class="pct" style="color:#2EB872">15%<small>SHARE</small></div></div><div class="live">LIVE FUND • HUNT & STREAK</div><div class="val">25,200,000 <span style="font-size:14px;color:#F5C344">BVK</span></div><div class="claim"><span>Claim fund</span><span>—</span></div></div>
-<div class="pool"><div class="pool-top"><div><b>Leaders Rank Pool</b><div style="color:#AAB0D0;font-size:13px">Global downline • weekly</div></div><div class="pct" style="color:#F5C344">20%<small>SHARE</small></div></div><div class="live">LIVE FUND • LIQUIDITY</div><div class="val">33,600,000 <span style="font-size:14px;color:#F5C344">BVK</span></div><div class="claim"><span>Claim fund</span><span>—</span></div></div>
-<div class="pool"><div class="pool-top"><div><b>DAO Members Pool</b><div style="color:#AAB0D0;font-size:13px">Community & Affiliate • weekly</div></div><div class="pct" style="color:#B89AE8">15%<small>SHARE</small></div></div><div class="live">LIVE FUND • COMMUNITY</div><div class="val">25,200,000 <span style="font-size:14px;color:#F5C344">BVK</span></div><div class="claim"><span>Claim fund</span><span>—</span></div></div>
-</div>
-<div class="card">
-<h3>📊 Data BOVIKA</h3>
-<div class="row"><span>Nama Token</span><b>BOVIKA</b></div>
-<div class="row"><span>Symbol</span><b>$BVK</b></div>
-<div class="row"><span>Network</span><b>Polygon Chain</b></div>
-<div class="row"><span>Chain ID</span><b>137</b></div>
-<div class="row"><span>Total Supply</span><b>168.000.000 BVK</b></div>
-<div class="row"><span>Decimals</span><b>18</b></div>
-<div class="row"><span>Tax Buy / Sell</span><b>0% / 0%</b></div>
-<div class="row"><span>Mint / Burn</span><b>No / No</b></div>
-<div class="row"><span>Mining Reward</span><b>50 BVK / Mining</b></div>
-<div class="row"><span>Hunt Reward</span><b>1 BVK / Tap Koin</b></div>
-<div class="row"><span>Streak 7 Hari</span><b>+50 BVK</b></div>
-<div style="margin-top:12px" class="center"><span class="pill">✅ 0% Tax</span><span class="pill">✅ No Mint</span><span class="pill">🪙 TAP KOIN = CUAN!</span></div>
-</div>
-<div class="card">
-<h3>📜 Smart Contract</h3>
-<b style="color:#EDEDEF">Token Contract (BVK):</b>
-<div class="ca-box" id="ca1">0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89</div>
-<button class="btn-copy" onclick="copyCA('ca1')">📋 Copy Token Contract</button><br><br>
-<b style="color:#EDEDEF">Mining V2 Safe + Affiliate:</b>
-<div class="ca-box" id="ca2">0x64e88eb01CC046c82E02AC7e45f5d89Bf9caF9B1</div>
-<button class="btn-copy" onclick="copyCA('ca2')">📋 Copy Mining V2 Contract</button><br><br>
-<b style="color:#EDEDEF">Koin Hunt + Streak:</b>
-<div class="ca-box" id="ca3">0x1d8aD5221Fa6Ca95127b2C603b1Bcb0ccE5fd8eF</div>
-<button class="btn-copy" onclick="copyCA('ca3')">📋 Copy Hunt Contract</button>
-<div class="small">Selalu cek CA sama persis, hati-hati CA palsu!</div>
-</div>
-<div class="card" style="text-align:center"><h3 style="text-align:left">🌐 Follow BOVIKA</h3><div class="small" style="font-size:14px;color:#EDEDEF;line-height:2">X: @bovikatoken • IG: @bovikatoken<br>TikTok: @bovikatoken • Threads: @bovikatoken<br>FB: BOVIKA • Telegram: @bovikatokencommunity</div><div class="small">Community. Opportunity. A shared future. 🪙</div></div>
-<script type="module">
-import { EthereumProvider } from "@walletconnect/ethereum-provider";
-const TOKEN_ADDRESS = "0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89";
-const MINING_ADDRESS = "0x64e88eb01CC046c82E02AC7e45f5d89Bf9caF9B1";
-const HUNT_ADDRESS = "0x1d8aD5221Fa6Ca95127b2C603b1Bcb0ccE5fd8eF";
-const PROJECT_ID = "418b790263a6c28e6c51ff91d3245ee4";
-const RPC_URL = "https://polygon-bor-rpc.publicnode.com";
-const TOKEN_ABI = ["function balanceOf(address) view returns (uint256)"];
-const MINING_ABI = ["function mine() external","function canMine(address) view returns (bool)","function totalMinedByUser(address) view returns (uint256)","function register(address) external","function referrer(address) view returns (address)","function pendingBonus(address) view returns (uint256)","function totalBonusClaimed(address) view returns (uint256)","function totalReferrals(address) view returns (uint256)","function totalDownline(address) view returns (uint256)","function claimBonus() external","event Registered(address indexed user, address indexed referrer)"];
-const HUNT_ABI = ["function tapDuck() external","function checkin() external","function getHuntLeft(address) view returns (uint256)","function getStreak(address) view returns (uint256)"];
-let provider, signer, token, mining, user;
-let refFromUrl = new URLSearchParams(window.location.search).get('ref');
-function fmt(n){ if(n===null||n===undefined) return "-"; try{ return Number(ethers.formatUnits(n,18)).toLocaleString('en-US',{maximumFractionDigits:2}); }catch(e){ return "-"; } }
-async function waitTx(tx){ try{ const rpc = new ethers.JsonRpcProvider(RPC_URL); await rpc.waitForTransaction(tx.hash, 1, 60000); }catch(e){ await new Promise(r=>setTimeout(r,8000)); } }
-async function safeCall(fn){ try{ return await fn(); }catch(e){ console.log("safeCall gagal:", e.message); return null; } }
-async function loadDownline(){
-  if(!user) return;
-  const box = document.getElementById('downList');
-  try{
-    const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, provider);
-    const iface = new ethers.Interface(MINING_ABI);
-    const topic = iface.getEvent("Registered").topicHash;
-    const latest = await provider.getBlockNumber();
-    const from = Math.max(99470000, latest - 200000);
-    const logs = await provider.getLogs({ address: MINING_ADDRESS, fromBlock: from, toBlock: "latest", topics: [topic, null, ethers.zeroPadValue(user.toLowerCase(),32)] });
-    if(logs.length === 0){ box.innerHTML = '<div class="small">Belum ada yang daftar pakai link kamu. Share link referral kamu sekarang!</div>'; return; }
-    let html = "";
-    for(let i=0;i<logs.length;i++){ const parsed = iface.parseLog(logs[i]); const addr = parsed.args.user; const mined = await safeCall(()=>m.totalMinedByUser(addr)); html += '<div class="down-item">👤 ' + addr.slice(0,6) + '...' + addr.slice(-4) + ' <br>Level 1 • Total Mining: ' + fmt(mined) + ' BVK<br><span style="color:#8b93b8;font-size:11px">' + addr + '</span></div>'; }
-    box.innerHTML = html;
-  }catch(e){ box.innerHTML = '<div class="small">Daftar detail tidak bisa di-load karena RPC membatasi getLogs. Tapi angka Referral di atas tetap valid.</div>'; }
+<script>
+let huntBalance = Number(localStorage.getItem('bvk_hunt') || 0);
+let tapCount = Number(localStorage.getItem('bvk_tap_'+new Date().toDateString()) || 0);
+let streak = Number(localStorage.getItem('bvk_streak') || 0);
+let lastCheckin = localStorage.getItem('bvk_last_checkin') || '';
+function render(){
+  document.getElementById('huntBalance').textContent = huntBalance;
+  document.getElementById('tapCount').textContent = tapCount;
+  document.getElementById('streak').textContent = streak;
+  const w = localStorage.getItem('bvk_wallet');
+  if(w){
+    document.getElementById('walletAddr').textContent = w.slice(0,6)+'...'+w.slice(-4);
+    document.getElementById('connectBtn').textContent = w.slice(0,6)+'...'+w.slice(-4);
+    document.getElementById('refLink').value = 'https://bovikatoken.github.io/Bovika-token/?ref='+w;
+  }
 }
-async function loadHunt(){
-  if(!user) return;
-  try{
-    const h = new ethers.Contract(HUNT_ADDRESS, HUNT_ABI, provider);
-    const s = await safeCall(()=>h.getStreak(user));
-    if(s!==null) document.getElementById('myStreak').textContent = s.toString();
-    const left = await safeCall(()=>h.getHuntLeft(user));
-    if(left!==null) document.getElementById('huntLeft').textContent = left.toString() + "x tap lagi";
-  }catch(e){ console.log("hunt:", e.message); }
+function tapCoin(){
+  if(tapCount >= 10) return alert('Tap hari ini udah habis 10x! Balik lagi besok!');
+  tapCount++; huntBalance++;
+  localStorage.setItem('bvk_tap_'+new Date().toDateString(), tapCount);
+  localStorage.setItem('bvk_hunt', huntBalance);
+  render();
+  document.getElementById('huntMsg').textContent = '🪙 +1 BVK! Total: '+huntBalance+' BVK';
 }
-async function setup(eth){
-  provider = new ethers.BrowserProvider(eth);
-  signer = await provider.getSigner();
-  user = await signer.getAddress();
-  token = new ethers.Contract(TOKEN_ADDRESS, TOKEN_ABI, provider);
-  mining = new ethers.Contract(MINING_ADDRESS, MINING_ABI, provider);
-  document.getElementById('addr').textContent = "✅ " + user.slice(0,6) + "..." + user.slice(-4);
-  const base = window.location.origin + window.location.pathname;
-  document.getElementById('myRefLink').textContent = base + "?ref=" + user;
+function checkin(){
+  const today = new Date().toDateString();
+  if(lastCheckin === today) return alert('Udah check-in hari ini! Balik besok ya!');
+  const yesterday = new Date(Date.now()-86400000).toDateString();
+  if(lastCheckin === yesterday) streak++; else streak = 1;
+  let reward = 1; if(streak >= 7) reward = 50; else if(streak >= 3) reward = 5;
+  huntBalance += reward; lastCheckin = today;
+  localStorage.setItem('bvk_streak', streak);
+  localStorage.setItem('bvk_last_checkin', today);
+  localStorage.setItem('bvk_hunt', huntBalance);
+  render();
+  document.getElementById('huntMsg').textContent = '✅ Check-in berhasil! Streak '+streak+' hari • +'+reward+' BVK!';
+}
+function doMining(){
+  const now = Date.now();
+  const last = Number(localStorage.getItem('bvk_last_mining_ts') || 0);
+  if(now - last < 24*60*60*1000) return alert('Mining masih cooldown! Tunggu 24 jam!');
+  huntBalance += 50;
+  localStorage.setItem('bvk_hunt', huntBalance);
+  localStorage.setItem('bvk_last_mining_ts', now);
+  render();
+  document.getElementById('miningMsg').textContent = '⛏️ Mining berhasil! +50 BVK!';
+}
+function copyRef(){
+  const el = document.getElementById('refLink');
+  el.select(); document.execCommand('copy');
+  document.getElementById('refMsg').textContent = '✅ Link Affiliate tersalin!';
+}
+async function connectGate(){
+  const msg = document.getElementById('gateMsg');
+  if(!window.ethereum){
+    msg.textContent = 'Wallet belum ketemu! Install MetaMask / buka via Trust Wallet Browser!';
+    window.open('https://metamask.io/download/','_blank'); return;
+  }
   try{
-    const myRef = await mining.referrer(user);
-    if(myRef === "0x0000000000000000000000000000000000000000" && refFromUrl && refFromUrl.toLowerCase() !== user.toLowerCase() && ethers.isAddress(refFromUrl)){
-      document.getElementById('refInfo').textContent = "Kamu diundang oleh " + refFromUrl.slice(0,6) + "..." + refFromUrl.slice(-4) + " - Lagi daftar otomatis...";
-      const mm = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer);
-      const tx = await mm.register(refFromUrl);
-      await waitTx(tx);
-      alert("Berhasil terdaftar di bawah " + refFromUrl);
-    } else if(myRef !== "0x0000000000000000000000000000000000000000"){
-      document.getElementById('refInfo').textContent = "Upline kamu: " + myRef.slice(0,6) + "..." + myRef.slice(-4);
-      document.getElementById('myUpline').textContent = myRef.slice(0,6) + "..." + myRef.slice(-4);
+    msg.textContent = 'Menghubungkan...';
+    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+    if(accounts.length > 0){
+      try{ await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0x89' }] }); }catch(e){}
+      localStorage.setItem('bvk_wallet', accounts[0]);
+      openMain();
     }
-  }catch(e){ console.log("Register info:", e.message); }
-  await refresh();
+  }catch(e){ msg.textContent = 'Gagal connect: ' + (e.message || 'Ditolak user'); }
 }
-window.connect = async function(){ try{ const eth = window.tokenpocket?.ethereum || window.ethereum || window.tokenpocket; if(!eth) return alert("Buka dari dalam wallet, atau pakai tombol biru WalletConnect"); await setup(eth); }catch(e){ alert("Connect gagal: " + e.message); } };
-function clearWCStorage(){ try{ const keys = Object.keys(localStorage); for(const k of keys){ if(k.startsWith("wc@2") || k.toLowerCase().includes("walletconnect")) localStorage.removeItem(k); } }catch(e){} }
-window.resetWC = async function(){ clearWCStorage(); try{ sessionStorage.clear(); }catch(e){} alert("Sesi WalletConnect lama sudah dihapus! Halaman akan di-refresh."); location.reload(); };
-window.connectWC = async function(){
-  try{
-    clearWCStorage();
-    const wc = await EthereumProvider.init({ projectId: PROJECT_ID, chains: [137], showQrModal: true, methods: ["eth_sendTransaction","eth_signTransaction","personal_sign","eth_signTypedData"], events: ["chainChanged","accountsChanged"] });
-    try{ if(wc.session) await wc.disconnect(); }catch(e){}
-    await wc.connect(); await setup(wc);
-  }catch(e){ const msg = e.message || ""; if(msg.includes("1555") || msg.includes("UNIQUE")){ alert("WalletConnect nyangkut 1555. Klik 🧹 Reset, atau pakai tombol KUNING dari dalam TokenPocket."); } else { alert("WalletConnect gagal: " + msg); } }
-};
-window.refresh = async function(){
-  if(!token || !user){ alert("Connect dulu!"); return; }
-  const t = new ethers.Contract(TOKEN_ADDRESS, TOKEN_ABI, provider);
-  const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, provider);
-  const bal = await safeCall(()=>t.balanceOf(user));
-  document.getElementById('bal').textContent = bal===null ? "-" : fmt(bal) + " BVK";
-  const tm = await safeCall(()=>m.totalMinedByUser(user));
-  document.getElementById('tm').textContent = tm===null ? "-" : fmt(tm) + " BVK";
-  const can = await safeCall(()=>m.canMine(user));
-  document.getElementById('can').textContent = can===null ? "-" : (can ? "YA ✅" : "BELUM - COOLDOWN");
-  const pending = await safeCall(()=>m.pendingBonus(user));
-  document.getElementById('pending').textContent = pending===null ? "-" : fmt(pending) + " BVK";
-  const claimed = await safeCall(()=>m.totalBonusClaimed(user));
-  document.getElementById('claimed').textContent = claimed===null ? "-" : fmt(claimed) + " BVK";
-  const r1 = await safeCall(()=>m.totalReferrals(user));
-  document.getElementById('ref1').textContent = r1===null ? "-" : r1.toString() + " orang";
-  const down = await safeCall(()=>m.totalDownline(user));
-  document.getElementById('downline').textContent = down===null ? (r1===null ? "-" : r1.toString() + " orang") : down.toString() + " orang";
-  await loadHunt();
-  try{ await loadDownline(); }catch(e){ console.log("downline skip"); }
-};
-window.doMine = async function(){ if(!mining) return alert("Belum connect wallet."); try{ const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer); const tx = await m.mine(); alert("Transaksi Mining terkirim! Hash: " + tx.hash); await waitTx(tx); alert("Mining berhasil! +50 BVK 🎉"); await refresh(); }catch(e){ alert("Mining gagal: " + (e.reason || e.message)); } };
-window.claimBonus = async function(){ if(!mining) return alert("Belum connect wallet."); try{ const m = new ethers.Contract(MINING_ADDRESS, MINING_ABI, signer); const tx = await m.claimBonus(); alert("Transaksi Claim terkirim! Hash: " + tx.hash); await waitTx(tx); alert("Bonus affiliate berhasil di-claim! 🎉"); await refresh(); }catch(e){ alert("Claim gagal: " + (e.reason || e.message)); } };
-window.tapDuckHunt = async function(el){
-  if(!signer) return alert("Connect wallet dulu buat berburu koin!");
-  try{
-    const popup = document.getElementById('tapPopup');
-    popup.textContent = "+1 BVK 🪙"; popup.style.display = "block"; popup.classList.remove('tap-anim'); void popup.offsetWidth; popup.classList.add('tap-anim');
-    if(el && el.style){ el.style.transition = "transform .3s"; el.style.transform = "scale(1.4) rotate(20deg)"; el.style.opacity = "0"; setTimeout(()=>{ el.style.opacity="1"; el.style.transform=""; }, 800); }
-    const h = new ethers.Contract(HUNT_ADDRESS, HUNT_ABI, signer);
-    const tx = await h.tapDuck();
-    await waitTx(tx);
-    alert("KENA! 🪙💥 Kamu dapet +1 BVK dari koin!"); await refresh();
-  }catch(e){ alert("Tap gagal: " + (e.reason || e.message) + "\n\nCek: 1. Udah 10x tap hari ini? 2. Kontrak Hunt udah diisi BVK belum?"); }
-};
-window.doCheckin = async function(){
-  if(!signer) return alert("Connect dulu!");
-  try{
-    const h = new ethers.Contract(HUNT_ADDRESS, HUNT_ABI, signer);
-    const tx = await h.checkin();
-    alert("Check-in terkirim! Hash: " + tx.hash);
-    await waitTx(tx);
-    alert("Check-in berhasil! 🔥 Streak kamu nambah!"); await refresh();
-  }catch(e){ alert("Check-in gagal: " + (e.reason || e.message)); }
-};
-window.copyRef = async function(){ const t = document.getElementById('myRefLink').textContent.trim(); if(t.includes("Connect dulu")) return alert("Connect dulu!"); try{ await navigator.clipboard.writeText(t); alert("Link referral berhasil di-copy!"); }catch(e){ prompt("Copy manual:", t); } };
-window.copyCA = async function(id){ const t = document.getElementById(id).textContent.trim(); try{ await navigator.clipboard.writeText(t); alert("CA berhasil di-copy!"); }catch(e){ prompt("Copy manual:", t); } };
+function openMain(){
+  document.getElementById('walletGate').style.display = 'none';
+  document.getElementById('mainContent').style.display = 'block';
+  render();
+}
+function disconnectWallet(){ localStorage.removeItem('bvk_wallet'); location.reload(); }
+window.addEventListener('load', ()=>{
+  render();
+  const saved = localStorage.getItem('bvk_wallet');
+  if(saved && window.ethereum){
+    window.ethereum.request({ method: 'eth_accounts' }).then(acc=>{ if(acc && acc.length>0) openMain(); });
+  }
+});
+if(window.ethereum){
+  window.ethereum.on('accountsChanged', (acc)=>{ if(!acc || acc.length===0){ localStorage.removeItem('bvk_wallet'); location.reload(); } });
+}
 </script>
 </body>
 </html>

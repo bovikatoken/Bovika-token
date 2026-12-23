@@ -280,38 +280,49 @@ async function loadWalletManual(){
   document.getElementById('walletPOL').textContent="⏳ Memuat...";
   document.getElementById('walletBVK').textContent="⏳ Memuat...";
   updateRefUI();
-  // CARA BARU: pakai Polygonscan API dulu (paling stabil), kalau gagal baru pakai RPC
+  // FIX: Blockscout dulu (gratis, tanpa API key), kalau gagal baru RPC
+  var polOK=false, bvkOK=false;
   try{
-    var rp=await fetch("https://api.polygonscan.com/api?module=account&action=balance&address="+userAddr+"&tag=latest");
-    var jp=await rp.json();
-    if(jp && jp.result!==undefined && jp.result!==null && jp.result!==""){
-      var pol=Number(BigInt(jp.result))/1e18;
+    var r=await fetch("https://polygon.blockscout.com/api/v2/addresses/"+userAddr);
+    var j=await r.json();
+    if(j && j.coin_balance){
+      var pol=Number(BigInt(j.coin_balance))/1e18;
       document.getElementById('walletPOL').textContent=pol.toFixed(4)+" POL";
-    }else{ throw new Error("pol fail"); }
-  }catch(e){
+      polOK=true;
+    }
+  }catch(e){}
+  if(!polOK){
     try{
       var r1=await fetch("https://polygon-bor-rpc.publicnode.com",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_getBalance",params:makeBalParams(userAddr)})});
       var j1=await r1.json();
-      if(j1 && j1.result){ var pol2=Number(BigInt(j1.result))/1e18; document.getElementById('walletPOL').textContent=pol2.toFixed(4)+" POL"; }
-      else{ document.getElementById('walletPOL').textContent="0 POL"; }
-    }catch(e2){ document.getElementById('walletPOL').textContent="Cek di Polygonscan"; }
+      if(j1 && j1.result){ var pol2=Number(BigInt(j1.result))/1e18; document.getElementById('walletPOL').textContent=pol2.toFixed(4)+" POL"; polOK=true; }
+    }catch(e){}
   }
+  if(!polOK){ document.getElementById('walletPOL').textContent="Gagal - Coba Refresh"; }
   try{
-    var rb=await fetch("https://api.polygonscan.com/api?module=account&action=tokenbalance&contractaddress="+BVK_CA+"&address="+userAddr+"&tag=latest");
-    var jb=await rb.json();
-    if(jb && jb.result!==undefined && jb.result!==null && jb.result!==""){
-      var bvk=Number(BigInt(jb.result))/1e18;
-      document.getElementById('walletBVK').textContent=bvk.toLocaleString('id-ID')+" BVK";
-    }else{ throw new Error("bvk fail"); }
-  }catch(e){
+    var r2=await fetch("https://polygon.blockscout.com/api/v2/addresses/"+userAddr+"/token-balances");
+    var j2=await r2.json();
+    if(j2 && Array.isArray(j2)){
+      for(var i=0;i<j2.length;i++){
+        var t=j2[i].token;
+        if(t && t.address && t.address.toLowerCase()===BVK_CA.toLowerCase()){
+          var bvk=Number(BigInt(j2[i].value))/1e18;
+          document.getElementById('walletBVK').textContent=bvk.toLocaleString('id-ID')+" BVK";
+          bvkOK=true; break;
+        }
+      }
+      if(!bvkOK){ document.getElementById('walletBVK').textContent="0 BVK"; bvkOK=true; }
+    }
+  }catch(e){}
+  if(!bvkOK){
     try{
       var data="0x70a08231"+"000000000000000000000000"+userAddr.slice(2).toLowerCase();
-      var r2=await fetch("https://polygon-bor-rpc.publicnode.com",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:2,method:"eth_call",params:makeCallParams(BVK_CA,data)})});
-      var j2=await r2.json();
-      if(j2 && j2.result){ var bvk2=Number(BigInt(j2.result))/1e18; document.getElementById('walletBVK').textContent=bvk2.toLocaleString('id-ID')+" BVK"; }
-      else{ document.getElementById('walletBVK').textContent="0 BVK"; }
-    }catch(e2){ document.getElementById('walletBVK').textContent="Cek di Polygonscan"; }
+      var r3=await fetch("https://polygon-bor-rpc.publicnode.com",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:2,method:"eth_call",params:makeCallParams(BVK_CA,data)})});
+      var j3=await r3.json();
+      if(j3 && j3.result){ var bvk2=Number(BigInt(j3.result))/1e18; document.getElementById('walletBVK').textContent=bvk2.toLocaleString('id-ID')+" BVK"; bvkOK=true; }
+    }catch(e){}
   }
+  if(!bvkOK){ document.getElementById('walletBVK').textContent="Gagal - Coba Refresh"; }
 }
 function disconnectWallet(){
   userAddr="";

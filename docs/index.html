@@ -12,18 +12,16 @@ a{color:#F5C344;text-decoration:none}
 .logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:18px}
 .logo img{width:36px;height:36px;border-radius:50%;border:2px solid #F5C344;object-fit:cover}
 .wrap{max-width:460px;margin:0 auto;padding:16px;padding-bottom:40px}
-.hero{text-align:center;padding:22px 10px;background:linear-gradient(180deg,#131A3F,#070D2B);border-radius:24px;border:1px solid #2E3A6E;margin-top:14px}
-.hero img{width:140px;height:140px;border-radius:50%;border:4px solid #F5C344;object-fit:cover;box-shadow:0 0 30px rgba(245,195,68,.5)}
-.hero h1{font-size:32px;margin-top:10px;line-height:1.1}
+.hero{text-align:center;padding:16px 10px;background:linear-gradient(180deg,#131A3F,#070D2B);border-radius:24px;border:1px solid #2E3A6E;margin-top:14px}
+.hero img{width:110px;height:110px;border-radius:50%;border:4px solid #F5C344;object-fit:cover}
+.hero h1{font-size:28px;margin-top:8px;line-height:1.1}
 .hero h1 span{color:#F5C344}
-.hero p{color:#AAB0D0;font-size:13px;margin-top:8px;line-height:1.5}
-.pill{display:inline-block;background:#1A234D;border:1px solid #2A3560;padding:6px 12px;border-radius:999px;font-size:12px;margin:4px 2px}
+.hero p{color:#AAB0D0;font-size:12px;margin-top:6px;line-height:1.5}
 .card{background:#131A3F;border:1px solid #2E3A6E;border-radius:20px;padding:18px;margin-top:14px}
 .card h2{font-size:18px;margin-bottom:6px}
-.card h3{font-size:15px;margin:14px 0 6px;color:#F5C344}
 .card p{font-size:13px;color:#AAB0D0;line-height:1.6}
 .big-num{font-size:36px;font-weight:900;color:#F5C344;text-align:center;margin:10px 0}
-.coin-btn{width:170px;height:170px;border-radius:50%;border:6px solid #F5C344;background:#000;cursor:pointer;display:block;margin:14px auto;box-shadow:0 0 35px rgba(245,195,68,.6);overflow:hidden;padding:0}
+.coin-btn{width:170px;height:170px;border-radius:50%;border:6px solid #F5C344;background:#000;cursor:pointer;display:block;margin:10px auto;box-shadow:0 0 35px rgba(245,195,68,.6);overflow:hidden;padding:0}
 .coin-btn img{width:100%;height:100%;object-fit:cover}
 .coin-btn:active{transform:scale(.92)}
 .btn{width:100%;padding:16px;border:0;border-radius:14px;font-weight:900;font-size:16px;cursor:pointer;margin-top:10px}
@@ -34,20 +32,11 @@ a{color:#F5C344;text-decoration:none}
 .btn-dark{background:#1A234D;color:#fff;border:1px solid #2A3560}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
-.mini{background:#070D2B;border:1px solid #2A3560;border-radius:14px;padding:12px;text-align:center}
-.mini b{font-size:18px;color:#F5C344;display:block}
-.mini span{font-size:11px;color:#AAB0D0}
 input{width:100%;padding:13px;border-radius:12px;border:1px solid #2A3560;background:#070D2B;color:#fff;margin-top:10px}
 .small{font-size:11px;color:#888;text-align:center;line-height:1.6;margin-top:12px}
 .row{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;border-bottom:1px dashed #2A3560}
-.row:last-child{border:0}
-.badge{display:inline-block;background:#2EB872;color:#fff;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:900}
-.badge-gold{background:#F5C344;color:#000}
 .bar{height:10px;background:#070D2B;border-radius:999px;overflow:hidden;margin:8px 0}
 .bar-fill{height:100%;background:linear-gradient(90deg,#F5C344,#FF8A00)}
-.faq{margin-top:10px;background:#070D2B;border:1px solid #2A3560;border-radius:12px;padding:12px}
-.faq b{color:#fff;font-size:13px}
-.faq p{margin-top:4px}
 .sosmed{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .sosmed a{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff}
 </style>
@@ -55,203 +44,23 @@ input{width:100%;padding:13px;border-radius:12px;border:1px solid #2A3560;backgr
 <body>
 <div class="top">
   <div class="logo"><img src="Logo_20261223_082312_0000.png"> BOVIKA <span style="color:#F5C344;">TOKEN</span></div>
-  <button id="connectBtn" onclick="connectWallet()" style="background:#E8322A;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:900;cursor:pointer;">Connect Wallet</button>
+  <button id="connectBtn" onclick="connectFromWallet()" style="background:#E8322A;color:#fff;border:0;padding:10px 14px;border-radius:999px;font-weight:900;cursor:pointer;">Connect</button>
 </div>
 <div class="wrap">
 
-  <!-- MEDIA SOSIAL DI ATAS - SEMUA LINK ASLI -->
+  <!-- CONNECT WALLET - 3 TOMBOL - BALIK LAGI! TANPA GERBANG 2 LAPIS -->
+  <div class="card" style="text-align:center;border:2px solid #F5C344;">
+    <div style="font-size:14px;font-weight:900;">🔌 CONNECT WALLET</div>
+    <p style="font-size:12px;">Pilih cara connect. Kalau dari Chrome, pilih "Dari Browser"!</p>
+    <button onclick="connectFromWallet()" style="width:100%;padding:14px;border:0;border-radius:12px;background:#E8322A;color:#fff;font-weight:900;margin-top:10px;cursor:pointer;">🔌 Connect Wallet dari Wallet</button>
+    <button onclick="connectFromBrowser()" style="width:100%;padding:14px;border:0;border-radius:12px;background:#2E7DE8;color:#fff;font-weight:900;margin-top:8px;cursor:pointer;">🌐 Connect Wallet dari Browser</button>
+    <button onclick="resetWallet()" style="width:100%;padding:12px;border:1px solid #555;border-radius:12px;background:#333;color:#fff;font-weight:900;margin-top:8px;cursor:pointer;">🔄 Reset Konek Wallet</button>
+    <p id="gateMsg" style="color:#FF8A8A;font-size:12px;margin-top:10px;min-height:16px;"></p>
+    <div style="font-size:11px;color:#888;">Wallet: <b id="walletAddrTop" style="color:#F5C344;">Belum Connect</b></div>
+  </div>
+
   <div style="background:#0A0F2A;border:1px solid #2A3560;border-radius:16px;padding:12px;text-align:center;margin-top:14px;">
     <div style="font-size:12px;font-weight:900;letter-spacing:1px;color:#AAB0D0;">📱 FOLLOW & JOIN BOVIKA</div>
-    <div class="sosmed">
-      <a href="https://t.me/bovikatokencommunity" target="_blank" title="Telegram Community" style="background:#229ED9;">✈️</a>
-      <a href="https://www.instagram.com/bovikatoken" target="_blank" title="Instagram" style="background:#E1306C;">📸</a>
-      <a href="https://www.facebook.com/profile.php?id=61597502653076" target="_blank" title="Facebook" style="background:#1877F2;">f</a>
-      <a href="https://x.com/bovikatoken" target="_blank" title="X / Twitter" style="background:#000;border:1px solid #444;">𝕏</a>
-      <a href="https://vm.tiktok.com/ZS9anmNwDUatC-Zp51z/" target="_blank" title="TikTok" style="background:#111;border:1px solid #444;">🎵</a>
-      <a href="https://www.threads.com/@bovikatoken" target="_blank" title="Threads" style="background:#111;border:1px solid #444;">🧵</a>
-    </div>
-    <div style="font-size:11px;color:#888;margin-top:8px;line-height:1.6;">
-      <a href="https://t.me/bovikatokencommunity" target="_blank">Telegram Community</a> • 
-      <a href="https://www.instagram.com/bovikatoken" target="_blank">Instagram</a> • 
-      <a href="https://www.facebook.com/profile.php?id=61597502653076" target="_blank">Facebook</a> • 
-      <a href="https://x.com/bovikatoken" target="_blank">X</a> • 
-      <a href="https://vm.tiktok.com/ZS9anmNwDUatC-Zp51z/" target="_blank">TikTok</a> • 
-      <a href="https://www.threads.com/@bovikatoken" target="_blank">Threads</a>
-    </div>
-  </div>
-
-  <div class="hero">
-    <img src="Logo_20261223_082312_0000.png">
-    <h1>BOVIKA<br><span>DUCK HUNTER!</span></h1>
-    <p><b style="color:#F5C344;">Kamu adalah Hunter! Bebek adalah Buruan!</b><br>Tap koin / Tap bebek = Berburu bebek!<br>1 Tap = 1 Bebek kena = +1 BVK!</p>
-    <div style="margin-top:12px;">
-      <span class="pill">🦆 Duck Hunter</span>
-      <span class="pill">🪙 168.000.000 BVK</span>
-      <span class="pill">⛓️ Polygon</span>
-      <span class="pill">💸 Tax 0%</span>
-      <span class="pill">🔒 No Mint</span>
-    </div>
-    <div style="margin-top:10px;font-size:12px;color:#AAB0D0;">Wallet: <b id="walletAddr" style="color:#F5C344;">Belum Connect</b></div>
-  </div>
-
-  <!-- SALDO USER + MINING + REFERRAL - DIMAKSIMALKAN DI ATAS -->
-  <div class="card" style="border:2px solid #F5C344;background:linear-gradient(180deg,#1A234D,#131A3F);text-align:center;">
-    <div style="font-size:13px;color:#AAB0D0;">💰 SALDO TOTAL KAMU</div>
-    <div style="font-size:48px;font-weight:900;color:#F5C344;line-height:1.1;"><span id="saldoUtama">0</span> BVK</div>
-    <div style="font-size:12px;color:#AAB0D0;margin-top:4px;">Wallet: <b id="saldoWallet" style="color:#F5C344;">Belum Connect</b></div>
-    <div class="grid3" style="margin-top:14px;text-align:center;">
-      <div style="background:#070D2B;border:1px solid #F5C344;border-radius:14px;padding:12px;">
-        <div style="font-size:11px;color:#AAB0D0;">🦆 HUNT</div>
-        <div style="font-size:20px;font-weight:900;color:#F5C344;" id="saldoHunt">0</div>
-        <div style="font-size:10px;color:#888;">BVK Berburu</div>
-        <div style="font-size:11px;margin-top:4px;">Hari ini: <b id="saldoTap">0</b>/10</div>
-      </div>
-      <div style="background:#070D2B;border:1px solid #2EB872;border-radius:14px;padding:12px;">
-        <div style="font-size:11px;color:#AAB0D0;">⛏️ MINING</div>
-        <div style="font-size:20px;font-weight:900;color:#2EB872;" id="saldoMining">0</div>
-        <div style="font-size:10px;color:#888;">BVK Mining</div>
-        <div style="font-size:11px;margin-top:4px;"><span id="saldoMiningCount">0</span>x Mining</div>
-      </div>
-      <div style="background:#070D2B;border:1px solid #2E7DE8;border-radius:14px;padding:12px;">
-        <div style="font-size:11px;color:#AAB0D0;">👥 REFERRAL</div>
-        <div style="font-size:20px;font-weight:900;color:#2E7DE8;" id="saldoRef">0</div>
-        <div style="font-size:10px;color:#888;">BVK Komisi</div>
-        <div style="font-size:11px;margin-top:4px;"><span id="saldoRefCount">0</span> Orang</div>
-      </div>
-    </div>
-    <div style="display:flex;gap:8px;margin-top:14px;">
-      <button onclick="tapCoin()" style="flex:1;padding:14px;border:0;border-radius:12px;background:#F5C344;color:#000;font-weight:900;cursor:pointer;">🦆 TAP BERBURU</button>
-      <button onclick="doMining()" style="flex:1;padding:14px;border:0;border-radius:12px;background:#2EB872;color:#fff;font-weight:900;cursor:pointer;">⛏️ MINING</button>
-      <button onclick="document.getElementById('refLink').scrollIntoView({behavior:'smooth'})" style="flex:1;padding:14px;border:0;border-radius:12px;background:#2E7DE8;color:#fff;font-weight:900;cursor:pointer;">👥 REFERRAL</button>
-    </div>
-    <div style="font-size:12px;color:#AAB0D0;margin-top:10px;">Streak: <b style="color:#F5C344;" id="saldoStreak">0</b> hari 🔥 • Check-in terakhir: <span id="saldoCheckin">Belum pernah</span></div>
-  </div>
-
-  <!-- DUCK HUNTER DIMAKSIMALKAN -->
-  <div class="card" style="border:2px solid #F5C344;">
-    <h2 style="text-align:center;font-size:22px;">🦆🔫 DUCK HUNTER - TAP KOIN!</h2>
-    <p style="text-align:center;"><b style="color:#fff;">Kamu adalah HUNTER! Bebek adalah BURUAN!</b><br>Tap bebek besar di bawah = Berburu! 1 Tap = 1 Bebek kena = <b style="color:#F5C344;">+1 BVK!</b></p>
-    <button class="coin-btn" onclick="tapCoin()"><img src="Logo_20261223_082312_0000.png"></button>
-    <div style="text-align:center;font-size:14px;font-weight:900;">BEBEK KENA HARI INI: <b style="color:#F5C344;" id="tapCount">0</b> / 10 🦆</div>
-    <div class="bar"><div class="bar-fill" id="tapBar" style="width:0%"></div></div>
-    <div style="text-align:center;font-size:11px;color:#AAB0D0;">Progress berburu hari ini • Sisa <span id="sisaTap">10</span> tembakan lagi!</div>
-    <p id="huntMsg" style="text-align:center;margin-top:10px;color:#2EB872;font-weight:700;"></p>
-    <div style="text-align:center;font-size:12px;margin-top:8px;">Total BVK dari Hunt: <b style="color:#F5C344;" id="huntBalance">0</b> BVK</div>
-  </div>
-
-  <div class="card">
-    <h2>✅ CHECK-IN HARIAN + STREAK</h2>
-    <p>Check-in 1x / hari untuk naikin Streak! Bolos 1 hari = Streak reset ke 0!</p>
-    <div class="grid">
-      <div class="mini"><b>Hari 1</b><span>+1 BVK</span></div>
-      <div class="mini"><b>Hari 2</b><span>+1 BVK</span></div>
-      <div class="mini"><b>Hari 3</b><span>+5 BVK • Bonus!</span></div>
-      <div class="mini"><b>Hari 4</b><span>+1 BVK</span></div>
-      <div class="mini"><b>Hari 5</b><span>+1 BVK</span></div>
-      <div class="mini"><b>Hari 6</b><span>+1 BVK</span></div>
-      <div class="mini"><b>Hari 7</b><span>+50 BVK • JACKPOT!</span></div>
-      <div class="mini"><b>Bolos</b><span>Reset ke 0!</span></div>
-    </div>
-    <button class="btn btn-yellow" onclick="checkin()">✅ CHECK-IN HARIAN</button>
-    <p id="checkinMsg" style="text-align:center;margin-top:8px;color:#2EB872;font-weight:700;"></p>
-    <p style="text-align:center;font-size:12px;margin-top:6px;">Streak: <b style="color:#F5C344;" id="streak2">0</b> hari 🔥 • Terakhir: <span id="lastCheckinTxt">Belum pernah</span></p>
-  </div>
-
-  <div class="card">
-    <h2>⛏️ MINING BOVIKA</h2>
-    <p>Mining 1x / hari = +50 BVK • Cooldown 24 jam.</p>
-    <div class="big-num">+50 BVK</div>
-    <div style="text-align:center;font-size:13px;">Cooldown: <b id="miningTimer" style="color:#F5C344;">Siap Mining!</b></div>
-    <div class="bar"><div class="bar-fill" id="miningBar" style="width:100%"></div></div>
-    <button class="btn btn-green" onclick="doMining()">⛏️ MULAI MINING</button>
-    <p id="miningMsg" style="text-align:center;margin-top:10px;color:#2EB872;font-weight:700;"></p>
-    <h3>📊 Pendapatan Mining Kamu</h3>
-    <div class="row"><span>Total Mining</span><b id="totalMining">0x</b></div>
-    <div class="row"><span>Pendapatan Mining</span><b style="color:#2EB872;" id="totalMiningBVK">0 BVK</b></div>
-    <div class="row"><span>Terakhir Mining</span><b id="lastMiningTxt">Belum pernah</b></div>
-  </div>
-
-  <div class="card">
-    <h2>🏆 LEADERBOARD HUNTER</h2>
-    <p>Top Hunter minggu ini!</p>
-    <div class="row"><span>🥇 0x12...34AB</span><b>1,250 BVK <span class="badge badge-gold">TOP 1</span></b></div>
-    <div class="row"><span>🥈 0x56...78CD</span><b>980 BVK</b></div>
-    <div class="row"><span>🥉 0x90...12EF</span><b>750 BVK</b></div>
-    <div class="row"><span>4. 0x34...56GH</span><b>620 BVK</b></div>
-    <div class="row"><span>5. 0x78...90IJ</span><b>540 BVK</b></div>
-    <div class="row"><span><b>Kamu</b></span><b id="myRank">- BVK</b></div>
-  </div>
-
-  <div class="card">
-    <h2>🎁 CLAIM & RIWAYAT</h2>
-    <p>Riwayat berburu + mining + referral kamu:</p>
-    <div id="historyLog" style="font-size:13px;background:#070D2B;border:1px solid #2A3560;border-radius:12px;padding:10px;margin-top:10px;max-height:140px;overflow:auto;">Belum ada riwayat. Mulai berburu bebek dulu!</div>
-    <button class="btn btn-dark" onclick="clearHistory()">🗑️ HAPUS RIWAYAT</button>
-  </div>
-
-  <div class="card">
-    <h2>👥 AFFILIATE 20 LEVEL - PENDAPATAN REFERRAL</h2>
-    <p>Ajak Hunter lain gabung! Dapet komisi dari hasil mereka sampai 20 level!</p>
-    <div style="background:#070D2B;border:1px solid #2E7DE8;border-radius:14px;padding:14px;text-align:center;margin-top:10px;">
-      <div style="font-size:12px;color:#AAB0D0;">💰 PENDAPATAN REFERRAL KAMU</div>
-      <div style="font-size:32px;font-weight:900;color:#2E7DE8;"><span id="refIncome">0</span> BVK</div>
-      <div style="font-size:12px;">Total Referral: <b id="refCount">0</b> Orang • Total Komisi: <b id="refKomisi">0 BVK</b></div>
-    </div>
-    <h3>💸 Tabel Komisi</h3>
-    <div class="row"><span>Level 1 - 5</span><b>5%</b></div>
-    <div class="row"><span>Level 6 - 10</span><b>2%</b></div>
-    <div class="row"><span>Level 11 - 20</span><b>0.5%</b></div>
-    <input id="refLink" readonly value="https://bovikatoken.github.io/Bovika-token/?ref=">
-    <button class="btn btn-blue" onclick="copyRef()">📋 SALIN LINK AFFILIATE</button>
-    <button class="btn btn-dark" onclick="shareWA()">💬 SHARE KE WHATSAPP</button>
-    <p id="refMsg" style="text-align:center;margin-top:8px;color:#2EB872;font-weight:700;"></p>
-  </div>
-
-  <div class="card">
-    <h2>📊 TOKENOMICS - 168.000.000 BVK</h2>
-    <p style="margin-bottom:8px;">Pembagian supply - <b style="color:#fff;">TANPA STAKING!</b></p>
-    <div class="row"><span>🦆 Duck Hunter Reward</span><b>50% - 84jt</b></div>
-    <div class="bar"><div class="bar-fill" style="width:50%"></div></div>
-    <div class="row"><span>⛏️ Mining Reward</span><b>25% - 42jt</b></div>
-    <div class="bar"><div class="bar-fill" style="width:25%"></div></div>
-    <div class="row"><span>👥 Affiliate</span><b>15% - 25.2jt</b></div>
-    <div class="bar"><div class="bar-fill" style="width:15%"></div></div>
-    <div class="row"><span>👨‍💻 Tim & Dev</span><b>5% - 8.4jt</b></div>
-    <div class="bar"><div class="bar-fill" style="width:5%"></div></div>
-    <div class="row"><span>📣 Marketing</span><b>5% - 8.4jt</b></div>
-    <div class="bar"><div class="bar-fill" style="width:5%"></div></div>
-  </div>
-
-  <div class="card">
-    <h2>🗺️ ROADMAP BOVIKA</h2>
-    <p><b style="color:#2EB872;">✅ Fase 1 - Launch</b><br>Token, website, Duck Hunter Tap Koin</p>
-    <p style="margin-top:8px;"><b style="color:#F5C344;">🔥 Fase 2 - Sekarang!</b><br>Mining, Affiliate 20 Level, Leaderboard</p>
-    <p style="margin-top:8px;"><b style="color:#AAB0D0;">🚀 Fase 3 - Coming Soon</b><br>Swap, Listing DEX, Duck Hunter V2, NFT Bebek</p>
-    <p style="margin-top:8px;"><b style="color:#AAB0D0;">🌕 Fase 4 - Moon</b><br>Listing CEX, Merch, 100k Holders</p>
-  </div>
-
-  <div class="card">
-    <h2>❓ FAQ</h2>
-    <div class="faq"><b>1. Duck Hunter itu apa?</b><p>Kamu Hunter, bebek buruan. Tap bebek = berburu. 1 Tap = +1 BVK.</p></div>
-    <div class="faq"><b>2. Max berburu per hari?</b><p>10x Tap / hari. Check-in 1x / hari. Mining 1x / hari.</p></div>
-    <div class="faq"><b>3. Kenapa Streak reset?</b><p>Bolos check-in 1 hari. Harus check-in tiap hari!</p></div>
-    <div class="faq"><b>4. BVK bisa dijual?</b><p>Bisa kalau sudah listing DEX. Kumpulin dulu sebanyak-banyaknya!</p></div>
-  </div>
-
-  <div class="card">
-    <h2>ℹ️ INFO TOKEN</h2>
-    <div class="row"><span>Nama</span><b>BOVIKA</b></div>
-    <div class="row"><span>Symbol</span><b>BVK</b></div>
-    <div class="row"><span>Game</span><b>Duck Hunter</b></div>
-    <div class="row"><span>Network</span><b>Polygon</b></div>
-    <div class="row"><span>Supply</span><b>168.000.000</b></div>
-    <div class="row"><span>Tax</span><b>0%</b></div>
-    <div class="row"><span>Staking</span><b>TIDAK ADA</b></div>
-  </div>
-
-  <!-- MEDIA SOSIAL BAWAH JUGA - BIAR GAMPANG -->
-  <div class="card" style="text-align:center;">
-    <h2>📱 FOLLOW BOVIKA!</h2>
     <div class="sosmed">
       <a href="https://t.me/bovikatokencommunity" target="_blank" style="background:#229ED9;">✈️</a>
       <a href="https://www.instagram.com/bovikatoken" target="_blank" style="background:#E1306C;">📸</a>
@@ -260,21 +69,109 @@ input{width:100%;padding:13px;border-radius:12px;border:1px solid #2A3560;backgr
       <a href="https://vm.tiktok.com/ZS9anmNwDUatC-Zp51z/" target="_blank" style="background:#111;border:1px solid #444;">🎵</a>
       <a href="https://www.threads.com/@bovikatoken" target="_blank" style="background:#111;border:1px solid #444;">🧵</a>
     </div>
-    <div style="font-size:11px;color:#888;margin-top:8px;line-height:1.8;">
-      Telegram Community • Instagram • Facebook • X • TikTok • Threads<br>
-      <a href="https://polygonscan.com" target="_blank">🔍 Polygonscan</a>
+  </div>
+
+  <div class="hero">
+    <img src="Logo_20261223_082312_0000.png">
+    <h1>BOVIKA<br><span>DUCK HUNTER!</span></h1>
+    <p><b style="color:#F5C344;">Kamu Hunter! Bebek Buruan!</b><br>Tap bebek = +1 BVK! Max 10x / hari!</p>
+  </div>
+
+  <div class="card" style="border:2px solid #F5C344;background:linear-gradient(180deg,#1A234D,#131A3F);text-align:center;">
+    <div style="font-size:12px;color:#AAB0D0;">👛 SALDO WALLET PEMILIK AKUN (BVK ASLI)</div>
+    <div style="font-size:32px;font-weight:900;color:#fff;margin:4px 0;"><span id="walletBVK">Belum Connect</span> BVK</div>
+    <div style="font-size:11px;color:#888;">Wallet: <b id="walletAddr2" style="color:#F5C344;">Belum Connect</b> • <span onclick="fetchWalletBalance()" style="color:#2E7DE8;cursor:pointer;">🔄 Refresh</span></div>
+    <div style="height:1px;background:#2A3560;margin:12px 0;"></div>
+    <div style="font-size:12px;color:#AAB0D0;">🎮 SALDO GAME</div>
+    <div style="font-size:42px;font-weight:900;color:#F5C344;"><span id="saldoUtama">0</span> BVK</div>
+    <div class="grid3" style="margin-top:10px;">
+      <div style="background:#070D2B;border:1px solid #F5C344;border-radius:12px;padding:10px;"><div style="font-size:10px;color:#AAB0D0;">🦆 HUNT</div><b style="color:#F5C344;font-size:18px;" id="saldoHunt">0</b></div>
+      <div style="background:#070D2B;border:1px solid #2EB872;border-radius:12px;padding:10px;"><div style="font-size:10px;color:#AAB0D0;">⛏️ MINING</div><b style="color:#2EB872;font-size:18px;" id="saldoMining">0</b></div>
+      <div style="background:#070D2B;border:1px solid #2E7DE8;border-radius:12px;padding:10px;"><div style="font-size:10px;color:#AAB0D0;">👥 REFERRAL</div><b style="color:#2E7DE8;font-size:18px;" id="saldoRef">0</b></div>
     </div>
+    <div style="font-size:12px;color:#AAB0D0;margin-top:10px;">Streak: <b style="color:#F5C344;" id="saldoStreak">0</b> hari 🔥</div>
+  </div>
+
+  <div class="card" style="border:2px solid #F5C344;text-align:center;">
+    <h2 style="font-size:22px;">🦆 TAP BEBEK UNTUK BERBURU!</h2>
+    <p>Tap bebek besar ini! 1 Tap = +1 BVK!</p>
+    <button class="coin-btn" onclick="tapCoin()"><img src="Logo_20261223_082312_0000.png"></button>
+    <div style="font-size:16px;font-weight:900;">BEBEK KENA: <b style="color:#F5C344;" id="tapCount">0</b> / 10 🦆 • Sisa: <span id="sisaTap">10</span></div>
+    <div class="bar"><div class="bar-fill" id="tapBar" style="width:0%"></div></div>
+    <div style="font-size:12px;">Streak: <b style="color:#F5C344;" id="streak">0</b> hari 🔥</div>
+    <p id="huntMsg" style="text-align:center;margin-top:10px;color:#2EB872;font-weight:700;"></p>
+    <button class="btn btn-yellow" onclick="checkin()">✅ CHECK-IN HARIAN</button>
+    <p id="checkinMsg" style="text-align:center;margin-top:8px;color:#2EB872;font-weight:700;"></p>
+  </div>
+
+  <div class="card">
+    <h2>⛏️ MINING</h2>
+    <p>Mining 1x / hari = +50 BVK</p>
+    <div class="big-num">+50 BVK</div>
+    <div style="text-align:center;font-size:13px;">Cooldown: <b id="miningTimer" style="color:#F5C344;">Siap Mining!</b></div>
+    <button class="btn btn-green" onclick="doMining()">⛏️ MULAI MINING</button>
+    <p id="miningMsg" style="text-align:center;margin-top:10px;color:#2EB872;font-weight:700;"></p>
+    <div class="row"><span>Pendapatan Mining</span><b id="totalMiningBVK">0 BVK</b></div>
+  </div>
+
+  <div class="card">
+    <h2>👥 AFFILIATE 20 LEVEL</h2>
+    <p>Pendapatan Referral: <b style="color:#2E7DE8;" id="refIncome">0 BVK</b> • Referral: <b id="refCount">0</b> Orang</p>
+    <div class="row"><span>Level 1-5</span><b>5%</b></div>
+    <div class="row"><span>Level 6-10</span><b>2%</b></div>
+    <div class="row"><span>Level 11-20</span><b>0.5%</b></div>
+    <input id="refLink" readonly value="https://bovikatoken.github.io/Bovika-token/?ref=">
+    <button class="btn btn-blue" onclick="copyRef()">📋 SALIN LINK AFFILIATE</button>
+    <p id="refMsg" style="text-align:center;margin-top:8px;color:#2EB872;font-weight:700;"></p>
+  </div>
+
+  <div class="card">
+    <h2>🎁 RIWAYAT</h2>
+    <div id="historyLog" style="font-size:13px;background:#070D2B;border:1px solid #2A3560;border-radius:12px;padding:10px;max-height:120px;overflow:auto;">Belum ada riwayat.</div>
   </div>
 
   <div class="card" style="text-align:center;">
-    <h2>⚠️ ATURAN DUCK HUNTER</h2>
-    <p>1. Tap bebek max 10x / hari, Check-in 1x / hari.<br>2. Mining 1x / hari, cooldown 24 jam.<br>3. Bolos 1 hari = Streak reset.<br>4. Dilarang bot / multi-akun!</p>
+    <h2>ℹ️ INFO TOKEN</h2>
+    <div class="row"><span>Nama</span><b>BOVIKA</b></div>
+    <div class="row"><span>Symbol</span><b>BVK</b></div>
+    <div class="row"><span>Network</span><b>Polygon</b></div>
+    <div class="row"><span>Supply</span><b>168.000.000</b></div>
+    <div class="row"><span>Staking</span><b>TIDAK ADA</b></div>
     <button class="btn btn-red" onclick="disconnectWallet()">🔌 DISCONNECT WALLET</button>
   </div>
-  <p class="small">© 2026 BOVIKA TOKEN • Duck Hunter • Community. Opportunity. A shared future.<br>Game hiburan. Bukan ajakan investasi. DYOR.</p>
+  <p class="small">© 2026 BOVIKA TOKEN • Duck Hunter • DYOR.</p>
+</div>
+
+<!-- POP-UP PILIH WALLET - CUMA 4 YANG MENDUKUNG -->
+<div id="walletPicker" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:20px;">
+  <div style="background:#131A3F;border:1px solid #2E3A6E;border-radius:24px;padding:20px;width:100%;max-width:360px;text-align:center;">
+    <div style="font-size:18px;font-weight:900;">Pilih Wallet Kamu 🦆</div>
+    <p style="font-size:12px;color:#AAB0D0;margin:8px 0 14px;">Klik salah satu, otomatis kebuka di wallet itu</p>
+    <button onclick="openWallet('metamask')" style="width:100%;padding:15px;border-radius:14px;border:1px solid #2A3560;background:#0A0F2A;color:#fff;font-weight:900;margin-top:8px;text-align:left;">🦊 MetaMask</button>
+    <button onclick="openWallet('trust')" style="width:100%;padding:15px;border-radius:14px;border:1px solid #2A3560;background:#0A0F2A;color:#fff;font-weight:900;margin-top:8px;text-align:left;">🛡️ Trust Wallet</button>
+    <button onclick="openWallet('okx')" style="width:100%;padding:15px;border-radius:14px;border:1px solid #2A3560;background:#0A0F2A;color:#fff;font-weight:900;margin-top:8px;text-align:left;">⚫ OKX Wallet</button>
+    <button onclick="openWallet('coinbase')" style="width:100%;padding:15px;border-radius:14px;border:1px solid #2A3560;background:#0A0F2A;color:#fff;font-weight:900;margin-top:8px;text-align:left;">🔵 Coinbase Wallet</button>
+    <button onclick="connectGate();closePicker()" style="width:100%;padding:14px;border-radius:14px;border:0;background:#F5C344;color:#000;font-weight:900;margin-top:14px;">✅ Saya Sudah di Dalam Wallet - Connect Sekarang</button>
+    <button onclick="closePicker()" style="width:100%;padding:12px;border:0;background:none;color:#888;font-weight:700;margin-top:6px;">Tutup</button>
+    <p style="font-size:11px;color:#888;margin-top:10px;">Belum punya wallet? Install MetaMask / Trust di Play Store, gratis!</p>
+  </div>
 </div>
 
 <script>
+const BVK_CA = "0x0000000000000000000000000000000000000000";
+function migrateOldReferral(){
+  const oldKeys = ['bvk_ref_income','bvk_komisi','bvk_ref','bvk_referral','bvk_total_komisi','bvk_affiliate'];
+  let found = 0;
+  for(let k of oldKeys){ const v = Number(localStorage.getItem(k) || 0); if(v > found) found = v; }
+  const now = Number(localStorage.getItem('bvk_ref_income') || 0);
+  if(found > now) localStorage.setItem('bvk_ref_income', found);
+  const oldCountKeys = ['bvk_ref_count','bvk_total_ref','bvk_referral_count'];
+  let foundCount = 0;
+  for(let k of oldCountKeys){ const v = Number(localStorage.getItem(k) || 0); if(v > foundCount) foundCount = v; }
+  const nowCount = Number(localStorage.getItem('bvk_ref_count') || 0);
+  if(foundCount > nowCount) localStorage.setItem('bvk_ref_count', foundCount);
+}
+migrateOldReferral();
 let huntBalance = Number(localStorage.getItem('bvk_hunt') || 0);
 let tapCount = Number(localStorage.getItem('bvk_tap_'+new Date().toDateString()) || 0);
 let streak = Number(localStorage.getItem('bvk_streak') || 0);
@@ -287,75 +184,67 @@ function addLog(t){
   history.unshift(new Date().toLocaleTimeString('id-ID') + ' - ' + t);
   if(history.length>20) history.pop();
   localStorage.setItem('bvk_history', JSON.stringify(history));
-  renderHistory();
+  document.getElementById('historyLog').innerHTML = history.join('<br>');
 }
-function renderHistory(){
-  const el = document.getElementById('historyLog');
-  if(history.length===0) el.innerHTML = 'Belum ada riwayat. Mulai berburu bebek dulu!';
-  else el.innerHTML = history.join('<br>');
-}
-function clearHistory(){ history=[]; localStorage.removeItem('bvk_history'); renderHistory(); }
-function render(){
-  const miningBVK = totalMining*50;
-  const huntBVK = huntBalance - miningBVK - refIncome;
-  const huntOnly = Math.max(0, huntBVK);
-  document.getElementById('huntBalance').textContent = huntBalance;
-  document.getElementById('tapCount').textContent = tapCount;
-  document.getElementById('sisaTap').textContent = 10 - tapCount;
-  document.getElementById('tapBar').style.width = (tapCount*10)+'%';
-  document.getElementById('streak2').textContent = streak;
-  document.getElementById('lastCheckinTxt').textContent = lastCheckin || 'Belum pernah';
-  document.getElementById('totalMining').textContent = totalMining+'x';
-  document.getElementById('totalMiningBVK').textContent = miningBVK+' BVK';
-  document.getElementById('myRank').textContent = huntBalance+' BVK';
-  // SALDO UTAMA + 3 PENDAPATAN
-  document.getElementById('saldoUtama').textContent = huntBalance;
-  document.getElementById('saldoHunt').textContent = huntOnly;
-  document.getElementById('saldoMining').textContent = miningBVK;
-  document.getElementById('saldoMiningCount').textContent = totalMining;
-  document.getElementById('saldoRef').textContent = refIncome;
-  document.getElementById('saldoRefCount').textContent = refCount;
-  document.getElementById('saldoTap').textContent = tapCount;
-  document.getElementById('saldoStreak').textContent = streak;
-  document.getElementById('saldoCheckin').textContent = lastCheckin || 'Belum pernah';
-  document.getElementById('refIncome').textContent = refIncome;
-  document.getElementById('refCount').textContent = refCount;
-  document.getElementById('refKomisi').textContent = refIncome+' BVK';
+async function fetchWalletBalance(){
   const w = localStorage.getItem('bvk_wallet');
-  if(w){
-    document.getElementById('walletAddr').textContent = w.slice(0,6)+'...'+w.slice(-4);
-    document.getElementById('connectBtn').textContent = w.slice(0,6)+'...'+w.slice(-4);
-    document.getElementById('refLink').value = 'https://bovikatoken.github.io/Bovika-token/?ref='+w;
-    document.getElementById('saldoWallet').textContent = w.slice(0,6)+'...'+w.slice(-4);
-  }
-  renderHistory();
-  updateMiningTimer();
+  if(!w){ document.getElementById('walletBVK').textContent = 'Belum Connect'; return; }
+  if(BVK_CA === "0x0000000000000000000000000000000000000000"){ document.getElementById('walletBVK').textContent = 'Isi CA BVK dulu!'; return; }
+  try{
+    document.getElementById('walletBVK').textContent = 'Loading...';
+    const data = '0x70a08231' + '000000000000000000000000' + w.slice(2).toLowerCase();
+    const res = await fetch('https://polygon-rpc.com', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_call',params:[{to:BVK_CA,data:data},[STRIPPED]
+    const j = await res.json();
+    document.getElementById('walletBVK').textContent = (parseInt(j.result, 16) / 1e18).toLocaleString('id-ID');
+  }catch(e){ document.getElementById('walletBVK').textContent = 'Gagal load'; }
 }
 function updateMiningTimer(){
   const last = Number(localStorage.getItem('bvk_last_mining_ts') || 0);
   const el = document.getElementById('miningTimer');
-  const bar = document.getElementById('miningBar');
-  const lastTxt = document.getElementById('lastMiningTxt');
-  if(!last){ el.textContent='Siap Mining!'; bar.style.width='100%'; lastTxt.textContent='Belum pernah'; return; }
-  const diff = Date.now()-last;
-  const remain = 24*60*60*1000 - diff;
-  lastTxt.textContent = new Date(last).toLocaleString('id-ID');
-  if(remain<=0){ el.textContent='Siap Mining!'; bar.style.width='100%'; }
+  if(!last){ el.textContent='Siap Mining!'; return; }
+  const diff = Date.now()-last; const remain = 24*60*60*1000 - diff;
+  if(remain<=0){ el.textContent='Siap Mining!'; }
   else{
     const h = Math.floor(remain/3600000); const m = Math.floor((remain%3600000)/60000); const s = Math.floor((remain%60000)/1000);
     el.textContent = h+' jam '+m+' mnt '+s+' dtk lagi';
-    bar.style.width = Math.floor(diff/(24*60*60*1000)*100)+'%';
   }
 }
 setInterval(updateMiningTimer, 1000);
+function render(){
+  const miningBVK = totalMining*50;
+  const huntOnly = Math.max(0, huntBalance - miningBVK - refIncome);
+  document.getElementById('saldoUtama').textContent = huntBalance;
+  document.getElementById('saldoHunt').textContent = huntOnly;
+  document.getElementById('saldoMining').textContent = miningBVK;
+  document.getElementById('saldoRef').textContent = refIncome;
+  document.getElementById('tapCount').textContent = tapCount;
+  document.getElementById('sisaTap').textContent = 10 - tapCount;
+  document.getElementById('tapBar').style.width = (tapCount*10)+'%';
+  document.getElementById('streak').textContent = streak;
+  document.getElementById('saldoStreak').textContent = streak;
+  document.getElementById('totalMiningBVK').textContent = miningBVK+' BVK';
+  document.getElementById('refIncome').textContent = refIncome+' BVK';
+  document.getElementById('refCount').textContent = refCount;
+  document.getElementById('myRank').textContent = huntBalance+' BVK';
+  const w = localStorage.getItem('bvk_wallet');
+  if(w){
+    document.getElementById('connectBtn').textContent = w.slice(0,6)+'...'+w.slice(-4);
+    document.getElementById('walletAddr2').textContent = w.slice(0,6)+'...'+w.slice(-4);
+    document.getElementById('walletAddrTop').textContent = w.slice(0,6)+'...'+w.slice(-4);
+    document.getElementById('refLink').value = 'https://bovikatoken.github.io/Bovika-token/?ref='+w;
+    fetchWalletBalance();
+  }
+  if(history.length>0) document.getElementById('historyLog').innerHTML = history.join('<br>');
+  updateMiningTimer();
+}
 function tapCoin(){
   if(tapCount >= 10) return alert('Berburu hari ini habis 10x! Besok lagi!');
   tapCount++; huntBalance++;
   localStorage.setItem('bvk_tap_'+new Date().toDateString(), tapCount);
   localStorage.setItem('bvk_hunt', huntBalance);
   render();
-  document.getElementById('huntMsg').textContent = '🦆💥 Bebek KENA! +1 BVK! Total: '+huntBalance+' BVK';
-  addLog('🦆 Berburu bebek +1 BVK');
+  document.getElementById('huntMsg').textContent = '🦆💥 Bebek KENA! +1 BVK! Total Game: '+huntBalance+' BVK';
+  addLog('🦆 Berburu +1 BVK');
 }
 function checkin(){
   const today = new Date().toDateString();
@@ -368,41 +257,64 @@ function checkin(){
   localStorage.setItem('bvk_last_checkin', today);
   localStorage.setItem('bvk_hunt', huntBalance);
   render();
-  document.getElementById('checkinMsg').textContent = '✅ Check-in Hunter berhasil! Streak '+streak+' hari • +'+reward+' BVK!';
-  addLog('✅ Check-in +'+reward+' BVK (Streak '+streak+')');
+  document.getElementById('checkinMsg').textContent = '✅ Check-in berhasil! +'+reward+' BVK! Streak '+streak+' hari';
+  addLog('✅ Check-in +'+reward+' BVK');
 }
 function doMining(){
   const now = Date.now();
   const last = Number(localStorage.getItem('bvk_last_mining_ts') || 0);
-  if(now - last < 24*60*60*1000) return alert('Mining cooldown 24 jam! Lihat timer di atas!');
+  if(now - last < 24*60*60*1000) return alert('Mining cooldown 24 jam!');
   huntBalance += 50; totalMining++;
   localStorage.setItem('bvk_hunt', huntBalance);
   localStorage.setItem('bvk_total_mining', totalMining);
   localStorage.setItem('bvk_last_mining_ts', now);
   render();
-  document.getElementById('miningMsg').textContent = '⛏️ Mining berhasil! +50 BVK! Pendapatan Mining: '+(totalMining*50)+' BVK';
+  document.getElementById('miningMsg').textContent = '⛏️ Mining berhasil! +50 BVK!';
   addLog('⛏️ Mining +50 BVK');
 }
 function copyRef(){
   const el = document.getElementById('refLink');
   el.select(); document.execCommand('copy');
-  document.getElementById('refMsg').textContent = '✅ Link Affiliate tersalin!';
+  document.getElementById('refMsg').textContent = '✅ Link tersalin!';
 }
-function shareWA(){
-  const link = document.getElementById('refLink').value;
-  const txt = encodeURIComponent('🦆 Join BOVIKA Duck Hunter! Berburu bebek dapet BVK gratis! Daftar pakai link aku: '+link);
-  window.open('https://wa.me/?text='+txt, '_blank');
-}
-async function connectWallet(){
-  if(!window.ethereum){ alert('Buka dari dalam aplikasi Wallet!'); return; }
+async function connectGate(){
+  const msg = document.getElementById('gateMsg');
+  if(!window.ethereum){ msg.textContent = 'Wallet belum ketemu! Buka dari dalam aplikasi Wallet!'; return; }
   try{
+    msg.textContent = 'Menghubungkan...';
     const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
     if(accounts.length > 0){
       try{ await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: '0x89' }] }); }catch(e){}
       localStorage.setItem('bvk_wallet', accounts[0]);
       render();
+      msg.textContent = '✅ Connected!';
     }
-  }catch(e){ alert('Gagal connect'); }
+  }catch(e){ msg.textContent = 'Gagal connect'; }
+}
+function connectFromWallet(){
+  const msg = document.getElementById('gateMsg');
+  if(!window.ethereum){ msg.textContent = 'Buka web ini dari dalam aplikasi Wallet! Klik ... -> Browser -> paste link web ini'; return; }
+  connectGate();
+}
+function closePicker(){ document.getElementById('walletPicker').style.display='none'; }
+function connectFromBrowser(){
+  if(window.ethereum){ connectGate(); return; }
+  document.getElementById('walletPicker').style.display='flex';
+}
+function openWallet(name){
+  const url = 'https://bovikatoken.github.io/Bovika-token/';
+  let link = '';
+  if(name==='metamask') link = 'https://metamask.app.link/dapp/bovikatoken.github.io/Bovika-token/';
+  if(name==='trust') link = 'https://link.trustwallet.com/open_url?coin_id=60&url=' + encodeURIComponent(url);
+  if(name==='okx') link = 'https://www.okx.com/download?deeplink=' + encodeURIComponent(url);
+  if(name==='coinbase') link = 'https://go.cb-w.com/dapp?cb_url=' + encodeURIComponent(url);
+  window.location.href = link;
+  document.getElementById('gateMsg').textContent = 'Membuka '+name+'...';
+}
+function resetWallet(){
+  localStorage.removeItem('bvk_wallet');
+  document.getElementById('gateMsg').textContent = '✅ Di-reset! Silahkan Connect lagi...';
+  setTimeout(()=>{ location.reload(); }, 800);
 }
 function disconnectWallet(){ localStorage.removeItem('bvk_wallet'); location.reload(); }
 window.addEventListener('load', render);

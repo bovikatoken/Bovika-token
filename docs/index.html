@@ -217,40 +217,79 @@ function copy(){
 var BVK_CA = "0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89";
 var userAddr = "";
 function shortAddr(a){ return a.slice(0,6)+"..."+a.slice(-4); }
-async function connectWallet(){
-  if(window.ethereum){
-    try{
-      document.getElementById('walletMsg').textContent = "⏳ Meminta koneksi...";
-      var accs = await window.ethereum.request({method:'eth_requestAccounts'});
-      userAddr = accs[0];
-      await loadWallet();
-      try{
-        await window.ethereum.request({method:'wallet_switchEthereumChain', params:[{chainId:'0x89'}]});
-      }catch(e){
-        if(e.code === 4902){
-          await window.ethereum.request({method:'wallet_addEthereumChain', params:[{chainId:'0x89', chainName:'Polygon Mainnet', nativeCurrency:{name:'POL', symbol:'POL', decimals:18}, rpcUrls:['https://polygon-rpc.com'], blockExplorerUrls:['https://polygonscan.com']}]});
-        }
-      }
-      await loadWallet();
-    }catch(e){
-      document.getElementById('walletMsg').textContent = "❌ Ditolak / Gagal: " + e.message;
+function openWalletModal(){
+  document.getElementById('walletModal').style.display = "flex";
+}
+function closeWalletModal(){
+  document.getElementById('walletModal').style.display = "none";
+}
+async function connectSpecific(type){
+  closeWalletModal();
+  if(type === 'browser'){
+    var manual = prompt("Paste alamat wallet kamu (0x...):");
+    if(manual && manual.startsWith("0x") && manual.length === 42){
+      userAddr = manual;
+      loadWallet();
+    } else if(manual){
+      alert("Alamat salah! Harus 0x... 42 karakter!");
     }
-  } else {
-    var pilih = confirm("Wallet tidak ketemu di browser ini!\n\nOK = Buka di MetaMask App\nCancel = Masukkan Alamat Manual");
-    if(pilih){
-      window.open("https://metamask.app.link/dapp/bovikatoken.github.io/Bovika-token/", "_blank");
+    return;
+  }
+  if(type === 'metamask'){
+    if(window.ethereum && window.ethereum.isMetaMask){
+      doConnect();
     } else {
-      var manual = prompt("Paste alamat wallet kamu (0x...):");
-      if(manual && manual.startsWith("0x") && manual.length === 42){
-        userAddr = manual;
-        loadWallet();
-      } else if(manual){
-        alert("Alamat salah! Harus 0x... 42 karakter!");
-      }
+      window.open("https://metamask.app.link/dapp/bovikatoken.github.io/Bovika-token/", "_blank");
+      alert("Membuka di MetaMask App...");
     }
+    return;
+  }
+  if(type === 'trust'){
+    if(window.ethereum && window.ethereum.isTrust){
+      doConnect();
+    } else {
+      window.open("https://link.trustwallet.com/open_url?coin_id=60&url=" + encodeURIComponent("https://bovikatoken.github.io/Bovika-token/"), "_blank");
+      alert("Membuka di Trust Wallet App...");
+    }
+    return;
+  }
+  if(type === 'coinbase'){
+    if(window.ethereum && window.ethereum.isCoinbaseWallet){
+      doConnect();
+    } else {
+      window.open("https://go.cb-w.com/dapp?cb_url=" + encodeURIComponent("https://bovikatoken.github.io/Bovika-token/"), "_blank");
+      alert("Membuka di Coinbase Wallet App...");
+    }
+    return;
+  }
+  if(type === 'walletconnect'){
+    if(window.ethereum){
+      doConnect();
+    } else {
+      window.open("https://walletconnect.com/", "_blank");
+      alert("Install wallet yang support WalletConnect!");
+    }
+    return;
   }
 }
-async function loadWallet(){
+async function doConnect(){
+  try{
+    document.getElementById('walletMsg').textContent = "⏳ Meminta koneksi...";
+    var accs = await window.ethereum.request({method:'eth_requestAccounts'});
+    userAddr = accs[0];
+    await loadWallet();
+    try{
+      await window.ethereum.request({method:'wallet_switchEthereumChain', params:[{chainId:'0x89'}]});
+    }catch(e){
+      if(e.code === 4902){
+        await window.ethereum.request({method:'wallet_addEthereumChain', params:[{chainId:'0x89', chainName:'Polygon Mainnet', nativeCurrency:{name:'POL', symbol:'POL', decimals:18}, rpcUrls:['https://polygon-rpc.com'], blockExplorerUrls:['https://polygonscan.com']}]});
+      }
+    }
+    await loadWallet();
+  }catch(e){
+    document.getElementById('walletMsg').textContent = "❌ Ditolak / Gagal: " + e.message;
+  }
+}
   if(!userAddr) return;
   document.getElementById('walletStatus').textContent = "✅ Terkonek!";
   document.getElementById('walletStatus').style.color = "#2EB872";

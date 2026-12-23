@@ -23,8 +23,9 @@ body{background:#070D2B;color:#fff;font-family:Arial;text-align:center}
 .coin{width:160px;height:160px;border-radius:50%;border:5px solid #F5C344;background:#000;margin:10px auto;overflow:hidden;padding:0}
 .coin img{width:100%;height:100%;object-fit:cover}
 .coin:disabled{opacity:.5;cursor:not-allowed}
-.sos{display:flex;gap:8px;justify-content:center;margin-top:10px}
-.sos a{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff}
+.sos{display:flex;gap:10px;justify-content:center;margin-top:10px}
+.sos a{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
+.sos a img{width:100%;height:100%;object-fit:cover}
 .row{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px dashed #2A3560;text-align:left}
 </style>
 </head>
@@ -47,12 +48,12 @@ body{background:#070D2B;color:#fff;font-family:Arial;text-align:center}
 <div class="card">
 <h2>📱 FOLLOW BOVIKA</h2>
 <div class="sos">
-<a href="https://t.me/bovikatokencommunity" target="_blank" style="background:#229ED9;">✈️</a>
-<a href="https://www.instagram.com/bovikatoken" target="_blank" style="background:#E1306C;">📸</a>
-<a href="https://www.facebook.com/profile.php?id=61597502653076" target="_blank" style="background:#1877F2;">f</a>
-<a href="https://x.com/bovikatoken" target="_blank" style="background:#000;border:1px solid #444;">𝕏</a>
-<a href="https://vm.tiktok.com/ZS9anmNwDUatC-Zp51z/" target="_blank" style="background:#111;border:1px solid #444;">🎵</a>
-<a href="https://www.threads.com/@bovikatoken" target="_blank" style="background:#111;border:1px solid #444;">🧵</a>
+<a href="https://t.me/bovikatokencommunity" target="_blank"><img src="docs/images%20(3).jpeg"></a>
+<a href="https://www.instagram.com/bovikatoken" target="_blank"><img src="docs/images.jpeg"></a>
+<a href="https://www.facebook.com/profile.php?id=61597502653076" target="_blank"><img src="docs/images%20(1).jpeg"></a>
+<a href="https://x.com/bovikatoken" target="_blank"><img src="docs/images.png"></a>
+<a href="https://vm.tiktok.com/ZS9anmNwDUatC-Zp51z/" target="_blank"><img src="docs/images%20(2).jpeg"></a>
+<a href="https://www.threads.com/@bovikatoken" target="_blank"><img src="docs/images%20(1).png"></a>
 </div>
 </div>
 <div class="card">
@@ -159,12 +160,10 @@ function mining(){
   alert('⛏️ Mining +50 BVK!');
 }
 function copy(){ document.getElementById('copyMsg').textContent = '✅ Link tersalin!'; }
-// WALLET - SIMPLE AJA!
 var BVK_CA = "0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89";
 var userAddr = "";
 function shortAddr(a){ return a.slice(0,6)+"..."+a.slice(-4); }
 async function connectWallet(){
-  // Kalau ada MetaMask / wallet di browser ini, konek langsung
   if(window.ethereum){
     try{
       var accs = await window.ethereum.request({method:'eth_requestAccounts'});
@@ -175,7 +174,6 @@ async function connectWallet(){
       return;
     }catch(e){ alert("Ditolak!"); return; }
   }
-  // Kalau nggak ada wallet di browser ini, paste alamat aja - SEMUA WALLET BISA!
   var manual = prompt("Kamu pakai wallet apa aja bisa!\n\nPaste alamat wallet kamu (0x...) di sini:\n\nContoh: Trust, OKX, Bitget, Coinbase, dll\nBuka wallet kamu, copy alamatnya, paste di sini!");
   if(manual && manual.startsWith("0x") && manual.length === 42){
     userAddr = manual;
@@ -204,7 +202,6 @@ async function loadWallet(){
   }catch(e){ document.getElementById('walletBVK').textContent = "Cek di Polygonscan"; }
 }
 async function loadWalletManual(){
-  // Buat semua wallet: baca saldo lewat RPC Polygon langsung, nggak perlu WalletConnect!
   document.getElementById('walletStatus').textContent = "✅ Alamat dimasukkan!";
   document.getElementById('walletInfo').style.display = "block";
   document.getElementById('walletAddr').textContent = shortAddr(userAddr);
@@ -215,12 +212,10 @@ async function loadWalletManual(){
   document.getElementById('walletPOL').textContent = "⏳ Memuat...";
   document.getElementById('walletBVK').textContent = "⏳ Memuat...";
   try{
-    // Baca POL
     var r1 = await fetch("https://polygon-rpc.com", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({jsonrpc:"2.0", id:1, method:"eth_getBalance", params:[userAddr, "latest"]})});
     var j1 = await r1.json();
     var pol = parseInt(j1.result, 16) / 1e18;
     document.getElementById('walletPOL').textContent = pol.toFixed(4) + " POL";
-    // Baca BVK
     var data = "0x70a08231" + "000000000000000000000000" + userAddr.slice(2).toLowerCase();
     var r2 = await fetch("https://polygon-rpc.com", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({jsonrpc:"2.0", id:2, method:"eth_call", params:[{to:BVK_CA, data:data}, "latest"]})});
     var j2 = await r2.json();

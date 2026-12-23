@@ -19,8 +19,10 @@ body{background:#070D2B;color:#fff;font-family:Arial;text-align:center}
 .b{background:#2E7DE8;color:#fff}
 .t{background:#229ED9;color:#fff}
 .d{background:#1A234D;color:#fff;border:1px solid #444}
+.btn:disabled{background:#444;color:#888;cursor:not-allowed}
 .coin{width:160px;height:160px;border-radius:50%;border:5px solid #F5C344;background:#000;margin:10px auto;overflow:hidden;padding:0}
 .coin img{width:100%;height:100%;object-fit:cover}
+.coin:disabled{opacity:.5;cursor:not-allowed}
 .sos{display:flex;gap:8px;justify-content:center;margin-top:10px}
 .sos a{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff}
 .row{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px dashed #2A3560;text-align:left}
@@ -45,7 +47,7 @@ body{background:#070D2B;color:#fff;font-family:Arial;text-align:center}
 <div class="card">
 <img src="Logo_20261223_082312_0000.png" style="width:110px;height:110px;border-radius:50%;border:4px solid #F5C344;">
 <h2 style="font-size:28px;margin-top:8px;">BOVIKA<br><span style="color:#F5C344;">DUCK HUNTER!</span></h2>
-<p>Kamu Hunter! Bebek Buruan!<br>Tap bebek = +1 BVK!</p>
+<p>Kamu Hunter! Bebek Buruan!<br>Tap bebek = +1 BVK! Max 10x / hari!<br>Mining = +50 BVK! Max 1x / 24 jam!</p>
 </div>
 
 <div class="card" style="border:2px solid #F5C344;">
@@ -56,12 +58,22 @@ body{background:#070D2B;color:#fff;font-family:Arial;text-align:center}
 </div>
 
 <div class="card" style="border:2px solid #F5C344;">
-<h2>🦆 TAP BEBEK!</h2>
-<button class="coin" onclick="tap()"><img src="Logo_20261223_082312_0000.png"></button>
-<p style="font-size:16px;font-weight:900;">BEBEK KENA: <b id="tap" style="color:#F5C344;">0</b> / 10</p>
+<h2>🦆 TAP BEBEK HUNT!</h2>
+<button class="coin" id="coinBtn" onclick="tap()"><img src="Logo_20261223_082312_0000.png"></button>
+<p style="font-size:16px;font-weight:900;">BEBEK KENA HARI INI: <b id="tap" style="color:#F5C344;">0</b> / 10</p>
+<p style="font-size:11px;" id="tapInfo">Sisa 10x lagi hari ini!</p>
 <p id="msg" style="color:#2EB872;font-weight:700;"></p>
-<button class="btn y" onclick="tap()">🦆 TAP BEBEK</button>
-<button class="btn g" onclick="mining()">⛏️ MINING +50 BVK</button>
+<button class="btn y" id="tapBtn" onclick="tap()">🦆 TAP BEBEK</button>
+</div>
+
+<div class="card" style="border:2px solid #2EB872;">
+<h2>⛏️ MINING BOVIKA</h2>
+<p>Mining 1x / hari = +50 BVK</p>
+<div style="font-size:30px;font-weight:900;color:#F5C344;">+50 BVK</div>
+<p>Cooldown: <b id="miningTimer" style="color:#F5C344;">Siap Mining!</b></p>
+<button class="btn g" id="miningBtn" onclick="mining()">⛏️ MULAI MINING</button>
+<p id="miningMsg" style="color:#2EB872;font-weight:700;"></p>
+<p style="font-size:12px;">Total Mining: <b id="miningCount">0x</b> • Pendapatan Mining: <b id="miningTotal">0 BVK</b></p>
 </div>
 
 <div class="card">
@@ -87,31 +99,92 @@ body{background:#070D2B;color:#fff;font-family:Arial;text-align:center}
 <a href="https://t.me/bovikatokencommunity" target="_blank"><button class="btn t">✈️ BUKA TELEGRAM</button></a>
 </div>
 
-<p style="font-size:11px;color:#888;margin-top:12px;">© 2026 BOVIKA TOKEN • DYOR</p>
+<p style="font-size:11px;color:#888;margin-top:12px;">© 2026 BOVIKA TOKEN • DYOR • Tap 10x / hari • Mining 1x / 24 jam</p>
 </div>
 
 <script>
-var saldo = 0;
-var tapCount = 0;
-var miningTotal = 0;
+function getNum(k){ try{ var n = Number(localStorage.getItem(k)); return isNaN(n) ? 0 : n; }catch(e){ return 0; } }
+function setNum(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+var today = new Date().toDateString();
+var saldo = getNum('bvk_hunt');
+var tapCount = getNum('bvk_tap_'+today);
+var miningTotal = getNum('bvk_total_mining') * 50;
+var miningCount = getNum('bvk_total_mining');
+var lastMining = getNum('bvk_last_mining_ts');
+
+function render(){
+  document.getElementById('saldo').textContent = saldo;
+  document.getElementById('hunt').textContent = Math.max(0, saldo - miningTotal);
+  document.getElementById('mining').textContent = miningTotal;
+  document.getElementById('tap').textContent = tapCount;
+  document.getElementById('miningCount').textContent = miningCount + 'x';
+  document.getElementById('miningTotal').textContent = miningTotal + ' BVK';
+  // TAP LOCK - kalau udah 10x, kunci!
+  if(tapCount >= 10){
+    document.getElementById('tapBtn').disabled = true;
+    document.getElementById('tapBtn').textContent = '🦆 HABIS 10x! BESOK LAGI!';
+    document.getElementById('coinBtn').disabled = true;
+    document.getElementById('tapInfo').textContent = 'Udah habis hari ini! Besok reset lagi!';
+  } else {
+    document.getElementById('tapInfo').textContent = 'Sisa ' + (10 - tapCount) + 'x lagi hari ini!';
+  }
+  updateMiningTimer();
+}
+function updateMiningTimer(){
+  var btn = document.getElementById('miningBtn');
+  var timer = document.getElementById('miningTimer');
+  if(!lastMining){
+    timer.textContent = 'Siap Mining!';
+    btn.disabled = false;
+    btn.textContent = '⛏️ MULAI MINING';
+    return;
+  }
+  var remain = 24*60*60*1000 - (Date.now() - lastMining);
+  if(remain <= 0){
+    timer.textContent = 'Siap Mining!';
+    btn.disabled = false;
+    btn.textContent = '⛏️ MULAI MINING';
+  } else {
+    var h = Math.floor(remain/3600000);
+    var m = Math.floor((remain%3600000)/60000);
+    var s = Math.floor((remain%60000)/1000);
+    timer.textContent = h + ' jam ' + m + ' mnt ' + s + ' dtk lagi!';
+    btn.disabled = true;
+    btn.textContent = '⏳ MINING COOLDOWN - TUNGGU ' + h + ' JAM LAGI!';
+  }
+}
+setInterval(updateMiningTimer, 1000);
+
 function tap(){
   if(tapCount >= 10){ alert('Habis 10x hari ini! Besok lagi!'); return; }
   tapCount++; saldo++;
-  document.getElementById('tap').textContent = tapCount;
-  document.getElementById('saldo').textContent = saldo;
-  document.getElementById('hunt').textContent = saldo - miningTotal;
+  setNum('bvk_tap_'+today, tapCount);
+  setNum('bvk_hunt', saldo);
+  render();
   document.getElementById('msg').textContent = '🦆 KENA! +1 BVK! Total: ' + saldo + ' BVK';
 }
 function mining(){
-  saldo = saldo + 50; miningTotal = miningTotal + 50;
-  document.getElementById('saldo').textContent = saldo;
-  document.getElementById('mining').textContent = miningTotal;
-  document.getElementById('hunt').textContent = saldo - miningTotal;
+  var now = Date.now();
+  if(now - lastMining < 24*60*60*1000){
+    var sisa = Math.ceil((24*60*60*1000 - (now - lastMining))/3600000);
+    alert('Mining cooldown! Tunggu ' + sisa + ' jam lagi!');
+    return;
+  }
+  saldo = saldo + 50;
+  miningCount++;
+  miningTotal = miningCount * 50;
+  lastMining = now;
+  setNum('bvk_hunt', saldo);
+  setNum('bvk_total_mining', miningCount);
+  setNum('bvk_last_mining_ts', now);
+  render();
+  document.getElementById('miningMsg').textContent = '⛏️ Mining +50 BVK! Total Mining: ' + miningTotal + ' BVK';
   alert('⛏️ Mining +50 BVK!');
 }
 function copy(){
   document.getElementById('copyMsg').textContent = '✅ Link tersalin! Bagikan ke teman!';
 }
+render();
 </script>
 </body>
 </html>

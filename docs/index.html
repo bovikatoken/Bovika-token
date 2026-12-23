@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BOVIKA TOKEN - Hunt, Mining & Rolet</title>
+<title>BOVIKA TOKEN - Hunt & Mining</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#070D2B;color:#fff}
@@ -30,7 +30,6 @@ a{color:#F5C344;text-decoration:none}
 .btn-yellow{background:linear-gradient(90deg,#F5C344,#FF8A00);color:#000}
 .btn-blue{background:#2E7DE8;color:#fff}
 .btn-green{background:#2EB872;color:#fff}
-.btn-purple{background:linear-gradient(90deg,#B89AE8,#2E7DE8);color:#fff}
 .btn-red{background:#E8322A;color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .mini{background:#070D2B;border:1px solid #2A3560;border-radius:14px;padding:12px;text-align:center}
@@ -43,28 +42,30 @@ input{width:100%;padding:13px;border-radius:12px;border:1px solid #2A3560;backgr
 </style>
 </head>
 <body>
-<!-- LAPIS 1 : GERBANG -->
+<!-- LAPIS 1 : GERBANG 3 TOMBOL -->
 <div id="walletGate" style="position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;">
   <div style="font-size:12px;letter-spacing:4px;color:#F5C344;font-weight:900;">BACKOFFICE OVERVIEW</div>
   <img src="Logo_20261223_082312_0000.png" alt="BOVIKA" style="width:170px;height:170px;margin:24px 0;border-radius:50%;border:3px solid #F5C344;object-fit:cover;box-shadow:0 0 40px rgba(245,195,68,.5);background:#000;">
   <div style="font-size:34px;font-weight:900;line-height:1.1;">Welcome back to<br><span style="color:#F5C344;">BOVIKA TOKEN</span></div>
-  <p style="color:#AAB0D0;font-size:13px;margin:14px 0;line-height:1.6;">Connect wallet dulu untuk masuk ke<br>Dashboard Hunt, Mining &amp; Rolet</p>
-  <button onclick="connectGate()" style="background:#E8322A;color:#fff;border:0;padding:16px 32px;border-radius:999px;font-size:20px;font-weight:900;cursor:pointer;width:100%;max-width:320px;">Connect wallet</button>
+  <p style="color:#AAB0D0;font-size:13px;margin:14px 0;line-height:1.6;">Connect wallet dulu untuk masuk ke<br>Dashboard Hunt &amp; Mining</p>
+  <button onclick="connectFromWallet()" style="background:#E8322A;color:#fff;border:0;padding:16px 32px;border-radius:999px;font-size:18px;font-weight:900;cursor:pointer;width:100%;max-width:320px;margin-top:6px;">🔌 Connect Wallet dari Wallet</button>
+  <button onclick="connectFromBrowser()" style="background:#2E7DE8;color:#fff;border:0;padding:16px 32px;border-radius:999px;font-size:18px;font-weight:900;cursor:pointer;width:100%;max-width:320px;margin-top:10px;">🌐 Connect Wallet dari Browser</button>
+  <button onclick="resetWallet()" style="background:#333;color:#fff;border:1px solid #555;padding:13px 32px;border-radius:999px;font-size:15px;font-weight:900;cursor:pointer;width:100%;max-width:320px;margin-top:10px;">🔄 Reset Konek Wallet</button>
   <p id="gateMsg" style="color:#FF8A8A;font-size:12px;margin-top:12px;min-height:18px;"></p>
   <p style="color:#666;font-size:11px;margin-top:10px;">Polygon Network • MetaMask / Trust Wallet / OKX Wallet</p>
   <p style="color:#555;font-size:11px;margin-top:18px;">Community. Opportunity. A shared future.<br>Follow @bovikatoken</p>
 </div>
-<!-- LAPIS 2 : UTAMA -->
+<!-- LAPIS 2 : UTAMA - TANPA ROLET -->
 <div id="mainContent" style="display:none;">
 <div class="top">
   <div class="logo"><img src="Logo_20261223_082312_0000.png"> BOVIKA <span>TOKEN</span></div>
-  <button id="connectBtn" onclick="connectGate()">Connect Wallet</button>
+  <button id="connectBtn" onclick="connectFromWallet()">Connect Wallet</button>
 </div>
 <div class="wrap">
   <div class="hero">
     <img src="Logo_20261223_082312_0000.png" alt="BOVIKA Duck">
     <h1>BOVIKA<br><span>TAP KOIN = CUAN!</span></h1>
-    <p>Tap koin, check-in harian, mining &amp; rolet.<br>Kumpulin BVK tiap hari, gratis!</p>
+    <p>Tap koin, check-in harian &amp; mining.<br>Kumpulin BVK tiap hari, gratis!</p>
     <div style="margin-top:12px;">
       <span class="pill">🪙 168.000.000 BVK</span>
       <span class="pill">⛓️ Polygon</span>
@@ -97,12 +98,6 @@ input{width:100%;padding:13px;border-radius:12px;border:1px solid #2A3560;backgr
     <p id="miningMsg" style="text-align:center;margin-top:10px;color:#2EB872;font-weight:700;"></p>
   </div>
   <div class="card">
-    <h2>🎡 ROLET BOVIKA &amp; KRAX</h2>
-    <p>Spin rolet, taruhan poin, menang sampai 36x lipat! Hiburan saja.</p>
-    <a href="rolet.html"><button class="btn btn-yellow">🎡 MAIN ROLET BOVIKA</button></a>
-    <a href="rolet-krax.html"><button class="btn btn-purple">🎡 MAIN ROLET KRAX</button></a>
-  </div>
-  <div class="card">
     <h2>👥 AFFILIATE 20 LEVEL</h2>
     <p>Bagikan link kamu, dapet komisi sampai 20 level!</p>
     <div class="row"><span>Level 1 - 5</span><b>5%</b></div>
@@ -127,7 +122,7 @@ input{width:100%;padding:13px;border-radius:12px;border:1px solid #2A3560;backgr
   </div>
   <div class="card" style="text-align:center;">
     <h2>⚠️ ATURAN MAIN</h2>
-    <p>1. Connect wallet dulu baru bisa main.<br>2. Tap bebek max 10x / hari, Check-in 1x / hari.<br>3. Mining 1x / hari, cooldown 24 jam.<br>4. Bolos check-in 1 hari = Streak reset ke 0.<br>5. Rolet pakai Poin Virtual, bukan uang asli.<br>6. Main secukupnya, 18+.</p>
+    <p>1. Connect wallet dulu baru bisa main.<br>2. Tap bebek max 10x / hari, Check-in 1x / hari.<br>3. Mining 1x / hari, cooldown 24 jam.<br>4. Bolos check-in 1 hari = Streak reset ke 0.<br>5. Main secukupnya, 18+.</p>
     <button class="btn btn-red" onclick="disconnectWallet()">🔌 DISCONNECT WALLET</button>
   </div>
   <p class="small">© 2026 BOVIKA TOKEN • Community. Opportunity. A shared future.<br>Game hiburan. Bukan ajakan investasi. DYOR.</p>
@@ -200,6 +195,29 @@ async function connectGate(){
       openMain();
     }
   }catch(e){ msg.textContent = 'Gagal connect: ' + (e.message || 'Ditolak user'); }
+}
+async function connectFromWallet(){
+  const msg = document.getElementById('gateMsg');
+  if(!window.ethereum){
+    msg.textContent = 'Buka web ini dari dalam aplikasi Wallet! Klik ... -> Browser -> paste link web ini';
+    return;
+  }
+  connectGate();
+}
+async function connectFromBrowser(){
+  const msg = document.getElementById('gateMsg');
+  if(!window.ethereum){
+    msg.textContent = 'Wallet di browser belum ketemu, membuka MetaMask...';
+    window.location.href = 'https://metamask.app.link/dapp/bovikatoken.github.io/Bovika-token/';
+    setTimeout(()=>{ msg.textContent = 'Kalau tidak terbuka, install MetaMask dulu!'; }, 2000);
+    return;
+  }
+  connectGate();
+}
+function resetWallet(){
+  localStorage.removeItem('bvk_wallet');
+  document.getElementById('gateMsg').textContent = '✅ Koneksi di-reset! Silahkan Connect lagi...';
+  setTimeout(()=>{ location.reload(); }, 800);
 }
 function openMain(){
   document.getElementById('walletGate').style.display = 'none';

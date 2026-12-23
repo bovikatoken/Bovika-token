@@ -280,46 +280,31 @@ async function loadWalletManual(){
   document.getElementById('walletPOL').textContent="⏳ Memuat...";
   document.getElementById('walletBVK').textContent="⏳ Memuat...";
   updateRefUI();
-  // FIX: Blockscout dulu (gratis, tanpa API key), kalau gagal baru RPC
-  var polOK=false, bvkOK=false;
+  // POL pakai Blockscout (udah jalan)
   try{
     var r=await fetch("https://polygon.blockscout.com/api/v2/addresses/"+userAddr);
     var j=await r.json();
     if(j && j.coin_balance){
       var pol=Number(BigInt(j.coin_balance))/1e18;
       document.getElementById('walletPOL').textContent=pol.toFixed(4)+" POL";
-      polOK=true;
-    }
-  }catch(e){}
-  if(!polOK){
+    }else{ document.getElementById('walletPOL').textContent="0 POL"; }
+  }catch(e){ document.getElementById('walletPOL').textContent="Gagal - Coba Refresh"; }
+  // BVK pakai RPC langsung - tanya langsung ke contract, tidak lewat daftar token
+  var rpcList=["https://polygon-bor-rpc.publicnode.com","https://rpc.ankr.com/polygon","https://1rpc.io/matic","https://polygon-rpc.com"];
+  var bvkOK=false;
+  var data="0x70a08231"+"000000000000000000000000"+userAddr.slice(2).toLowerCase();
+  for(var i=0;i<rpcList.length && !bvkOK;i++){
     try{
-      var r1=await fetch("https://polygon-bor-rpc.publicnode.com",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_getBalance",params:makeBalParams(userAddr)})});
-      var j1=await r1.json();
-      if(j1 && j1.result){ var pol2=Number(BigInt(j1.result))/1e18; document.getElementById('walletPOL').textContent=pol2.toFixed(4)+" POL"; polOK=true; }
-    }catch(e){}
-  }
-  if(!polOK){ document.getElementById('walletPOL').textContent="Gagal - Coba Refresh"; }
-  try{
-    var r2=await fetch("https://polygon.blockscout.com/api/v2/addresses/"+userAddr+"/token-balances");
-    var j2=await r2.json();
-    if(j2 && Array.isArray(j2)){
-      for(var i=0;i<j2.length;i++){
-        var t=j2[i].token;
-        if(t && t.address && t.address.toLowerCase()===BVK_CA.toLowerCase()){
-          var bvk=Number(BigInt(j2[i].value))/1e18;
-          document.getElementById('walletBVK').textContent=bvk.toLocaleString('id-ID')+" BVK";
-          bvkOK=true; break;
-        }
+      var rr=await fetch(rpcList[i],{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:2,method:"eth_call",params:makeCallParams(BVK_CA,data)})});
+      var jj=await rr.json();
+      if(jj && jj.result && jj.result!=="0x"){
+        var bvk=Number(BigInt(jj.result))/1e18;
+        document.getElementById('walletBVK').textContent=bvk.toLocaleString('id-ID')+" BVK";
+        bvkOK=true;
+      } else if(jj && jj.result==="0x"){
+        document.getElementById('walletBVK').textContent="0 BVK";
+        bvkOK=true;
       }
-      if(!bvkOK){ document.getElementById('walletBVK').textContent="0 BVK"; bvkOK=true; }
-    }
-  }catch(e){}
-  if(!bvkOK){
-    try{
-      var data="0x70a08231"+"000000000000000000000000"+userAddr.slice(2).toLowerCase();
-      var r3=await fetch("https://polygon-bor-rpc.publicnode.com",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:2,method:"eth_call",params:makeCallParams(BVK_CA,data)})});
-      var j3=await r3.json();
-      if(j3 && j3.result){ var bvk2=Number(BigInt(j3.result))/1e18; document.getElementById('walletBVK').textContent=bvk2.toLocaleString('id-ID')+" BVK"; bvkOK=true; }
     }catch(e){}
   }
   if(!bvkOK){ document.getElementById('walletBVK').textContent="Gagal - Coba Refresh"; }

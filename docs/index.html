@@ -45,7 +45,7 @@ input{width:100%;padding:13px;border-radius:12px;border:1px solid #2A3560;backgr
 </head>
 <body>
 
-<!-- GERBANG AWAL -->
+<!-- GERBANG AWAL - WELCOME BOVIKERS -->
 <div id="walletGate" style="position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;">
   <div style="font-size:26px;font-weight:900;color:#fff;letter-spacing:1px;">WELCOME BOVIKERS</div>
   <img src="Logo_20261223_082312_0000.png" alt="BOVIKA" style="width:130px;height:130px;margin:22px 0 12px;border-radius:50%;border:4px solid #C9A227;object-fit:cover;box-shadow:0 0 30px rgba(201,162,39,.6);background:#000;">
@@ -76,7 +76,6 @@ input{width:100%;padding:13px;border-radius:12px;border:1px solid #2A3560;backgr
     <div style="margin-top:10px;font-size:12px;color:#AAB0D0;">Wallet: <b id="walletAddr" style="color:#F5C344;">-</b></div>
   </div>
 
-  <!-- DUCK HUNTER - GAME BERBURU BEBEK -->
   <div class="card">
     <h2>🦆🔫 DUCK HUNTER - BERBURU BEBEK!</h2>
     <p><b style="color:#fff;">PERMAKNA DUCK HUNTER:</b><br>Kamu adalah <b style="color:#F5C344;">HUNTER (Pemburu)</b>, bebek BOVIKA adalah <b style="color:#F5C344;">BURUAN</b>-nya!<br>Bebeknya lari-lari di hutan, tugas kamu <b>KEJAR & TEMBAK / TAP</b> bebeknya!<br>1 bebek kena = <b style="color:#F5C344;">+1 BVK!</b> Max 10 bebek / hari!</p>
@@ -142,19 +141,18 @@ input{width:100%;padding:13px;border-radius:12px;border:1px solid #2A3560;backgr
 </div>
 </div>
 
-<!-- POP-UP PILIH WALLET -->
+<!-- POP-UP PILIH WALLET - CUMA 4 YANG MENDUKUNG -->
 <div id="walletPicker" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:20px;">
   <div style="background:#131A3F;border:1px solid #2E3A6E;border-radius:24px;padding:20px;width:100%;max-width:360px;text-align:center;">
     <div style="font-size:18px;font-weight:900;">Pilih Wallet Kamu 🦆</div>
-    <p style="font-size:12px;color:#AAB0D0;margin:8px 0 14px;">Pilih salah satu, web akan dibuka di dalam wallet itu</p>
-    <button onclick="openWallet('metamask')" style="width:100%;padding:14px;border-radius:14px;border:1px solid #2A3560;background:#0A0F2A;color:#fff;font-weight:900;margin-top:8px;text-align:left;">🦊 MetaMask</button>
-    <button onclick="openWallet('trust')" style="width:100%;padding:14px;border-radius:14px;border:1px solid #2A3560;background:#0A0F2A;color:#fff;font-weight:900;margin-top:8px;text-align:left;">🛡️ Trust Wallet</button>
-    <button onclick="openWallet('okx')" style="width:100%;padding:14px;border-radius:14px;border:1px solid #2A3560;background:#0A0F2A;color:#fff;font-weight:900;margin-top:8px;text-align:left;">⚫ OKX Wallet</button>
-    <button onclick="openWallet('coinbase')" style="width:100%;padding:14px;border-radius:14px;border:1px solid #2A3560;background:#0A0F2A;color:#fff;font-weight:900;margin-top:8px;text-align:left;">🔵 Coinbase Wallet</button>
-    <button onclick="openWallet('bitget')" style="width:100%;padding:14px;border-radius:14px;border:1px solid #2A3560;background:#0A0F2A;color:#fff;font-weight:900;margin-top:8px;text-align:left;">🔄 Bitget Wallet</button>
-    <button onclick="openWallet('tokenpocket')" style="width:100%;padding:14px;border-radius:14px;border:1px solid #2A3560;background:#0A0F2A;color:#fff;font-weight:900;margin-top:8px;text-align:left;">💼 TokenPocket</button>
-    <button onclick="connectGate();closePicker()" style="width:100%;padding:14px;border-radius:14px;border:0;background:#F5C344;color:#000;font-weight:900;margin-top:12px;">✅ Saya Sudah di Dalam Wallet - Connect Sekarang</button>
+    <p style="font-size:12px;color:#AAB0D0;margin:8px 0 14px;">Klik salah satu, otomatis kebuka di wallet itu</p>
+    <button onclick="openWallet('metamask')" style="width:100%;padding:15px;border-radius:14px;border:1px solid #2A3560;background:#0A0F2A;color:#fff;font-weight:900;margin-top:8px;text-align:left;">🦊 MetaMask <span style="float:right;color:#2EB872;font-size:11px;">✓ MENDUKUNG</span></button>
+    <button onclick="openWallet('trust')" style="width:100%;padding:15px;border-radius:14px;border:1px solid #2A3560;background:#0A0F2A;color:#fff;font-weight:900;margin-top:8px;text-align:left;">🛡️ Trust Wallet <span style="float:right;color:#2EB872;font-size:11px;">✓ MENDUKUNG</span></button>
+    <button onclick="openWallet('okx')" style="width:100%;padding:15px;border-radius:14px;border:1px solid #2A3560;background:#0A0F2A;color:#fff;font-weight:900;margin-top:8px;text-align:left;">⚫ OKX Wallet <span style="float:right;color:#2EB872;font-size:11px;">✓ MENDUKUNG</span></button>
+    <button onclick="openWallet('coinbase')" style="width:100%;padding:15px;border-radius:14px;border:1px solid #2A3560;background:#0A0F2A;color:#fff;font-weight:900;margin-top:8px;text-align:left;">🔵 Coinbase Wallet <span style="float:right;color:#2EB872;font-size:11px;">✓ MENDUKUNG</span></button>
+    <button onclick="connectGate();closePicker()" style="width:100%;padding:14px;border-radius:14px;border:0;background:#F5C344;color:#000;font-weight:900;margin-top:14px;">✅ Saya Sudah di Dalam Wallet - Connect Sekarang</button>
     <button onclick="closePicker()" style="width:100%;padding:12px;border:0;background:none;color:#888;font-weight:700;margin-top:6px;">Tutup</button>
+    <p style="font-size:11px;color:#888;margin-top:10px;line-height:1.5;">Belum punya wallet?<br>Install MetaMask / Trust Wallet dulu di Play Store, gratis!</p>
   </div>
 </div>
 
@@ -245,16 +243,13 @@ function connectFromBrowser(){
 }
 function openWallet(name){
   const url = 'https://bovikatoken.github.io/Bovika-token/';
-  const encoded = encodeURIComponent(url);
   let link = '';
   if(name==='metamask') link = 'https://metamask.app.link/dapp/bovikatoken.github.io/Bovika-token/';
-  if(name==='trust') link = 'https://link.trustwallet.com/open_url?coin_id=60&url='+encoded;
-  if(name==='okx') link = 'https://www.okx.com/download?deeplink='+encoded;
-  if(name==='coinbase') link = 'https://go.cb-w.com/dapp?cb_url='+encoded;
-  if(name==='bitget') link = 'https://web3.bitget.com/en/dapp?url='+encoded;
-  if(name==='tokenpocket') link = 'https://tokenpocket.github.io/download?url='+encoded;
+  if(name==='trust') link = 'https://link.trustwallet.com/open_url?coin_id=60&url=' + encodeURIComponent(url);
+  if(name==='okx') link = 'https://www.okx.com/download?deeplink=' + encodeURIComponent(url);
+  if(name==='coinbase') link = 'https://go.cb-w.com/dapp?cb_url=' + encodeURIComponent(url);
   window.location.href = link;
-  document.getElementById('gateMsg').textContent = 'Membuka '+name+'... Kalau tidak terbuka, install dulu wallet-nya!';
+  document.getElementById('gateMsg').textContent = 'Membuka '+name+'...';
 }
 function resetWallet(){
   localStorage.removeItem('bvk_wallet');

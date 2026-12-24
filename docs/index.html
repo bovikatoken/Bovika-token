@@ -178,7 +178,7 @@ const DUCK_ABI=["function tapDuck()","function checkin()","function getHuntLeft(
 let userAddr="", refCountOnline=0, kodeAngka="";
 const $=id=>document.getElementById(id);
 const short=a=>a.slice(0,6)+"..."+a.slice(-4);
-function readProvider(){return new ethers.JsonRpcProvider("https://1rpc.io/matic")}
+function readProvider(){return window.ethereum?new ethers.BrowserProvider(window.ethereum):new ethers.JsonRpcProvider("https://1rpc.io/matic");}
 async function signerOrWarn(msgId){
   if(!window.ethereum){$(msgId).textContent="⚠️ Buka dari browser di dalam MetaMask / Trust Wallet ya";return null;}
   await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]});

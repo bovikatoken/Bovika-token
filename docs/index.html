@@ -207,7 +207,7 @@ async function refresh(){
     $("tapBtn").disabled=(left==0);
     $("tapBtn").textContent=left==0?"🦆 Habis! Besok Lagi!":"🦆 Tap Duck +1 BVK";
     if(can){$("miningTimer").textContent="Siap Mining!";$("miningBtn").disabled=false;}
-    else{const d=new Date(Number(next)*1000);$("miningTimer").textContent="Bisa mining lagi: "+d.toLocaleString('id-ID');$("miningBtn").disabled=true;}
+    else{$("miningTimer").textContent="⏳ Cooldown! Mining lagi besok, 24 jam sekali";$("miningBtn").disabled=true;}
   }catch(e){$("walletStatus").textContent="⚠️ Error: "+(e.shortMessage||e.message);}
 }
 async function connectWallet(){

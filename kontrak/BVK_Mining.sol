@@ -3,108 +3,66 @@ pragma solidity ^0.8.20;
 
 interface IERC20 {
     function transfer(address to, uint256 amount) external returns (bool);
-        function balanceOf(address account) external view returns (uint256);
+    function balanceOf(address account) external view returns (uint256);
+}
+
+contract BovikaMiningV2Safe {
+    IERC20 public token;
+    address public owner;
+    uint256 public constant REWARD = 50 ether;
+    uint256 public constant COOLDOWN = 24 hours;
+
+    // Total Affiliate Max 40% = 20 BVK per mining
+    // L1-5 = 5% (2.5 BVK) | L6-10 = 2% (1 BVK) | L11-20 = 0.5% (0.25 BVK)
+
+    mapping(address => uint256) public lastMine;
+    mapping(address => uint256) public totalMinedByUser;
+    mapping(address => address) public referrer;
+    mapping(address => uint256) public pendingBonus;
+    mapping(address => uint256) public totalBonusClaimed;
+    mapping(address => uint256) public totalReferrals;
+    mapping(address => uint256) public totalDownline;
+
+    event Mined(address indexed user, uint256 amount);
+    event BonusAdded(address indexed upline, uint256 level, uint256 amount);
+    event BonusClaimed(address indexed user, uint256 amount);
+    event Registered(address indexed user, address indexed referrer);
+
+    constructor(address _token) {
+        token = IERC20(_token);
+        owner = msg.sender;
+    }
+
+    modifier onlyOwner() {
+        require(msg.sender == owner, "Not owner");
+        _;
+    }
+
+    function register(address _referrer) public {
+        require(referrer[msg.sender] == address(0), "Sudah daftar");
+        require(_referrer != address(0) && _referrer != msg.sender, "Referrer tidak valid");
+        address check = _referrer;
+        for (uint i = 0; i < 20; i++) {
+            require(check != msg.sender, "Loop terdeteksi");
+            if (referrer[check] == address(0)) break;
+            check = referrer[check];
         }
+        referrer[msg.sender] = _referrer;
+        totalReferrals[_referrer]++;
+        address upline = _referrer;
+        for (uint i = 0; i < 20; i++) {
+            if (upline == address(0)) break;
+            totalDownline[upline]++;
+            upline = referrer[upline];
+        }
+        emit Registered(msg.sender, _referrer);
+    }
 
-        contract BovikaMiningV2Safe {
-            IERC20 public token;
-                address public owner;
-                    uint256 public constant REWARD = 50 ether;
-                        uint256 public constant COOLDOWN = 24 hours;
+    function canMine(address _user) public view returns (bool) {
+        return block.timestamp >= lastMine[_user] + COOLDOWN;
+    }
 
-                            // Total Affiliate Max 40% = 20 BVK per mining
-                                // L1-5 = 5% (2.5 BVK) | L6-10 = 2% (1 BVK) | L11-20 = 0.5% (0.25 BVK)
-
-                                    mapping(address => uint256) public lastMine;
-                                        mapping(address => uint256) public totalMinedByUser;
-                                            mapping(address => address) public referrer;
-                                                mapping(address => uint256) public pendingBonus;
-                                                    mapping(address => uint256) public totalBonusClaimed;
-                                                        mapping(address => uint256) public totalReferrals;
-                                                            mapping(address => uint256) public totalDownline;
-
-                                                                event Mined(address indexed user, uint256 amount);
-                                                                    event BonusAdded(address indexed upline, uint256 level, uint256 amount);
-                                                                        event BonusClaimed(address indexed user, uint256 amount);
-                                                                            event Registered(address indexed user, address indexed referrer);
-
-                                                                                constructor(address _token) {
-                                                                                        token = IERC20(_token);
-                                                                                                owner = msg.sender;
-                                                                                                    }
-
-                                                                                                        modifier onlyOwner() {
-                                                                                                                require(msg.sender == owner, "Not owner");
-                                                                                                                        _;
-                                                                                                                            }
-
-                                                                                                                                function register(address _referrer) public {
-                                                                                                                                        require(referrer[msg.sender] == address(0), "Sudah daftar");
-                                                                                                                                                require(_referrer != address(0) && _referrer != msg.sender, "Referrer tidak valid");
-                                                                                                                                                        address check = _referrer;
-                                                                                                                                                                for (uint i = 0; i < 20; i++) {
-                                                                                                                                                                            require(check != msg.sender, "Loop terdeteksi");
-                                                                                                                                                                                        if (referrer[check] == address(0)) break;
-                                                                                                                                                                                                    check = referrer[check];
-                                                                                                                                                                                                            }
-                                                                                                                                                                                                                    referrer[msg.sender] = _referrer;
-                                                                                                                                                                                                                            totalReferrals[_referrer]++;
-                                                                                                                                                                                                                                    address upline = _referrer;
-                                                                                                                                                                                                                                            for (uint i = 0; i < 20; i++) {
-                                                                                                                                                                                                                                                        if (upline == address(0)) break;
-                                                                                                                                                                                                                                                                    totalDownline[upline]++;
-                                                                                                                                                                                                                                                                                upline = referrer[upline];
-                                                                                                                                                                                                                                                                                        }
-                                                                                                                                                                                                                                                                                                emit Registered(msg.sender, _referrer);
-                                                                                                                                                                                                                                                                                                    }
-
-                                                                                                                                                                                                                                                                                                        function canMine(address _user) public view returns (bool) {
-                                                                                                                                                                                                                                                                                                                return block.timestamp >= lastMine[_user] + COOLDOWN;
-                                                                                                                                                                                                                                                                                                                    }
-
-                                                                                                                                                                                                                                                                                                                        function mine() external {
-                                                                                                                                                                                                                                                                                                                                require(canMine(msg.sender), "Cooldown 24 jam");
-                                                                                                                                                                                                                                                                                                                                        lastMine[msg.sender] = block.timestamp;
-                                                                                                                                                                                                                                                                                                                                                totalMinedByUser[msg.sender] += REWARD;
-                                                                                                                                                                                                                                                                                                                                                        require(token.transfer(msg.sender, REWARD), "Transfer gagal");
-                                                                                                                                                                                                                                                                                                                                                                _distributeBonus(msg.sender);
-                                                                                                                                                                                                                                                                                                                                                                        emit Mined(msg.sender, REWARD);
-                                                                                                                                                                                                                                                                                                                                                                            }
-
-                                                                                                                                                                                                                                                                                                                                                                                function _distributeBonus(address _miner) internal {
-                                                                                                                                                                                                                                                                                                                                                                                        address upline = referrer[_miner];
-                                                                                                                                                                                                                                                                                                                                                                                                for (uint level = 1; level <= 20; level++) {
-                                                                                                                                                                                                                                                                                                                                                                                                            if (upline == address(0)) break;
-                                                                                                                                                                                                                                                                                                                                                                                                                        uint256 bps; // basis point, 10000 = 100%
-                                                                                                                                                                                                                                                                                                                                                                                                                                    if (level <= 5) bps = 500; // 5%
-                                                                                                                                                                                                                                                                                                                                                                                                                                                else if (level <= 10) bps = 200; // 2%
-                                                                                                                                                                                                                                                                                                                                                                                                                                                            else bps = 50; // 0.5%
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                        uint256 bonus = (REWARD * bps) / 10000;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    pendingBonus[upline] += bonus;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                emit BonusAdded(upline, level, bonus);
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            upline = referrer[upline];
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    }
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            function claimBonus() external {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    uint256 amount = pendingBonus[msg.sender];
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            require(amount > 0, "Tidak ada bonus");
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    pendingBonus[msg.sender] = 0;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            totalBonusClaimed[msg.sender] += amount;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    require(token.transfer(msg.sender, amount), "Claim gagal");
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            emit BonusClaimed(msg.sender, amount);
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    function getUpline(address _user, uint256 _level) public view returns (address) {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            address upline = referrer[_user];
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    for (uint i = 1; i < _level; i++) {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                if (upline == address(0)) return address(0);
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            upline = referrer[upline];
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    }
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            return upline;
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                }
-
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    function withdraw(uint256 _amount) external onlyOwner {
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            require(token.transfer(owner, _amount), "Withdraw gagal");
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                }
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                }
+    function mine() external {
+        require(canMine(msg.sender), "Cooldown 24 jam");
+        lastMine[msg.sender] = block.timestamp;
+        totalMinedByUser[msg.sender] += REWARD

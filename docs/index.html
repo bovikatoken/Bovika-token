@@ -47,7 +47,7 @@ input{font-family:inherit;font-size:15px}
 <img src="Logo_20261223_082312_0000.png" style="width:130px;height:130px;border-radius:50%;border:4px solid #F5C344;">
 <h2 style="font-size:32px;line-height:1.1;">Bovika<br><span style="color:#F5C344;">Duck Hunter!</span></h2>
 <div class="badges"><span>🦆 Tap +1 BVK</span><span>⛏️ Mining +50 BVK</span><span>🔥 Check-in +5 BVK</span></div>
-<p style="margin-top:10px;">⛓️ <b style="color:#2EB872;">100% ON-CHAIN di Polygon!</b> Semua hadiah langsung masuk wallet, tercatat di Polygonscan!<br>Tap max 10x/hari | Mining 1x/24 jam | Check-in tiap hari, hari ke-7 dapet 50 BVK!<br>⚠️ Setiap Tap, Mining & Check-in butuh <b style="color:#F5C344;">gas fee POL</b> kecil (sekitar 0,01-0,04 POL) dibayar dari wallet kamu sendiri.</p>
+<p style="margin-top:10px;">⛓️ <b style="color:#2EB872;">100% ON-CHAIN di Polygon!</b> Semua hadiah langsung masuk wallet, tercatat di Polygonscan!<br>Tap max 10x/hari | Mining 1x/24 jam | Check-in tiap hari, hari ke-7 dapet 50 BVK!<br>⚠️ Setiap Tap, Mining & Check-in butuh <b style="color:#F5C344;">gas fee POL</b> kecil (sekitar 0,01-0,08 POL) dibayar dari wallet kamu sendiri.</p>
 <div style="font-size:11px;color:#AAB0D0;margin-top:10px;">Saldo BVK di Wallet Kamu</div>
 <div style="font-size:42px;color:#F5C344;"><span id="saldo">0</span> BVK</div>
 <div class="dashGrid" style="max-width:520px;margin:10px auto 0;">
@@ -221,7 +221,7 @@ function pakaiAlamatManual(){
 }
 function disconnectWallet(){userAddr="";refCountOnline=0;kodeAngka="";$("saldo").textContent="0";$("huntLeft").textContent="-";$("streak").textContent="-";$("walletStatus").textContent="Belum terkonek!";$("walletInfo").style.display="none";$("connectBtn").style.display="block";$("disconnectBtn").style.display="none";updateRefUI();}
 async function callGame(contractAddr,abi,fn,msgId,okText){
-  if(!confirm("⛓️ Transaksi ON-CHAIN di Polygon!\n\nKamu akan bayar gas fee sekitar 0,01-0,04 POL dari wallet kamu.\nHadiah BVK langsung masuk wallet setelah transaksi berhasil.\n\nLanjut?"))return;
+  if(!confirm("⛓️ Transaksi ON-CHAIN di Polygon!\n\nKamu akan bayar gas fee sekitar 0,01-0,08 POL dari wallet kamu.\nHadiah BVK langsung masuk wallet setelah transaksi berhasil.\n\nLanjut?"))return;
   try{
     const s=await signerOrWarn(msgId); if(!s)return;
     const c=new ethers.Contract(contractAddr,abi,s);
@@ -231,7 +231,7 @@ async function callGame(contractAddr,abi,fn,msgId,okText){
     await tx.wait();
     $(msgId).textContent="✅ "+okText;
     refresh();
-  }catch(e){$(msgId).textContent="❌ Gagal: "+(e.shortMessage||e.reason||e.message);}
+  }catch(e){$(msgId).textContent="⚠️ Cek wallet kamu, kalau transaksi terkirim tunggu sebentar lalu refresh halaman ini ya";setTimeout(refresh,4000);}
 }
 function tapDuck(){callGame(DUCK,DUCK_ABI,"tapDuck","msg","Tap Duck berhasil! +1 BVK masuk wallet");}
 function checkin(){callGame(DUCK,DUCK_ABI,"checkin","checkinMsg","Check-in berhasil! BVK masuk wallet");}

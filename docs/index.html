@@ -164,7 +164,7 @@ input{font-family:inherit;font-size:15px}
 <p style="font-size:11px;color:#888;margin-top:16px;">© 2026 Bovika Token • DYOR</p>
 </div>
 </div>
-<div style="position:fixed;bottom:4px;left:0;right:0;text-align:center;color:#fff;font-size:12px;z-index:9999;text-shadow:1px 1px 2px #000">Official Contact: bovikatoken@gmail.com</div>
+<div style="text-align:center;color:#AAB0D0;font-size:12px;margin-top:16px;">Official Contact: bovikatoken@gmail.com</div>
 
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <script>
@@ -253,7 +253,7 @@ async function daftarKode(){
   updateRefUI();
 }
 function updateRefUI(){
-  $("refLink").textContent=kodeAngka?"https://bovikatoken.xyz/?ref="+kodeAngka:"Konek wallet dulu ya";
+  $("refLink").textContent=kodeAngka?"https://bovikatoken.github.io/Bovika-token/?ref="+kodeAngka:"Konek wallet dulu ya";
   $("refCount").textContent=refCountOnline+" Orang";
   $("refEarn").textContent=(refCountOnline*5)+" Poin";
   $("refPoin").textContent=refCountOnline*5;

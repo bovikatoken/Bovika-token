@@ -9,8 +9,10 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#070D2B;color:#fff;font-family:'Archivo Narrow','Arial Narrow',Arial,sans-serif;text-align:center;letter-spacing:.3px;padding-bottom:40px}
-.top{padding:14px;background:#0A0F2A;font-size:20px;position:sticky;top:0;z-index:10}
-.top img{width:34px;height:34px;border-radius:50%;vertical-align:middle;border:2px solid #F5C344}
+.top{padding:18px 14px;background:#0A0F2A;position:sticky;top:0;z-index:10}
+.topLogo{width:92px;height:92px;border-radius:50%;border:4px solid #F5C344;display:block;margin:0 auto;filter:brightness(1.15) saturate(1.2) drop-shadow(0 12px 14px rgba(0,0,0,.8)) drop-shadow(0 0 18px rgba(245,195,68,.55));box-shadow:0 0 0 4px #FFE9A8,0 0 0 8px #B8860B,0 16px 24px rgba(0,0,0,.8)}
+.topTitle{font-size:34px;font-weight:700;margin-top:12px;background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 55%,#DCE6FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #444) drop-shadow(0 6px 10px rgba(0,0,0,.85)) drop-shadow(0 0 12px rgba(255,255,255,.45))}
+.topChain{font-size:15px;letter-spacing:5px;margin-top:8px;font-weight:700;background:linear-gradient(180deg,#F5EFFF 0%,#D8B4FE 55%,#A78BFA 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #7C3AED) drop-shadow(0 4px 0 #4C1D95) drop-shadow(0 6px 12px rgba(0,0,0,.85)) drop-shadow(0 0 16px rgba(196,181,253,.9))}
 .wrap{max-width:980px;margin:0 auto;padding:14px}
 .card{background:#131A3F;border:1px solid #2E3A6E;border-radius:18px;padding:16px;margin-top:12px}
 .card h2{font-size:19px;margin-bottom:6px}
@@ -18,9 +20,9 @@ body{background:#070D2B;color:#fff;font-family:'Archivo Narrow','Arial Narrow',A
 .btn{width:100%;padding:14px;border:0;border-radius:12px;font-size:15px;margin-top:8px;cursor:pointer;font-family:inherit;font-weight:700}
 .y{background:#F5C344;color:#000}.g{background:#2EB872;color:#fff}.b{background:#2E7DE8;color:#fff}.r{background:#dc2626;color:#fff}
 .btn:disabled{background:#444;color:#888;cursor:not-allowed}
-.coin{width:140px;height:140px;border-radius:50%;border:5px solid #F5C344;background:#000;margin:10px auto;overflow:hidden;padding:0;cursor:pointer;box-shadow:0 14px 22px rgba(0,0,0,.7),0 0 20px rgba(245,195,68,.4)}
+.coin{width:140px;height:140px;border-radius:50%;border:5px solid #F5C344;background:#000;margin:10px auto;overflow:hidden;padding:0;cursor:pointer;box-shadow:0 0 0 4px #FFE9A8,0 14px 22px rgba(0,0,0,.7),0 0 20px rgba(245,195,68,.4)}
 .coin:active{transform:translateY(4px);box-shadow:0 6px 12px rgba(0,0,0,.7)}
-.coin img{width:100%;height:100%;object-fit:cover}
+.coin img{width:100%;height:100%;object-fit:cover;filter:brightness(1.15) saturate(1.2)}
 .sos{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
 .sos a{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
 .sos a img{width:100%;height:100%;object-fit:cover}
@@ -37,16 +39,20 @@ input{font-family:inherit;font-size:15px}
 .donut3d{width:190px;height:190px;border-radius:50%;position:relative;background:conic-gradient(#F5C344 0% 60%,#2EB872 60% 80%,#A78BFA 80% 92%,#FF4444 92% 100%);box-shadow:0 18px 25px rgba(0,0,0,.7),inset 0 6px 12px rgba(255,255,255,.45),inset 0 -12px 18px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center}
 .donut3d:before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.55),transparent 45%)}
 .donutHole{width:105px;height:105px;background:#131A3F;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 8px 14px rgba(0,0,0,.8),0 3px 6px rgba(255,255,255,.15);position:relative;z-index:1}
-.logo3d{filter:drop-shadow(0 14px 16px rgba(0,0,0,.75)) drop-shadow(0 0 18px rgba(245,195,68,.45))}
-.text3d{color:#F5D67A;text-shadow:0 2px 0 #B8860B,0 4px 0 #8A6408,0 6px 0 #5E4305,0 10px 18px rgba(0,0,0,.8)}
-.text3dWhite{color:#fff;text-shadow:0 2px 0 #555,0 4px 0 #333,0 8px 14px rgba(0,0,0,.8)}
+.logo3d{filter:brightness(1.15) saturate(1.2) drop-shadow(0 16px 18px rgba(0,0,0,.85)) drop-shadow(0 0 26px rgba(245,195,68,.75));box-shadow:0 0 0 4px #FFE9A8,0 0 0 9px #B8860B,0 18px 28px rgba(0,0,0,.8)}
+.text3d{background:linear-gradient(180deg,#FFFDE7 0%,#FFE082 35%,#F5C344 60%,#FFECB3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #8A6408) drop-shadow(0 6px 10px rgba(0,0,0,.85)) drop-shadow(0 0 14px rgba(245,195,68,.55))}
+.text3dWhite{background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 55%,#DCE6FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #444) drop-shadow(0 6px 10px rgba(0,0,0,.85)) drop-shadow(0 0 12px rgba(255,255,255,.45))}
 .boxPerfect{box-shadow:0 0 0 2px #229ED9,0 20px 35px rgba(0,0,0,.65),inset 0 0 35px rgba(34,158,217,.18)}
 .boxGold{box-shadow:0 0 0 2px #F5C344,0 20px 35px rgba(0,0,0,.65),inset 0 0 35px rgba(245,195,68,.14)}
 @media(max-width:600px){.layout-mid{grid-template-columns:1fr}.wrap{max-width:440px}}
 </style>
 </head>
 <body>
-<div class="top"><img src="Logo_20261223_082312_0000.png"> Bovika Token<div style="font-size:11px;letter-spacing:3px;color:#A78BFA;margin-top:4px;">⬡ Polygon Chain ⬡</div></div>
+<div class="top">
+<img class="topLogo" src="Logo_20261223_082312_0000.png">
+<div class="topTitle">Bovika Token</div>
+<div class="topChain">⬡ Polygon Chain ⬡</div>
+</div>
 <div style="background:#0A0F2A;padding:10px 14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;border-bottom:2px solid #F5C344;">
 <a href="https://github.com/bovikatoken/Whitepaper-Bovikatoken_english-version" target="_blank" style="text-decoration:none;"><button style="background:#fff;color:#000;border:0;border-radius:20px;padding:8px 14px;font-size:12px;cursor:pointer">🇬🇧 Whitepaper - English</button></a>
 <a href="https://github.com/bovikatoken/Whitepaper_bovika-token" target="_blank" style="text-decoration:none;"><button style="background:#F5C344;color:#000;border:0;border-radius:20px;padding:8px 14px;font-size:12px;cursor:pointer">🇮🇩 Whitepaper - Indonesia</button></a>
@@ -54,7 +60,7 @@ input{font-family:inherit;font-size:15px}
 <div class="wrap">
 <div class="card boxGold" style="border:2px solid #F5C344;">
 <img class="logo3d" src="Logo_20261223_082312_0000.png" style="width:130px;height:130px;border-radius:50%;border:4px solid #F5C344;">
-<h2 class="text3dWhite" style="font-size:32px;line-height:1.1;">Bovika<br><span class="text3d">Duck Hunter!</span></h2>
+<h2 style="font-size:32px;line-height:1.2;margin-top:14px;"><span class="text3dWhite">Bovika</span><br><span class="text3d">Duck Hunter!</span></h2>
 <div class="badges"><span>🦆 Tap +1 BVK</span><span>⛏️ Mining +50 BVK</span><span>🔥 Check-in +1 s/d 50 BVK</span></div>
 <p style="margin-top:10px;">⛓️ <b style="color:#2EB872;">100% ON-CHAIN di Polygon!</b> Semua hadiah langsung masuk wallet, tercatat di Polygonscan!<br>Tap max 10x/hari | Mining 1x/24 jam | Check-in tiap hari, hari ke-3 dapet 5 BVK, hari ke-7 dapet 50 BVK!<br>⚠️ Setiap Tap, Mining & Check-in butuh <b style="color:#F5C344;">gas fee POL</b> kecil (sekitar 0,01-0,08 POL) dibayar dari wallet kamu sendiri.</p>
 <div style="font-size:11px;color:#AAB0D0;margin-top:10px;">Saldo BVK di Wallet Kamu</div>
@@ -128,7 +134,7 @@ input{font-family:inherit;font-size:15px}
 </div>
 
 <div class="card boxGold" style="border:2px solid #F5C344;text-align:left;">
-<h2 class="text3dWhite" style="text-align:center;">📊 Tokenomic</h2>
+<h2 style="text-align:center;"><span class="text3dWhite">📊 Tokenomic</span></h2>
 <p style="text-align:center;font-size:12px;">Total: 168.000.000 BVK • 0% Tax • No Mint • No Burn</p>
 <div style="display:flex;justify-content:center;margin:22px 0;">
 <div class="donut3d">
@@ -163,11 +169,11 @@ input{font-family:inherit;font-size:15px}
 
 <div class="boxPerfect" style="background:radial-gradient(circle at 50% 0%, #12205F 0%, #070D2B 60%);border:2px solid #229ED9;border-radius:24px;padding:28px 18px 22px;text-align:center;margin-top:12px;">
 <img class="logo3d" src="Logo_20261223_082312_0000.png" style="width:220px;max-width:75%;border-radius:50%;border:6px solid #F5C344;">
-<h2 class="text3d" style="font-size:38px;margin-top:18px;">Holder Bovika</h2>
-<p class="text3dWhite" style="font-size:22px;margin-top:12px">Price 0.001 polygon</p>
-<p class="text3dWhite" style="font-size:22px;margin-top:8px">Minimal Buy 10 Polygon</p>
+<h2 style="font-size:38px;margin-top:20px;"><span class="text3d">Holder Bovika</span></h2>
+<p style="font-size:22px;margin-top:12px"><span class="text3dWhite">Price 0.001 polygon</span></p>
+<p style="font-size:22px;margin-top:8px"><span class="text3dWhite">Minimal Buy 10 Polygon</span></p>
 <div style="background:#050D2B;border:2px solid #229ED9;border-radius:20px;padding:24px 16px;margin-top:20px;">
-<h2 class="text3dWhite" style="font-size:22px;">💬 Hubungi Admin</h2>
+<h2 style="font-size:22px;"><span class="text3dWhite">💬 Hubungi Admin</span></h2>
 <a href="https://t.me/bovikatokencommunity" target="_blank" style="text-decoration:none;"><div style="background:linear-gradient(180deg,#2EB6FF,#167DFF);color:#fff;font-size:22px;padding:18px;border-radius:16px;margin-top:18px;box-shadow:0 10px 18px rgba(0,0,0,.6)">✈️ Buka Telegram</div></a>
 </div>
 <p style="font-size:11px;color:#888;margin-top:16px;">© 2026 Bovika Token • DYOR</p>

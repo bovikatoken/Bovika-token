@@ -331,6 +331,31 @@ function disconnectWallet(){
 if(window.ethereum&&window.ethereum.selectedAddress){userAddr=window.ethereum.selectedAddress;loadWalletManual();}
 render();
 </script>
+  <div style="text-align:center;margin:20px">
+  <button id="mineBtn" style="background:#f59e0b;color:#fff;border:0;padding:14px 22px;border-radius:12px;font-size:17px;font-weight:bold">⛏️ Mine 50 BVK On-Chain</button>
+  <p id="mineStatus"></p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script>
+const MINING = "0x64e88eb01CC046c82E02AC7e45f5d89Bf9caF9B1";
+const ABI = ["function mine()","function canMine(address) view returns (bool)","function nextMineTime(address) view returns (uint256)"];
+document.getElementById("mineBtn").onclick = async () => {
+  const s = document.getElementById("mineStatus");
+  try {
+    if (!window.ethereum) { s.textContent = "Buka website ini dari browser di dalam MetaMask / Trust Wallet ya"; return; }
+    await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]});
+    const provider = new ethers.BrowserProvider(window.ethereum);
+    const signer = await provider.getSigner();
+    const c = new ethers.Contract(MINING, ABI, signer);
+    if (!(await c.canMine(await signer.getAddress()))) { s.textContent = "⏳ Belum bisa, tunggu 24 jam dari mine terakhir"; return; }
+    s.textContent = "Konfirmasi di wallet...";
+    const tx = await c.mine();
+    s.textContent = "Transaksi terkirim, tunggu sebentar...";
+    await tx.wait();
+    s.textContent = "✅ Berhasil! 50 BVK masuk wallet kamu";
+  } catch(e) { s.textContent = "❌ Gagal / dibatalkan: " + (e.shortMessage || e.message); }
+};
+</script>
 <div style="position:fixed;bottom:4px;left:0;right:0;text-align:center;color:#fff;font-size:12px;z-index:9999;text-shadow:1px 1px 2px #000">Official Contact: bovikatoken@gmail.com</div>
 </body>
 </html>

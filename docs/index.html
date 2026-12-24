@@ -178,6 +178,14 @@ const DUCK_ABI=["function tapDuck()","function checkin()","function getHuntLeft(
 let userAddr="", refCountOnline=0, kodeAngka="";
 const $=id=>document.getElementById(id);
 const short=a=>a.slice(0,6)+"..."+a.slice(-4);
+function hariIni(){return new Date().toDateString();}
+function kunciCheckin(){return "bvk_checkin_"+userAddr.toLowerCase();}
+function aturTombolCheckin(){
+  if(!userAddr)return;
+  const sudah=localStorage.getItem(kunciCheckin())===hariIni();
+  $("checkinBtn").disabled=sudah;
+  $("checkinBtn").textContent=sudah?"✅ Sudah Check-in Hari Ini, Besok Lagi!":"🔥 Check-in Sekarang";
+}
 function readProvider(){return window.ethereum?new ethers.BrowserProvider(window.ethereum):new ethers.JsonRpcProvider("https://1rpc.io/matic");}
 async function signerOrWarn(msgId){
   if(!window.ethereum){$(msgId).textContent="⚠️ Buka dari browser di dalam MetaMask / Trust Wallet ya";return null;}
@@ -190,7 +198,7 @@ async function refresh(){
   $("walletStatus").textContent="✅ Terkonek: "+short(userAddr);
   $("walletInfo").style.display="block"; $("walletAddr").textContent=short(userAddr);
   $("connectBtn").style.display="none"; $("disconnectBtn").style.display="block";
-  updateRefUI(); ambilAffiliate(); daftarKode();
+  updateRefUI(); ambilAffiliate(); daftarKode(); aturTombolCheckin();
   try{
     const p=readProvider();
     const bvk=new ethers.Contract(BVK,ERC20,p);
@@ -219,19 +227,24 @@ function pakaiAlamatManual(){
   if(!/^0x[0-9a-fA-F]{40}$/.test(a)){alert("Alamat salah! Harus 0x... 42 karakter!");return;}
   userAddr=a; refresh();
 }
-function disconnectWallet(){userAddr="";refCountOnline=0;kodeAngka="";$("saldo").textContent="0";$("huntLeft").textContent="-";$("streak").textContent="-";$("walletStatus").textContent="Belum terkonek!";$("walletInfo").style.display="none";$("connectBtn").style.display="block";$("disconnectBtn").style.display="none";updateRefUI();}
+function disconnectWallet(){userAddr="";refCountOnline=0;kodeAngka="";$("saldo").textContent="0";$("huntLeft").textContent="-";$("streak").textContent="-";$("walletStatus").textContent="Belum terkonek!";$("walletInfo").style.display="none";$("connectBtn").style.display="block";$("disconnectBtn").style.display="none";$("checkinBtn").disabled=false;$("checkinBtn").textContent="🔥 Check-in Sekarang";updateRefUI();}
 async function callGame(contractAddr,abi,fn,msgId,okText){
   if(!confirm("⛓️ Transaksi ON-CHAIN di Polygon!\n\nKamu akan bayar gas fee sekitar 0,01-0,08 POL dari wallet kamu.\nHadiah BVK langsung masuk wallet setelah transaksi berhasil.\n\nLanjut?"))return;
   try{
     const s=await signerOrWarn(msgId); if(!s)return;
+    if(fn==="checkin"&&localStorage.getItem(kunciCheckin())===hariIni()){aturTombolCheckin();return;}
     const c=new ethers.Contract(contractAddr,abi,s);
     $(msgId).textContent="Konfirmasi di wallet...";
     const tx=await c[fn]();
+    if(fn==="checkin"){localStorage.setItem(kunciCheckin(),hariIni());aturTombolCheckin();}
     $(msgId).textContent="Transaksi terkirim, tunggu sebentar...";
     await tx.wait();
     $(msgId).textContent="✅ "+okText;
     refresh();
-  }catch(e){$(msgId).textContent="⚠️ Cek wallet kamu, kalau transaksi terkirim tunggu sebentar lalu refresh halaman ini ya";setTimeout(refresh,4000);}
+  }catch(e){
+    if(fn==="checkin"&&userAddr){localStorage.setItem(kunciCheckin(),hariIni());aturTombolCheckin();}
+    $(msgId).textContent="⚠️ Cek wallet kamu, kalau transaksi terkirim tunggu sebentar lalu refresh halaman ini ya";setTimeout(refresh,4000);
+  }
 }
 function tapDuck(){callGame(DUCK,DUCK_ABI,"tapDuck","msg","Tap Duck berhasil! +1 BVK masuk wallet");}
 function checkin(){callGame(DUCK,DUCK_ABI,"checkin","checkinMsg","Check-in berhasil! BVK masuk wallet");}

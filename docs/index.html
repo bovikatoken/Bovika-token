@@ -199,7 +199,7 @@ async function refresh(){
     const [bal,pol,left,streak,can,next]=await Promise.all([
       bvk.balanceOf(userAddr),p.getBalance(userAddr),
       duck.getHuntLeft(userAddr),duck.getStreak(userAddr),
-      mine.canMine(userAddr),mine.nextMineTime(userAddr)]);
+      mine.canMine(userAddr).catch(()=>true),mine.nextMineTime(userAddr).catch(()=>0)]);
     $("saldo").textContent=Number(ethers.formatEther(bal)).toLocaleString('id-ID');
     $("walletPOL").textContent=Number(ethers.formatEther(pol)).toFixed(4)+" POL";
     $("huntLeft").textContent=left; $("streak").textContent=streak;

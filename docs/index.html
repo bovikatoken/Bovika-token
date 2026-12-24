@@ -356,6 +356,34 @@ document.getElementById("mineBtn").onclick = async () => {
   } catch(e) { s.textContent = "❌ Gagal / dibatalkan: " + (e.shortMessage || e.message); }
 };
 </script>
+  <div style="text-align:center;margin:20px">
+  <button id="duckBtn" style="background:#16a34a;color:#fff;border:0;padding:14px 22px;border-radius:12px;font-size:17px;font-weight:bold;margin:4px">🦆 Tap Duck +1 BVK</button>
+  <button id="checkinBtn" style="background:#dc2626;color:#fff;border:0;padding:14px 22px;border-radius:12px;font-size:17px;font-weight:bold;margin:4px">🔥 Check-in Harian</button>
+  <p id="duckStatus"></p>
+</div>
+<script>
+const DUCK = "0x1d8aD5221Fa6Ca95127b2C603b1Bcb0ccE5fd8eF";
+const DUCK_ABI = ["function tapDuck()","function checkin()","function getHuntLeft(address) view returns (uint256)","function getStreak(address) view returns (uint256)"];
+async function duckCall(fn, label) {
+  const s = document.getElementById("duckStatus");
+  try {
+    if (!window.ethereum) { s.textContent = "Buka website ini dari browser di dalam MetaMask / Trust Wallet ya"; return; }
+    await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]});
+    const provider = new ethers.BrowserProvider(window.ethereum);
+    const signer = await provider.getSigner();
+    const c = new ethers.Contract(DUCK, DUCK_ABI, signer);
+    s.textContent = "Konfirmasi di wallet...";
+    const tx = await c[fn]();
+    s.textContent = "Transaksi terkirim, tunggu sebentar...";
+    await tx.wait();
+    const left = await c.getHuntLeft(await signer.getAddress());
+    const streak = await c.getStreak(await signer.getAddress());
+    s.textContent = "✅ " + label + " berhasil! Sisa hunt hari ini: " + left + "x, streak: " + streak + " hari";
+  } catch(e) { s.textContent = "❌ Gagal: " + (e.shortMessage || e.reason || e.message); }
+}
+document.getElementById("duckBtn").onclick = () => duckCall("tapDuck", "Tap Duck +1 BVK");
+document.getElementById("checkinBtn").onclick = () => duckCall("checkin", "Check-in");
+</script>
 <div style="position:fixed;bottom:4px;left:0;right:0;text-align:center;color:#fff;font-size:12px;z-index:9999;text-shadow:1px 1px 2px #000">Official Contact: bovikatoken@gmail.com</div>
 </body>
 </html>

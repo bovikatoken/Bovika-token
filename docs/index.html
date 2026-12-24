@@ -12,7 +12,7 @@ body{background:#070D2B;color:#fff;font-family:'Archivo Narrow','Arial Narrow',A
 .top{padding:6px 0;background:#070D2B;position:static}
 .top img{width:120px;max-width:120px;display:block;margin:0 auto}
 .wrap{max-width:980px;margin:0 auto;padding:14px}
-.card{background:#131A3F;border:1px solid #2E3A6E;border-radius:18px;padding:16px;margin-top:12px}
+.card{background:#131A3F;border:2px solid #F5C344;border-radius:18px;padding:16px;margin-top:12px;box-shadow:0 0 0 2px #F5C344,0 20px 35px rgba(0,0,0,.65),inset 0 0 35px rgba(245,195,68,.14)}
 .card h2{font-size:19px;margin-bottom:6px}
 .card p{font-size:14px;color:#AAB0D0;line-height:1.6}
 .btn{width:100%;padding:14px;border:0;border-radius:12px;font-size:15px;margin-top:8px;cursor:pointer;font-family:inherit;font-weight:700}
@@ -21,7 +21,7 @@ body{background:#070D2B;color:#fff;font-family:'Archivo Narrow','Arial Narrow',A
 .coin{width:140px;height:140px;border-radius:50%;border:5px solid #F5C344;background:#000;margin:10px auto;overflow:hidden;padding:0;cursor:pointer;box-shadow:0 0 0 4px #FFE9A8,0 14px 22px rgba(0,0,0,.7),0 0 20px rgba(245,195,68,.4)}
 .coin:active{transform:translateY(4px);box-shadow:0 6px 12px rgba(0,0,0,.7)}
 .coin img{width:100%;height:100%;object-fit:cover;filter:brightness(1.15) saturate(1.2)}
-.sos{display:flex;gap:8px;justify-content:center;margin:10px 0;flex-wrap:nowrap}
+.sos{display:flex;gap:8px;justify-content:center;margin:0;padding:22px 10px 12px;flex-wrap:nowrap}
 .sos a{width:44px;height:44px;flex:0 0 44px;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
 .sos a img{width:100%;height:100%;object-fit:cover}
 .row{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px dashed #2A3560;text-align:left;gap:8px}
@@ -40,7 +40,6 @@ input{font-family:inherit;font-size:15px}
 .logo3d{filter:brightness(1.15) saturate(1.2) drop-shadow(0 16px 18px rgba(0,0,0,.85)) drop-shadow(0 0 26px rgba(245,195,68,.75));box-shadow:0 0 0 4px #FFE9A8,0 0 0 9px #B8860B,0 18px 28px rgba(0,0,0,.8)}
 .text3d{background:linear-gradient(180deg,#FFFDE7 0%,#FFE082 35%,#F5C344 60%,#FFECB3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #8A6408) drop-shadow(0 6px 10px rgba(0,0,0,.85)) drop-shadow(0 0 14px rgba(245,195,68,.55))}
 .text3dWhite{background:linear-gradient(180deg,#FFFFFF 0%,#FFFFFF 55%,#DCE6FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #444) drop-shadow(0 6px 10px rgba(0,0,0,.85)) drop-shadow(0 0 12px rgba(255,255,255,.45))}
-.boxPerfect{box-shadow:0 0 0 2px #229ED9,0 20px 35px rgba(0,0,0,.65),inset 0 0 35px rgba(34,158,217,.18)}
 .boxGold{box-shadow:0 0 0 2px #F5C344,0 20px 35px rgba(0,0,0,.65),inset 0 0 35px rgba(245,195,68,.14)}
 @media(max-width:600px){.layout-mid{grid-template-columns:1fr}.wrap{max-width:440px}}
 </style>
@@ -62,7 +61,7 @@ input{font-family:inherit;font-size:15px}
 <a href="https://github.com/bovikatoken/Whitepaper_bovika-token" target="_blank" style="text-decoration:none;"><button style="background:#F5C344;color:#000;border:0;border-radius:20px;padding:8px 14px;font-size:12px;cursor:pointer">🇮🇩 Whitepaper - Indonesia</button></a>
 </div>
 <div class="wrap">
-<div class="card boxGold" style="border:2px solid #F5C344;">
+<div class="card">
 <img class="logo3d" src="Logo_20261223_082312_0000.png" style="width:130px;height:130px;border-radius:50%;border:4px solid #F5C344;">
 <h2 style="font-size:32px;line-height:1.2;margin-top:14px;"><span class="text3dWhite">Bovika</span><br><span class="text3d">Duck Hunter!</span></h2>
 <div class="badges"><span>🦆 Tap +1 BVK</span><span>⛏️ Mining +50 BVK</span><span>🔥 Check-in +1 s/d 50 BVK</span></div>
@@ -92,7 +91,7 @@ input{font-family:inherit;font-size:15px}
 </div>
 
 <div class="layout-mid">
-<div class="card" style="border:2px solid #2E7DE8;text-align:left;">
+<div class="card" style="text-align:left;">
 <h2 style="text-align:center;">👥 Affiliate</h2>
 <p style="text-align:center;">Bagikan link! 1 teman join = <b style="color:#F5C344;">+5 Poin!</b><br>10 Teman = 50 Poin<br>100 Teman = 500 Poin<br>1000 Teman = 5000 Poin</p>
 <div class="row"><span>👥 Jumlah Affiliate:</span><b id="refCount" style="color:#2E7DE8;">0 Orang</b></div>
@@ -108,7 +107,7 @@ input{font-family:inherit;font-size:15px}
 <p id="refCodeMsg" style="color:#2EB872;text-align:center;"></p>
 </div>
 
-<div class="card boxGold" style="border:2px solid #F5C344;">
+<div class="card">
 <h2>🦆 Tap Bebek Hunt!</h2>
 <button class="coin" onclick="tapDuck()"><img src="Logo_20261223_082312_0000.png"></button>
 <p id="tapInfo">Sisa hunt: konek wallet dulu</p>
@@ -128,7 +127,7 @@ input{font-family:inherit;font-size:15px}
 </div>
 </div>
 
-<div class="card boxGold" style="border:2px solid #F5C344;text-align:left;">
+<div class="card" style="text-align:left;">
 <h2 style="text-align:center;"><span class="text3dWhite">📊 Tokenomic</span></h2>
 <p style="text-align:center;font-size:12px;">Total: 168.000.000 BVK • 0% Tax • No Mint • No Burn</p>
 <div style="display:flex;justify-content:center;margin:22px 0;">
@@ -162,7 +161,7 @@ input{font-family:inherit;font-size:15px}
 <p style="font-size:11px;text-align:center;">⚠️ Hati-hati penipuan! Cuma pakai wallet resmi di atas! Admin nggak pernah minta kirim ke wallet lain!</p>
 </div>
 
-<div class="boxPerfect" style="background:radial-gradient(circle at 50% 0%, #12205F 0%, #070D2B 60%);border:2px solid #229ED9;border-radius:24px;padding:28px 18px 22px;text-align:center;margin-top:12px;">
+<div class="boxGold" style="background:radial-gradient(circle at 50% 0%, #12205F 0%, #070D2B 60%);border:2px solid #F5C344;border-radius:24px;padding:28px 18px 22px;text-align:center;margin-top:12px;">
 <img class="logo3d" src="Logo_20261223_082312_0000.png" style="width:220px;max-width:75%;border-radius:50%;border:6px solid #F5C344;">
 <h2 style="font-size:38px;margin-top:20px;"><span class="text3d">Holder Bovika</span></h2>
 <p style="font-size:22px;margin-top:12px"><span class="text3dWhite">Price 0.001 polygon</span></p>

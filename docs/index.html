@@ -46,8 +46,8 @@ input{font-family:inherit;font-size:15px}
 <div class="card" style="border:2px solid #F5C344;">
 <img src="Logo_20261223_082312_0000.png" style="width:130px;height:130px;border-radius:50%;border:4px solid #F5C344;">
 <h2 style="font-size:32px;line-height:1.1;">Bovika<br><span style="color:#F5C344;">Duck Hunter!</span></h2>
-<div class="badges"><span>🦆 Tap +1 BVK</span><span>⛏️ Mining +50 BVK</span><span>🔥 Check-in +5 BVK</span></div>
-<p style="margin-top:10px;">⛓️ <b style="color:#2EB872;">100% ON-CHAIN di Polygon!</b> Semua hadiah langsung masuk wallet, tercatat di Polygonscan!<br>Tap max 10x/hari | Mining 1x/24 jam | Check-in tiap hari, hari ke-7 dapet 50 BVK!<br>⚠️ Setiap Tap, Mining & Check-in butuh <b style="color:#F5C344;">gas fee POL</b> kecil (sekitar 0,01-0,08 POL) dibayar dari wallet kamu sendiri.</p>
+<div class="badges"><span>🦆 Tap +1 BVK</span><span>⛏️ Mining +50 BVK</span><span>🔥 Check-in +1 s/d 50 BVK</span></div>
+<p style="margin-top:10px;">⛓️ <b style="color:#2EB872;">100% ON-CHAIN di Polygon!</b> Semua hadiah langsung masuk wallet, tercatat di Polygonscan!<br>Tap max 10x/hari | Mining 1x/24 jam | Check-in tiap hari, hari ke-3 dapet 5 BVK, hari ke-7 dapet 50 BVK!<br>⚠️ Setiap Tap, Mining & Check-in butuh <b style="color:#F5C344;">gas fee POL</b> kecil (sekitar 0,01-0,08 POL) dibayar dari wallet kamu sendiri.</p>
 <div style="font-size:11px;color:#AAB0D0;margin-top:10px;">Saldo BVK di Wallet Kamu</div>
 <div style="font-size:42px;color:#F5C344;"><span id="saldo">0</span> BVK</div>
 <div class="dashGrid" style="max-width:520px;margin:10px auto 0;">
@@ -106,7 +106,7 @@ input{font-family:inherit;font-size:15px}
 <p id="msg" style="color:#2EB872;"></p>
 <hr style="border:1px dashed #2A3560;margin:12px 0;">
 <h2>🔥 Check-in Harian</h2>
-<p>+5 BVK tiap hari, hari ke-7 = <b style="color:#F5C344;">50 BVK!</b></p>
+<p>+1 BVK tiap hari, hari ke-3 = <b style="color:#F5C344;">5 BVK</b>, hari ke-7 = <b style="color:#F5C344;">50 BVK!</b></p>
 <button class="btn r" id="checkinBtn" onclick="checkin()">🔥 Check-in Sekarang</button>
 <p id="checkinMsg" style="color:#2EB872;"></p>
 <hr style="border:1px dashed #2A3560;margin:12px 0;">
@@ -174,15 +174,11 @@ const DUCK="0x1d8aD5221Fa6Ca95127b2C603b1Bcb0ccE5fd8eF";
 const DB="https://bovika-942b7-default-rtdb.asia-southeast1.firebasedatabase.app";
 const ERC20=["function balanceOf(address) view returns (uint256)"];
 const MINE_ABI=["function mine()","function canMine(address) view returns (bool)","function nextMineTime(address) view returns (uint256)"];
-const DUCK_ABI=["function tapDuck()","function checkin()","function getHuntLeft(address) view returns (uint256)","function getStreak(address) view returns (uint256)"];
+const DUCK_ABI=["function tapDuck()","function checkin()","function getHuntLeft(address) view returns (uint256)","function getStreak(address) view returns (uint256)","function lastCheckinDay(address) view returns (uint256)"];
 let userAddr="", refCountOnline=0, kodeAngka="";
 const $=id=>document.getElementById(id);
 const short=a=>a.slice(0,6)+"..."+a.slice(-4);
-function hariIni(){return new Date().toDateString();}
-function kunciCheckin(){return "bvk_checkin_"+userAddr.toLowerCase();}
-function aturTombolCheckin(){
-  if(!userAddr)return;
-  const sudah=localStorage.getItem(kunciCheckin())===hariIni();
+function aturTombolCheckin(sudah){
   $("checkinBtn").disabled=sudah;
   $("checkinBtn").textContent=sudah?"✅ Sudah Check-in Hari Ini, Besok Lagi!":"🔥 Check-in Sekarang";
 }
@@ -198,15 +194,15 @@ async function refresh(){
   $("walletStatus").textContent="✅ Terkonek: "+short(userAddr);
   $("walletInfo").style.display="block"; $("walletAddr").textContent=short(userAddr);
   $("connectBtn").style.display="none"; $("disconnectBtn").style.display="block";
-  updateRefUI(); ambilAffiliate(); daftarKode(); aturTombolCheckin();
+  updateRefUI(); ambilAffiliate(); daftarKode();
   try{
     const p=readProvider();
     const bvk=new ethers.Contract(BVK,ERC20,p);
     const duck=new ethers.Contract(DUCK,DUCK_ABI,p);
     const mine=new ethers.Contract(MINING,MINE_ABI,p);
-    const [bal,pol,left,streak,can,next]=await Promise.all([
+    const [bal,pol,left,streak,lastDay,can,next]=await Promise.all([
       bvk.balanceOf(userAddr),p.getBalance(userAddr),
-      duck.getHuntLeft(userAddr),duck.getStreak(userAddr),
+      duck.getHuntLeft(userAddr),duck.getStreak(userAddr),duck.lastCheckinDay(userAddr),
       mine.canMine(userAddr).catch(()=>true),mine.nextMineTime(userAddr).catch(()=>0)]);
     $("saldo").textContent=Number(ethers.formatEther(bal)).toLocaleString('id-ID');
     $("walletPOL").textContent=Number(ethers.formatEther(pol)).toFixed(4)+" POL";
@@ -214,6 +210,8 @@ async function refresh(){
     $("tapInfo").textContent="Sisa hunt hari ini: "+left+"x";
     $("tapBtn").disabled=(left==0);
     $("tapBtn").textContent=left==0?"🦆 Habis! Besok Lagi!":"🦆 Tap Duck +1 BVK";
+    const hariIniUTC=Math.floor(Date.now()/1000/86400);
+    aturTombolCheckin(Number(lastDay)===hariIniUTC);
     if(can){$("miningTimer").textContent="Siap Mining!";$("miningBtn").disabled=false;}
     else{$("miningTimer").textContent="⏳ Cooldown! Mining lagi besok, 24 jam sekali";$("miningBtn").disabled=true;}
   }catch(e){$("walletStatus").textContent="⚠️ Error: "+(e.shortMessage||e.message);}
@@ -227,22 +225,20 @@ function pakaiAlamatManual(){
   if(!/^0x[0-9a-fA-F]{40}$/.test(a)){alert("Alamat salah! Harus 0x... 42 karakter!");return;}
   userAddr=a; refresh();
 }
-function disconnectWallet(){userAddr="";refCountOnline=0;kodeAngka="";$("saldo").textContent="0";$("huntLeft").textContent="-";$("streak").textContent="-";$("walletStatus").textContent="Belum terkonek!";$("walletInfo").style.display="none";$("connectBtn").style.display="block";$("disconnectBtn").style.display="none";$("checkinBtn").disabled=false;$("checkinBtn").textContent="🔥 Check-in Sekarang";updateRefUI();}
+function disconnectWallet(){userAddr="";refCountOnline=0;kodeAngka="";$("saldo").textContent="0";$("huntLeft").textContent="-";$("streak").textContent="-";$("walletStatus").textContent="Belum terkonek!";$("walletInfo").style.display="none";$("connectBtn").style.display="block";$("disconnectBtn").style.display="none";aturTombolCheckin(false);updateRefUI();}
 async function callGame(contractAddr,abi,fn,msgId,okText){
   if(!confirm("⛓️ Transaksi ON-CHAIN di Polygon!\n\nKamu akan bayar gas fee sekitar 0,01-0,08 POL dari wallet kamu.\nHadiah BVK langsung masuk wallet setelah transaksi berhasil.\n\nLanjut?"))return;
   try{
     const s=await signerOrWarn(msgId); if(!s)return;
-    if(fn==="checkin"&&localStorage.getItem(kunciCheckin())===hariIni()){aturTombolCheckin();return;}
     const c=new ethers.Contract(contractAddr,abi,s);
     $(msgId).textContent="Konfirmasi di wallet...";
     const tx=await c[fn]();
-    if(fn==="checkin"){localStorage.setItem(kunciCheckin(),hariIni());aturTombolCheckin();}
+    if(fn==="checkin")aturTombolCheckin(true);
     $(msgId).textContent="Transaksi terkirim, tunggu sebentar...";
     await tx.wait();
     $(msgId).textContent="✅ "+okText;
     refresh();
   }catch(e){
-    if(fn==="checkin"&&userAddr){localStorage.setItem(kunciCheckin(),hariIni());aturTombolCheckin();}
     $(msgId).textContent="⚠️ Cek wallet kamu, kalau transaksi terkirim tunggu sebentar lalu refresh halaman ini ya";setTimeout(refresh,4000);
   }
 }

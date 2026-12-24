@@ -8,23 +8,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#070D2B;color:#fff;font-family:'Lucidity Condensed','Archivo Narrow','Arial Narrow',Arial,sans-serif;text-align:center;letter-spacing:.3px}
-h1,h2,.top,.btn,.badges span,.dashGrid b{font-family:'Lucidity Condensed','Archivo Narrow','Arial Narrow',Arial,sans-serif;letter-spacing:.5px}
+body{background:#070D2B;color:#fff;font-family:'Archivo Narrow','Arial Narrow',Arial,sans-serif;text-align:center;letter-spacing:.3px;padding-bottom:40px}
 .top{padding:14px;background:#0A0F2A;font-size:20px;position:sticky;top:0;z-index:10}
 .top img{width:34px;height:34px;border-radius:50%;vertical-align:middle;border:2px solid #F5C344}
 .wrap{max-width:980px;margin:0 auto;padding:14px}
 .card{background:#131A3F;border:1px solid #2E3A6E;border-radius:18px;padding:16px;margin-top:12px}
 .card h2{font-size:19px;margin-bottom:6px}
 .card p{font-size:14px;color:#AAB0D0;line-height:1.6}
-.btn{width:100%;padding:14px;border:0;border-radius:12px;font-size:15px;margin-top:8px;cursor:pointer}
-.y{background:#F5C344;color:#000}
-.g{background:#2EB872;color:#fff}
-.b{background:#2E7DE8;color:#fff}
-.t{background:#229ED9;color:#fff}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;font-size:15px;margin-top:8px;cursor:pointer;font-family:inherit;font-weight:700}
+.y{background:#F5C344;color:#000}.g{background:#2EB872;color:#fff}.b{background:#2E7DE8;color:#fff}.r{background:#dc2626;color:#fff}
 .btn:disabled{background:#444;color:#888;cursor:not-allowed}
 .coin{width:140px;height:140px;border-radius:50%;border:5px solid #F5C344;background:#000;margin:10px auto;overflow:hidden;padding:0;cursor:pointer}
 .coin img{width:100%;height:100%;object-fit:cover}
-.coin:disabled{opacity:.5;cursor:not-allowed}
 .sos{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
 .sos a{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
 .sos a img{width:100%;height:100%;object-fit:cover}
@@ -32,53 +27,49 @@ h1,h2,.top,.btn,.badges span,.dashGrid b{font-family:'Lucidity Condensed','Archi
 .affBox{background:#070D2B;border:1px dashed #F5C344;border-radius:12px;padding:12px;margin-top:10px}
 .dashGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
 .dashGrid div{background:#070D2B;border-radius:12px;padding:10px}
-.dashGrid b{font-size:18px;display:block}
-.dashGrid span{font-size:11px;color:#AAB0D0}
+.dashGrid b{font-size:18px;display:block}.dashGrid span{font-size:11px;color:#AAB0D0}
 .layout-mid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;align-items:start}
 .layout-mid .card{margin-top:0;height:100%}
-.layout-bottom{grid-column:1/-1}
 .badges{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap}
 .badges span{background:#070D2B;border:1px solid #F5C344;border-radius:20px;padding:8px 14px;font-size:12px;color:#F5C344}
-input{font-family:'Lucidity Condensed','Archivo Narrow','Arial Narrow',sans-serif;font-size:15px}
+input{font-family:inherit;font-size:15px}
 @media(max-width:600px){.layout-mid{grid-template-columns:1fr}.wrap{max-width:440px}}
 </style>
 </head>
 <body>
-<div class="top" style="padding:12px 14px 10px;line-height:1.2;"><img src="Logo_20261223_082312_0000.png"> Bovika Token<div style="font-size:11px;letter-spacing:3px;color:#A78BFA;margin-top:4px;">⬡ Polygon Chain ⬡</div></div>
+<div class="top"><img src="Logo_20261223_082312_0000.png"> Bovika Token<div style="font-size:11px;letter-spacing:3px;color:#A78BFA;margin-top:4px;">⬡ Polygon Chain ⬡</div></div>
 <div style="background:#0A0F2A;padding:10px 14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;border-bottom:2px solid #F5C344;">
-<a href="https://github.com/bovikatoken/Whitepaper-Bovikatoken_english-version" target="_blank" style="text-decoration:none;"><button style="background:#fff;color:#000;border:0;border-radius:20px;padding:8px 14px;font-size:12px;cursor:pointer;font-family:'Lucidity Condensed','Archivo Narrow',sans-serif">🇬🇧 Whitepaper - English</button></a>
-<a href="https://github.com/bovikatoken/Whitepaper_bovika-token" target="_blank" style="text-decoration:none;"><button style="background:#F5C344;color:#000;border:0;border-radius:20px;padding:8px 14px;font-size:12px;cursor:pointer;font-family:'Lucidity Condensed','Archivo Narrow',sans-serif">🇮🇩 Whitepaper - Indonesia</button></a>
+<a href="https://github.com/bovikatoken/Whitepaper-Bovikatoken_english-version" target="_blank" style="text-decoration:none;"><button style="background:#fff;color:#000;border:0;border-radius:20px;padding:8px 14px;font-size:12px;cursor:pointer">🇬🇧 Whitepaper - English</button></a>
+<a href="https://github.com/bovikatoken/Whitepaper_bovika-token" target="_blank" style="text-decoration:none;"><button style="background:#F5C344;color:#000;border:0;border-radius:20px;padding:8px 14px;font-size:12px;cursor:pointer">🇮🇩 Whitepaper - Indonesia</button></a>
 </div>
 <div class="wrap">
 <div class="card" style="border:2px solid #F5C344;">
 <img src="Logo_20261223_082312_0000.png" style="width:130px;height:130px;border-radius:50%;border:4px solid #F5C344;">
 <h2 style="font-size:32px;line-height:1.1;">Bovika<br><span style="color:#F5C344;">Duck Hunter!</span></h2>
-<div class="badges"><span>🦆 Tap +1 BVK</span><span>⛏️ Mining +50 BVK</span><span>👥 Affiliate +5 BVK</span></div>
-<p style="margin-top:10px;">Tap bebek = +1 BVK! Max 10x / hari! | Mining = +50 BVK! Max 1x / 24 jam! | Affiliate = +5 BVK / teman!</p>
-<div style="font-size:11px;color:#AAB0D0;margin-top:10px;">Saldo Game Kamu</div>
+<div class="badges"><span>🦆 Tap +1 BVK</span><span>⛏️ Mining +50 BVK</span><span>🔥 Check-in +5 BVK</span></div>
+<p style="margin-top:10px;">⛓️ <b style="color:#2EB872;">100% ON-CHAIN di Polygon!</b> Semua hadiah langsung masuk wallet, tercatat di Polygonscan!<br>Tap max 10x/hari | Mining 1x/24 jam | Check-in tiap hari, hari ke-7 dapet 50 BVK!<br>⚠️ Setiap Tap, Mining & Check-in butuh <b style="color:#F5C344;">gas fee POL</b> kecil (sekitar 0,01-0,04 POL) dibayar dari wallet kamu sendiri.</p>
+<div style="font-size:11px;color:#AAB0D0;margin-top:10px;">Saldo BVK di Wallet Kamu</div>
 <div style="font-size:42px;color:#F5C344;"><span id="saldo">0</span> BVK</div>
 <div class="dashGrid" style="max-width:520px;margin:10px auto 0;">
-<div><b id="hunt">0</b><span>🦆 Hunt<br>+1 / Tap</span></div>
-<div><b id="mining">0</b><span>⛏️ Mining<br>+50 / Hari</span></div>
-<div><b id="refSaldo">0</b><span>👥 Affiliate<br>+5 / Teman</span></div>
+<div><b id="huntLeft">-</b><span>🦆 Sisa Hunt<br>Hari Ini</span></div>
+<div><b id="streak">-</b><span>🔥 Streak<br>Check-in</span></div>
+<div><b id="refPoin">0</b><span>👥 Poin<br>Affiliate</span></div>
 </div>
 <p id="walletStatus" style="margin-top:12px;">Belum terkonek! Konek wallet biar saldo kelihatan!</p>
 <div id="walletInfo" style="display:none;text-align:left;max-width:520px;margin:10px auto 0;">
 <div class="row"><span>Alamat:</span><b id="walletAddr" style="font-size:11px;">-</b></div>
-<div class="row"><span>💜 Saldo POL (Wallet):</span><b id="walletPOL" style="color:#A78BFA;">0 POL</b></div>
-<div class="row"><span>🦆 Saldo BVK (Wallet):</span><b id="walletBVK" style="color:#F5C344;">0 BVK</b></div>
+<div class="row"><span>💜 Saldo POL (buat gas):</span><b id="walletPOL" style="color:#A78BFA;">0 POL</b></div>
 </div>
 <div style="max-width:520px;margin:0 auto;">
 <button class="btn y" id="connectBtn" onclick="connectWallet()">👛 Connect Wallet</button>
 <button class="btn" id="disconnectBtn" onclick="disconnectWallet()" style="display:none;background:#444;color:#fff;">❌ Disconnect</button>
-<button class="btn g" id="claimRefBtn" onclick="claimRef()">💰 Klaim Penghasilan Affiliate</button>
 </div>
-<div id="manualBox" style="display:block;max-width:520px;margin:10px auto 0;background:#070D2B;border:1px dashed #F5C344;border-radius:12px;padding:12px;">
-<p style="font-size:12px;">👛 Paste Alamat Wallet Kamu (0x...):</p>
+<div id="manualBox" style="max-width:520px;margin:10px auto 0;background:#070D2B;border:1px dashed #F5C344;border-radius:12px;padding:12px;">
+<p style="font-size:12px;">👛 Atau paste alamat buat lihat saldo (0x...):</p>
 <input id="manualAddr" placeholder="0x..." style="width:100%;padding:12px;border-radius:10px;border:1px solid #2E3A6E;background:#0A0F2A;color:#fff;margin-top:6px;">
-<button class="btn y" onclick="pakaiAlamatManual()">✅ Pakai Alamat Ini</button>
+<button class="btn y" onclick="pakaiAlamatManual()">✅ Lihat Saldo Alamat Ini</button>
 </div>
-<p id="walletMsg" style="font-size:11px;color:#AAB0D0;">MetaMask • Paste Alamat • Polygon • CA: 0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89</p>
+<p style="font-size:11px;color:#AAB0D0;margin-top:8px;">⚠️ Buat Tap / Mining / Check-in, buka dari browser di dalam MetaMask atau Trust Wallet. CA: 0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89</p>
 <p style="font-size:12px;color:#AAB0D0;margin-top:10px;">Follow Bovika:</p>
 <div class="sos">
 <a href="https://t.me/bovikatokencommunity" target="_blank"><img src="images%20(3).jpeg"></a>
@@ -89,46 +80,45 @@ input{font-family:'Lucidity Condensed','Archivo Narrow','Arial Narrow',sans-seri
 <a href="https://www.threads.com/@bovikatoken" target="_blank"><img src="images%20(1).png"></a>
 </div>
 </div>
+
 <div class="layout-mid">
 <div class="card" style="border:2px solid #2E7DE8;text-align:left;">
-<h2 style="text-align:center;">🦆 Dashboard Saya</h2>
-<p style="text-align:center;">Saldo BVK Anda</p>
-<div style="font-size:32px;color:#F5C344;text-align:center;"><span id="saldo2">0</span> BVK</div>
-<div class="row"><span>👥 Jumlah Affiliate:</span><b id="refCount" style="color:#2E7DE8;">0 Orang</b></div>
-<div class="row"><span>💰 Affiliate Belum Klaim:</span><b id="refEarn" style="color:#F5C344;">0 BVK</b></div>
-<p style="font-size:11px;text-align:center;">Total: Hunt + Mining + Affiliate = Saldo di atas!</p>
-<hr style="border:1px dashed #F5C344;margin:16px 0;">
 <h2 style="text-align:center;">👥 Affiliate</h2>
-<p style="text-align:center;">Bagikan link! 1 teman join = <b style="color:#F5C344;">+5 BVK!</b><br>10 Teman = +50 BVK<br>100 Teman = +500 BVK<br>1000 Teman = +5000 BVK</p>
-<div class="affBox">
-<p style="font-size:11px;">🔗 Link Referral Kamu:</p>
-<p id="refLink" style="font-size:11px;color:#fff;word-break:break-all;">https://bovikatoken.github.io/Bovika-token/?ref=BOVIKA</p>
-</div>
-<p id="refInfo" style="font-size:11px;margin-top:8px;text-align:center;">Konek wallet dulu biar link pakai alamat kamu!</p>
+<p style="text-align:center;">Bagikan link! 1 teman join = <b style="color:#F5C344;">+5 Poin!</b><br>10 Teman = 50 Poin<br>100 Teman = 500 Poin<br>1000 Teman = 5000 Poin</p>
+<div class="row"><span>👥 Jumlah Affiliate:</span><b id="refCount" style="color:#2E7DE8;">0 Orang</b></div>
+<div class="row"><span>⭐ Total Poin Kamu:</span><b id="refEarn" style="color:#F5C344;">0 Poin</b></div>
+<div class="affBox"><p style="font-size:11px;">🔗 Link Referral Kamu:</p>
+<p id="refLink" style="font-size:11px;color:#fff;word-break:break-all;">Konek wallet dulu ya</p></div>
+<p id="refInfo" style="font-size:11px;margin-top:8px;text-align:center;">Konek wallet dulu biar kode angka kamu dibuat!</p>
 <button class="btn b" onclick="copyRef()">📋 Salin Link Referral</button>
 <p id="copyMsg" style="color:#2EB872;text-align:center;"></p>
 <p style="font-size:11px;">Kode Referral Teman:</p>
-<input id="refCodeInput" placeholder="Paste kode (0x...)" style="width:100%;padding:12px;border-radius:10px;border:1px solid #2E3A6E;background:#070D2B;color:#fff;margin-top:6px;">
-<button class="btn y" onclick="useRefCode()">🎁 Pakai Kode +5 BVK</button>
+<input id="refCodeInput" placeholder="Paste kode angka (contoh: 123456)" style="width:100%;padding:12px;border-radius:10px;border:1px solid #2E3A6E;background:#070D2B;color:#fff;margin-top:6px;">
+<button class="btn y" onclick="useRefCode()">🎁 Pakai Kode</button>
 <p id="refCodeMsg" style="color:#2EB872;text-align:center;"></p>
 </div>
+
 <div class="card" style="border:2px solid #F5C344;">
 <h2>🦆 Tap Bebek Hunt!</h2>
-<button class="coin" id="coinBtn" onclick="tap()"><img src="Logo_20261223_082312_0000.png"></button>
-<p>Bebek Kena: <b id="tap">0</b> / 10</p>
-<p style="font-size:11px;" id="tapInfo">Sisa 10x lagi!</p>
+<button class="coin" onclick="tapDuck()"><img src="Logo_20261223_082312_0000.png"></button>
+<p id="tapInfo">Sisa hunt: konek wallet dulu</p>
+<button class="btn y" id="tapBtn" onclick="tapDuck()">🦆 Tap Duck +1 BVK</button>
 <p id="msg" style="color:#2EB872;"></p>
-<button class="btn y" id="tapBtn" onclick="tap()">🦆 Tap Bebek</button>
+<hr style="border:1px dashed #2A3560;margin:12px 0;">
+<h2>🔥 Check-in Harian</h2>
+<p>+5 BVK tiap hari, hari ke-7 = <b style="color:#F5C344;">50 BVK!</b></p>
+<button class="btn r" id="checkinBtn" onclick="checkin()">🔥 Check-in Sekarang</button>
+<p id="checkinMsg" style="color:#2EB872;"></p>
 <hr style="border:1px dashed #2A3560;margin:12px 0;">
 <h2>⛏️ Mining Bovika</h2>
 <div style="font-size:26px;color:#F5C344;">+50 BVK</div>
-<p>Cooldown: <b id="miningTimer">Siap Mining!</b></p>
+<p id="miningTimer">Cooldown 24 jam sekali</p>
 <button class="btn g" id="miningBtn" onclick="mining()">⛏️ Mulai Mining</button>
 <p id="miningMsg" style="color:#2EB872;"></p>
-<p style="font-size:12px;">Total Mining: <b id="miningCount">0x</b> • <b id="miningTotal">0 BVK</b></p>
 </div>
 </div>
-<div class="card layout-bottom" style="border:2px solid #F5C344;text-align:left;margin-top:12px;">
+
+<div class="card" style="border:2px solid #F5C344;text-align:left;">
 <h2 style="text-align:center;">📊 Tokenomic</h2>
 <p style="text-align:center;font-size:12px;">Total: 168.000.000 BVK • 0% Tax • No Mint • No Burn</p>
 <div style="display:flex;justify-content:center;margin:14px 0;">
@@ -147,243 +137,151 @@ input{font-family:'Lucidity Condensed','Archivo Narrow','Arial Narrow',sans-seri
 <p style="font-size:12px;color:#F5C344;">📄 Contract BVK</p>
 <p id="addrContract" style="font-size:11px;color:#fff;word-break:break-all;">0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89</p>
 <button class="btn y" style="padding:8px;font-size:12px;" onclick="copyAddr('addrContract')">📋 Copy</button>
-<a href="https://polygonscan.com/address/0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89" target="_blank"><button class="btn b" style="padding:8px;font-size:12px;">🔍 Lihat di Polygonscan</button></a>
-</div>
+<a href="https://polygonscan.com/address/0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89" target="_blank"><button class="btn b" style="padding:8px;font-size:12px;">🔍 Lihat di Polygonscan</button></a></div>
 <div style="background:#070D2B;border-radius:12px;padding:12px;margin-top:10px;">
 <p style="font-size:12px;color:#2EB872;">⛏️ Wallet Mining</p>
 <p id="addrMining" style="font-size:11px;color:#fff;word-break:break-all;">0x64e88eb01CC046c82E02AC7e45f5d89Bf9caF9B1</p>
 <button class="btn y" style="padding:8px;font-size:12px;" onclick="copyAddr('addrMining')">📋 Copy</button>
-<a href="https://polygonscan.com/address/0x64e88eb01CC046c82E02AC7e45f5d89Bf9caF9B1" target="_blank"><button class="btn b" style="padding:8px;font-size:12px;">🔍 Lihat di Polygonscan</button></a>
-</div>
+<a href="https://polygonscan.com/address/0x64e88eb01CC046c82E02AC7e45f5d89Bf9caF9B1" target="_blank"><button class="btn b" style="padding:8px;font-size:12px;">🔍 Lihat di Polygonscan</button></a></div>
 <div style="background:#070D2B;border-radius:12px;padding:12px;margin-top:10px;">
 <p style="font-size:12px;color:#2E7DE8;">🦆 Wallet Duckhunt</p>
 <p id="addrHunt" style="font-size:11px;color:#fff;word-break:break-all;">0x1d8aD5221Fa6Ca95127b2C603b1Bcb0ccE5fd8eF</p>
 <button class="btn y" style="padding:8px;font-size:12px;" onclick="copyAddr('addrHunt')">📋 Copy</button>
-<a href="https://polygonscan.com/address/0x1d8aD5221Fa6Ca95127b2C603b1Bcb0ccE5fd8eF" target="_blank"><button class="btn b" style="padding:8px;font-size:12px;">🔍 Lihat di Polygonscan</button></a>
-</div>
+<a href="https://polygonscan.com/address/0x1d8aD5221Fa6Ca95127b2C603b1Bcb0ccE5fd8eF" target="_blank"><button class="btn b" style="padding:8px;font-size:12px;">🔍 Lihat di Polygonscan</button></a></div>
 <p id="copyWalletMsg" style="color:#2EB872;text-align:center;"></p>
 <p style="font-size:11px;text-align:center;">⚠️ Hati-hati penipuan! Cuma pakai wallet resmi di atas! Admin nggak pernah minta kirim ke wallet lain!</p>
 </div>
-<div style="background:radial-gradient(circle at 50% 0%, #12205F 0%, #070D2B 60%);border:2px solid #229ED9;border-radius:24px;padding:28px 18px 22px;text-align:center;margin-top:12px;box-shadow:0 0 30px rgba(46,157,255,.45);">
-<img src="Logo_20261223_082312_0000.png" style="width:220px;max-width:75%;border-radius:50%;border:6px solid #F5C344;box-shadow:0 0 40px rgba(245,195,68,.6)">
-<h2 style="font-size:38px;color:#F5D67A;margin-top:18px;text-shadow:0 3px 0 #8A6D00">Holder Bovika</h2>
-<p style="font-size:22px;color:#fff;margin-top:12px">Price 0.001 polygon</p>
-<p style="font-size:22px;color:#fff;margin-top:8px">Minimal Buy 10 Polygon</p>
-<div style="display:flex;align-items:center;gap:10px;margin:22px 10px;">
-<span style="flex:1;height:1px;background:linear-gradient(90deg,transparent,#F5C344,transparent)"></span>
-<span style="color:#F5C344">◆</span>
-<span style="flex:1;height:1px;background:linear-gradient(90deg,transparent,#F5C344,transparent)"></span>
-</div>
-<div style="background:#050D2B;border:2px solid #229ED9;border-radius:20px;padding:24px 16px;">
-<h2 style="font-size:22px;color:#fff;">💬 Hubungi Admin</h2>
+
+<div style="background:radial-gradient(circle at 50% 0%, #12205F 0%, #070D2B 60%);border:2px solid #229ED9;border-radius:24px;padding:28px 18px 22px;text-align:center;margin-top:12px;">
+<img src="Logo_20261223_082312_0000.png" style="width:220px;max-width:75%;border-radius:50%;border:6px solid #F5C344;">
+<h2 style="font-size:38px;color:#F5D67A;margin-top:18px;">Holder Bovika</h2>
+<p style="font-size:22px;margin-top:12px">Price 0.001 polygon</p>
+<p style="font-size:22px;margin-top:8px">Minimal Buy 10 Polygon</p>
+<div style="background:#050D2B;border:2px solid #229ED9;border-radius:20px;padding:24px 16px;margin-top:20px;">
+<h2 style="font-size:22px;">💬 Hubungi Admin</h2>
 <a href="https://t.me/bovikatokencommunity" target="_blank" style="text-decoration:none;"><div style="background:linear-gradient(180deg,#2EB6FF,#167DFF);color:#fff;font-size:22px;padding:18px;border-radius:16px;margin-top:18px;">✈️ Buka Telegram</div></a>
 </div>
 <p style="font-size:11px;color:#888;margin-top:16px;">© 2026 Bovika Token • DYOR</p>
 </div>
 </div>
-<script>
-var BLK='latest';
-function getNum(k){try{var n=Number(localStorage.getItem(k));return isNaN(n)?0:n}catch(e){return 0}}
-function setNum(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-var today=new Date().toDateString();
-var saldo=getNum('bvk_hunt');
-var tapCount=getNum('bvk_tap_'+today);
-var miningTotal=getNum('bvk_total_mining')*50;
-var miningCount=getNum('bvk_total_mining');
-var lastMining=getNum('bvk_last_mining_ts');
-var refClaimed=getNum('bvk_ref_claimed');
-var refUsed=localStorage.getItem('bvk_ref_used')||"";
-var DB="https://bovika-942b7-default-rtdb.asia-southeast1.firebasedatabase.app";
-var refCountOnline=0;
-async function ambilAffiliate(){
-if(!userAddr)return;
-try{
-var r=await fetch(DB+"/referrals/"+userAddr.toLowerCase()+".json");
-var j=await r.json();
-refCountOnline=j?Object.keys(j).length:0;
-updateRefUI();
-}catch(e){}
-}
-function getRefPending(){return Math.max(0,refCountOnline*5-refClaimed)}
-function updateRefUI(){
-var code=userAddr?userAddr:"BOVIKA";
-document.getElementById('refLink').textContent="https://bovikatoken.github.io/Bovika-token/?ref="+code;
-document.getElementById('refCount').textContent=refCountOnline+" Orang";
-document.getElementById('refEarn').textContent=getRefPending()+" BVK";
-document.getElementById('refSaldo').textContent=refClaimed;
-if(userAddr){document.getElementById('refInfo').textContent="Link kamu udah pakai alamat kamu! Bagikan! Tiap 1 teman join = +5 BVK!";}
-var btn=document.getElementById('claimRefBtn');
-if(getRefPending()>0){btn.disabled=false;btn.textContent="💰 Klaim "+getRefPending()+" BVK Affiliate!";}else{btn.disabled=true;btn.textContent="💰 Belum Ada Penghasilan - Bagikan Link!";}
-}
-function render(){
-document.getElementById('saldo').textContent=saldo;
-document.getElementById('saldo2').textContent=saldo;
-document.getElementById('hunt').textContent=Math.max(0,saldo-miningTotal-refClaimed);
-document.getElementById('mining').textContent=miningTotal;
-document.getElementById('tap').textContent=tapCount;
-document.getElementById('miningCount').textContent=miningCount+'x';
-document.getElementById('miningTotal').textContent=miningTotal+' BVK';
-if(tapCount>=10){document.getElementById('tapBtn').disabled=true;document.getElementById('tapBtn').textContent='🦆 Habis 10x! Besok Lagi!';document.getElementById('coinBtn').disabled=true;document.getElementById('tapInfo').textContent='Udah habis hari ini! Besok reset lagi!';}else{document.getElementById('tapInfo').textContent='Sisa '+(10-tapCount)+'x lagi hari ini!';}
-updateMiningTimer();updateRefUI();
-}
-function updateMiningTimer(){
-var btn=document.getElementById('miningBtn');var timer=document.getElementById('miningTimer');
-if(!lastMining){timer.textContent='Siap Mining!';btn.disabled=false;btn.textContent='⛏️ Mulai Mining';return;}
-var remain=24*60*60*1000-(Date.now()-lastMining);
-if(remain<=0){timer.textContent='Siap Mining!';btn.disabled=false;btn.textContent='⛏️ Mulai Mining';}else{var h=Math.floor(remain/3600000);var m=Math.floor((remain%3600000)/60000);var s=Math.floor((remain%60000)/1000);timer.textContent=h+' jam '+m+' mnt '+s+' dtk lagi!';btn.disabled=true;btn.textContent='⏳ Tunggu '+h+' Jam Lagi!';}
-}
-setInterval(updateMiningTimer,1000);
-function tap(){if(tapCount>=10){alert('Habis 10x hari ini! Besok lagi!');return;}tapCount++;saldo++;setNum('bvk_tap_'+today,tapCount);setNum('bvk_hunt',saldo);render();document.getElementById('msg').textContent='🦆 Kena! +1 BVK! Total: '+saldo+' BVK';}
-function mining(){var now=Date.now();if(now-lastMining<24*60*60*1000){alert('Mining cooldown! Tunggu besok!');return;}saldo=saldo+50;miningCount++;miningTotal=miningCount*50;lastMining=now;setNum('bvk_hunt',saldo);setNum('bvk_total_mining',miningCount);setNum('bvk_last_mining_ts',now);render();document.getElementById('miningMsg').textContent='⛏️ Mining +50 BVK!';alert('⛏️ Mining +50 BVK!');}
-function copyRef(){var link=document.getElementById('refLink').textContent;try{navigator.clipboard.writeText(link)}catch(e){}document.getElementById('copyMsg').textContent='✅ Link referral tersalin! Bagikan ke teman! '+link;}
-function copy(){copyRef();}
-function copyAddr(id){var txt=document.getElementById(id).textContent.trim();try{navigator.clipboard.writeText(txt)}catch(e){}document.getElementById('copyWalletMsg').textContent='✅ Alamat tersalin: '+txt;alert('✅ Alamat tersalin!\n'+txt);}
-function claimRef(){var pending=getRefPending();if(pending<=0){alert("Belum ada penghasilan! Bagikan link dulu!");return;}saldo+=pending;refClaimed+=pending;setNum('bvk_hunt',saldo);setNum('bvk_ref_claimed',refClaimed);render();document.getElementById('copyMsg').textContent='💰 Berhasil klaim '+pending+' BVK Affiliate! Masuk ke Saldo Game!';alert('💰 Klaim '+pending+' BVK Affiliate berhasil!');}
-async function useRefCode(){
-var code=document.getElementById('refCodeInput').value.trim();
-if(!code||!code.startsWith("0x")||code.length!==42){alert("Kode referral salah! Harus 0x... 42 karakter!");return;}
-if(!userAddr){alert("Konek / paste alamat wallet kamu dulu, baru pakai kode!");return;}
-if(refUsed){alert("Kamu udah pakai kode referral! Cuma bisa 1x!");return;}
-if(code.toLowerCase()===userAddr.toLowerCase()){alert("Nggak bisa pakai kode sendiri!");return;}
-try{
-var r=await fetch(DB+"/referrals/"+code.toLowerCase()+"/"+userAddr.toLowerCase()+".json",{method:"PUT",body:JSON.stringify(Date.now())});
-if(!r.ok){alert("Wallet ini udah pernah tercatat pakai kode referral!");return;}
-}catch(e){alert("Gagal nyambung ke database, coba lagi!");return;}
-saldo+=5;refUsed=code;localStorage.setItem('bvk_ref_used',code);setNum('bvk_hunt',saldo);render();
-document.getElementById('refCodeMsg').textContent='🎁 Berhasil! +5 BVK bonus referral!';
-alert('🎁 +5 BVK bonus referral!');
-}
-(function checkRef(){try{var p=new URLSearchParams(window.location.search);var ref=p.get('ref');if(ref&&ref!=="BOVIKA"){document.getElementById('refCodeInput').value=ref;document.getElementById('refCodeMsg').textContent='👋 Kamu datang dari link teman! Konek wallet dulu, terus klik Pakai Kode buat dapet +5 BVK!';}}catch(e){}})();
-var BVK_CA="0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89";
-var userAddr="";
-function shortAddr(a){return a.slice(0,6)+"..."+a.slice(-4);}
-function makeCallParams(toAddr,callData){
-  var arr=[];var o={};o.to=toAddr;o.data=callData;arr.push(o);arr.push(BLK);return arr;
-}
-async function connectWallet(){
-  if(window.ethereum){
-    try{
-      var accs=await window.ethereum.request({method:'eth_requestAccounts'});
-      userAddr=accs[0];
-      try{await window.ethereum.request({method:'wallet_switchEthereumChain',params:[{chainId:'0x89'}]})}catch(e){}
-      await loadWalletManual();
-      return;
-    }catch(e){ alert("Ditolak / gagal, pakai Paste Alamat di bawah!"); }
-  }
-  var box=document.getElementById('manualBox');
-  if(box){ box.style.display="block"; box.scrollIntoView({behavior:'smooth'}); document.getElementById('walletMsg').textContent="👇 Paste alamat wallet kamu di bawah, lalu klik Pakai Alamat!"; }
-}
-function pakaiAlamatManual(){
-  var manual=document.getElementById('manualAddr').value.trim();
-  if(!manual||!manual.startsWith("0x")||manual.length!==42){ alert("Alamat salah! Harus 0x... 42 karakter!"); return; }
-  userAddr=manual;
-  loadWalletManual();
-}
-async function loadWalletManual(){
-  if(!userAddr) return;
-  document.getElementById('walletStatus').textContent="✅ Alamat dimasukkan!";
-  document.getElementById('walletInfo').style.display="block";
-  document.getElementById('walletAddr').textContent=shortAddr(userAddr);
-  document.getElementById('connectBtn').style.display="none";
-  document.getElementById('disconnectBtn').style.display="block";
-  document.getElementById('walletMsg').textContent="✅ Lihat saldo untuk "+shortAddr(userAddr);
-  document.getElementById('walletPOL').textContent="⏳ Memuat...";
-  document.getElementById('walletBVK').textContent="⏳ Memuat...";
-  updateRefUI();
-  ambilAffiliate();
-  try{
-    var r=await fetch("https://polygon.blockscout.com/api/v2/addresses/"+userAddr);
-    var j=await r.json();
-    if(j && j.coin_balance){
-      var pol=Number(BigInt(j.coin_balance))/1e18;
-      document.getElementById('walletPOL').textContent=pol.toFixed(4)+" POL";
-    }else{ document.getElementById('walletPOL').textContent="0 POL"; }
-  }catch(e){ document.getElementById('walletPOL').textContent="Gagal - Coba Refresh"; }
-  var rpcList=["https://polygon-bor-rpc.publicnode.com","https://rpc.ankr.com/polygon","https://1rpc.io/matic","https://polygon-rpc.com"];
-  var bvkOK=false;
-  var data="0x70a08231"+"000000000000000000000000"+userAddr.slice(2).toLowerCase();
-  for(var i=0;i<rpcList.length && !bvkOK;i++){
-    try{
-      var rr=await fetch(rpcList[i],{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({jsonrpc:"2.0",id:2,method:"eth_call",params:makeCallParams(BVK_CA,data)})});
-      var jj=await rr.json();
-      if(jj && jj.result && jj.result!=="0x"){
-        var bvk=Number(BigInt(jj.result))/1e18;
-        document.getElementById('walletBVK').textContent=bvk.toLocaleString('id-ID')+" BVK";
-        bvkOK=true;
-      } else if(jj && jj.result==="0x"){
-        document.getElementById('walletBVK').textContent="0 BVK";
-        bvkOK=true;
-      }
-    }catch(e){}
-  }
-  if(!bvkOK){ document.getElementById('walletBVK').textContent="Gagal - Coba Refresh"; }
-}
-function disconnectWallet(){
-  userAddr="";refCountOnline=0;
-  document.getElementById('walletStatus').textContent="Belum terkonek!";
-  document.getElementById('walletInfo').style.display="none";
-  document.getElementById('connectBtn').style.display="block";
-  document.getElementById('disconnectBtn').style.display="none";
-  var box=document.getElementById('manualBox'); if(box) box.style.display="block";
-  document.getElementById('walletMsg').textContent="MetaMask • Paste Alamat • Polygon";
-  updateRefUI();
-}
-if(window.ethereum&&window.ethereum.selectedAddress){userAddr=window.ethereum.selectedAddress;loadWalletManual();}
-render();
-</script>
-  <div style="text-align:center;margin:20px">
-  <button id="mineBtn" style="background:#f59e0b;color:#fff;border:0;padding:14px 22px;border-radius:12px;font-size:17px;font-weight:bold">⛏️ Mine 50 BVK On-Chain</button>
-  <p id="mineStatus"></p>
-</div>
+<div style="position:fixed;bottom:4px;left:0;right:0;text-align:center;color:#fff;font-size:12px;z-index:9999;text-shadow:1px 1px 2px #000">Official Contact: bovikatoken@gmail.com</div>
+
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <script>
-const MINING = "0x64e88eb01CC046c82E02AC7e45f5d89Bf9caF9B1";
-const ABI = ["function mine()","function canMine(address) view returns (bool)","function nextMineTime(address) view returns (uint256)"];
-document.getElementById("mineBtn").onclick = async () => {
-  const s = document.getElementById("mineStatus");
-  try {
-    if (!window.ethereum) { s.textContent = "Buka website ini dari browser di dalam MetaMask / Trust Wallet ya"; return; }
-    await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]});
-    const provider = new ethers.BrowserProvider(window.ethereum);
-    const signer = await provider.getSigner();
-    const c = new ethers.Contract(MINING, ABI, signer);
-    if (!(await c.canMine(await signer.getAddress()))) { s.textContent = "⏳ Belum bisa, tunggu 24 jam dari mine terakhir"; return; }
-    s.textContent = "Konfirmasi di wallet...";
-    const tx = await c.mine();
-    s.textContent = "Transaksi terkirim, tunggu sebentar...";
-    await tx.wait();
-    s.textContent = "✅ Berhasil! 50 BVK masuk wallet kamu";
-  } catch(e) { s.textContent = "❌ Gagal / dibatalkan: " + (e.shortMessage || e.message); }
-};
-</script>
-  <div style="text-align:center;margin:20px">
-  <button id="duckBtn" style="background:#16a34a;color:#fff;border:0;padding:14px 22px;border-radius:12px;font-size:17px;font-weight:bold;margin:4px">🦆 Tap Duck +1 BVK</button>
-  <button id="checkinBtn" style="background:#dc2626;color:#fff;border:0;padding:14px 22px;border-radius:12px;font-size:17px;font-weight:bold;margin:4px">🔥 Check-in Harian</button>
-  <p id="duckStatus"></p>
-</div>
-<script>
-const DUCK = "0x1d8aD5221Fa6Ca95127b2C603b1Bcb0ccE5fd8eF";
-const DUCK_ABI = ["function tapDuck()","function checkin()","function getHuntLeft(address) view returns (uint256)","function getStreak(address) view returns (uint256)"];
-async function duckCall(fn, label) {
-  const s = document.getElementById("duckStatus");
-  try {
-    if (!window.ethereum) { s.textContent = "Buka website ini dari browser di dalam MetaMask / Trust Wallet ya"; return; }
-    await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]});
-    const provider = new ethers.BrowserProvider(window.ethereum);
-    const signer = await provider.getSigner();
-    const c = new ethers.Contract(DUCK, DUCK_ABI, signer);
-    s.textContent = "Konfirmasi di wallet...";
-    const tx = await c[fn]();
-    s.textContent = "Transaksi terkirim, tunggu sebentar...";
-    await tx.wait();
-    const left = await c.getHuntLeft(await signer.getAddress());
-    const streak = await c.getStreak(await signer.getAddress());
-    s.textContent = "✅ " + label + " berhasil! Sisa hunt hari ini: " + left + "x, streak: " + streak + " hari";
-  } catch(e) { s.textContent = "❌ Gagal: " + (e.shortMessage || e.reason || e.message); }
+const BVK="0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89";
+const MINING="0x64e88eb01CC046c82E02AC7e45f5d89Bf9caF9B1";
+const DUCK="0x1d8aD5221Fa6Ca95127b2C603b1Bcb0ccE5fd8eF";
+const DB="https://bovika-942b7-default-rtdb.asia-southeast1.firebasedatabase.app";
+const ERC20=["function balanceOf(address) view returns (uint256)"];
+const MINE_ABI=["function mine()","function canMine(address) view returns (bool)","function nextMineTime(address) view returns (uint256)"];
+const DUCK_ABI=["function tapDuck()","function checkin()","function getHuntLeft(address) view returns (uint256)","function getStreak(address) view returns (uint256)"];
+let userAddr="", refCountOnline=0, kodeAngka="";
+const $=id=>document.getElementById(id);
+const short=a=>a.slice(0,6)+"..."+a.slice(-4);
+function readProvider(){return new ethers.JsonRpcProvider("https://polygon-bor-rpc.publicnode.com");}
+async function signerOrWarn(msgId){
+  if(!window.ethereum){$(msgId).textContent="⚠️ Buka dari browser di dalam MetaMask / Trust Wallet ya";return null;}
+  await window.ethereum.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]});
+  const p=new ethers.BrowserProvider(window.ethereum);
+  const s=await p.getSigner(); userAddr=await s.getAddress(); return s;
 }
-document.getElementById("duckBtn").onclick = () => duckCall("tapDuck", "Tap Duck +1 BVK");
-document.getElementById("checkinBtn").onclick = () => duckCall("checkin", "Check-in");
+async function refresh(){
+  if(!userAddr)return;
+  $("walletStatus").textContent="✅ Terkonek: "+short(userAddr);
+  $("walletInfo").style.display="block"; $("walletAddr").textContent=short(userAddr);
+  $("connectBtn").style.display="none"; $("disconnectBtn").style.display="block";
+  updateRefUI(); ambilAffiliate(); daftarKode();
+  try{
+    const p=readProvider();
+    const bvk=new ethers.Contract(BVK,ERC20,p);
+    const duck=new ethers.Contract(DUCK,DUCK_ABI,p);
+    const mine=new ethers.Contract(MINING,MINE_ABI,p);
+    const [bal,pol,left,streak,can,next]=await Promise.all([
+      bvk.balanceOf(userAddr),p.getBalance(userAddr),
+      duck.getHuntLeft(userAddr),duck.getStreak(userAddr),
+      mine.canMine(userAddr),mine.nextMineTime(userAddr)]);
+    $("saldo").textContent=Number(ethers.formatEther(bal)).toLocaleString('id-ID');
+    $("walletPOL").textContent=Number(ethers.formatEther(pol)).toFixed(4)+" POL";
+    $("huntLeft").textContent=left; $("streak").textContent=streak;
+    $("tapInfo").textContent="Sisa hunt hari ini: "+left+"x";
+    $("tapBtn").disabled=(left==0);
+    $("tapBtn").textContent=left==0?"🦆 Habis! Besok Lagi!":"🦆 Tap Duck +1 BVK";
+    if(can){$("miningTimer").textContent="Siap Mining!";$("miningBtn").disabled=false;}
+    else{const d=new Date(Number(next)*1000);$("miningTimer").textContent="Bisa mining lagi: "+d.toLocaleString('id-ID');$("miningBtn").disabled=true;}
+  }catch(e){$("walletStatus").textContent="⚠️ Gagal memuat data, coba refresh";}
+}
+async function connectWallet(){
+  const s=await signerOrWarn("walletStatus");
+  if(s)refresh(); else $("manualBox").scrollIntoView({behavior:'smooth'});
+}
+function pakaiAlamatManual(){
+  const a=$("manualAddr").value.trim();
+  if(!/^0x[0-9a-fA-F]{40}$/.test(a)){alert("Alamat salah! Harus 0x... 42 karakter!");return;}
+  userAddr=a; refresh();
+}
+function disconnectWallet(){userAddr="";refCountOnline=0;kodeAngka="";$("saldo").textContent="0";$("huntLeft").textContent="-";$("streak").textContent="-";$("walletStatus").textContent="Belum terkonek!";$("walletInfo").style.display="none";$("connectBtn").style.display="block";$("disconnectBtn").style.display="none";updateRefUI();}
+async function callGame(contractAddr,abi,fn,msgId,okText){
+  if(!confirm("⛓️ Transaksi ON-CHAIN di Polygon!\n\nKamu akan bayar gas fee sekitar 0,01-0,04 POL dari wallet kamu.\nHadiah BVK langsung masuk wallet setelah transaksi berhasil.\n\nLanjut?"))return;
+  try{
+    const s=await signerOrWarn(msgId); if(!s)return;
+    const c=new ethers.Contract(contractAddr,abi,s);
+    $(msgId).textContent="Konfirmasi di wallet...";
+    const tx=await c[fn]();
+    $(msgId).textContent="Transaksi terkirim, tunggu sebentar...";
+    await tx.wait();
+    $(msgId).textContent="✅ "+okText;
+    refresh();
+  }catch(e){$(msgId).textContent="❌ Gagal: "+(e.shortMessage||e.reason||e.message);}
+}
+function tapDuck(){callGame(DUCK,DUCK_ABI,"tapDuck","msg","Tap Duck berhasil! +1 BVK masuk wallet");}
+function checkin(){callGame(DUCK,DUCK_ABI,"checkin","checkinMsg","Check-in berhasil! BVK masuk wallet");}
+function mining(){callGame(MINING,MINE_ABI,"mine","miningMsg","Mining berhasil! +50 BVK masuk wallet");}
+async function ambilAffiliate(){
+  if(!userAddr)return;
+  try{const r=await fetch(DB+"/referrals/"+userAddr.toLowerCase()+".json");const j=await r.json();
+  refCountOnline=j?Object.keys(j).length:0;updateRefUI();}catch(e){}
+}
+function buatKode(a){let h=0;for(let i=0;i<a.length;i++){h=(h*31+a.charCodeAt(i))>>>0}return String(100000+(h%900000));}
+async function daftarKode(){
+  if(!userAddr)return;
+  kodeAngka=buatKode(userAddr.toLowerCase());
+  try{
+    let r=await fetch(DB+"/codes/"+kodeAngka+".json");let j=await r.json();
+    while(j&&j!==userAddr.toLowerCase()){kodeAngka=String(Number(kodeAngka)+1);r=await fetch(DB+"/codes/"+kodeAngka+".json");j=await r.json();}
+    if(!j)await fetch(DB+"/codes/"+kodeAngka+".json",{method:"PUT",body:JSON.stringify(userAddr.toLowerCase())});
+  }catch(e){}
+  updateRefUI();
+}
+function updateRefUI(){
+  $("refLink").textContent=kodeAngka?"https://bovikatoken.xyz/?ref="+kodeAngka:"Konek wallet dulu ya";
+  $("refCount").textContent=refCountOnline+" Orang";
+  $("refEarn").textContent=(refCountOnline*5)+" Poin";
+  $("refPoin").textContent=refCountOnline*5;
+  if(kodeAngka)$("refInfo").textContent="Kode referral kamu: "+kodeAngka+" — bagikan linknya!";
+  else if(userAddr)$("refInfo").textContent="Membuat kode referral kamu...";
+}
+function copyRef(){if(!kodeAngka){alert("Konek wallet dulu!");return;}navigator.clipboard.writeText($("refLink").textContent).catch(()=>{});$("copyMsg").textContent="✅ Link referral tersalin!";}
+function copyAddr(id){const t=$(id).textContent.trim();navigator.clipboard.writeText(t).catch(()=>{});$("copyWalletMsg").textContent="✅ Alamat tersalin: "+t;}
+async function useRefCode(){
+  const code=$("refCodeInput").value.trim();
+  if(!/^[0-9]{6}$/.test(code)){alert("Kode referral salah! Harus 6 angka!");return;}
+  if(!userAddr){alert("Konek / paste alamat wallet kamu dulu!");return;}
+  if(localStorage.getItem('bvk_ref_used')){alert("Kamu udah pakai kode referral! Cuma bisa 1x!");return;}
+  let pemilik="";
+  try{const r=await fetch(DB+"/codes/"+code+".json");pemilik=await r.json();}catch(e){}
+  if(!pemilik){alert("Kode tidak ditemukan! Cek lagi angkanya!");return;}
+  if(pemilik===userAddr.toLowerCase()){alert("Nggak bisa pakai kode sendiri!");return;}
+  try{
+    const r=await fetch(DB+"/referrals/"+pemilik+"/"+userAddr.toLowerCase()+".json",{method:"PUT",body:JSON.stringify(Date.now())});
+    if(!r.ok){alert("Wallet ini udah pernah tercatat!");return;}
+  }catch(e){alert("Gagal nyambung ke database, coba lagi!");return;}
+  localStorage.setItem('bvk_ref_used',code);
+  $("refCodeMsg").textContent="🎁 Berhasil! Temanmu dapet +5 Poin!";
+}
+(function(){try{const ref=new URLSearchParams(location.search).get('ref');
+  if(ref&&/^[0-9]{6}$/.test(ref)){$("refCodeInput").value=ref;$("refCodeMsg").textContent="👋 Kamu datang dari link teman! Konek wallet, lalu klik Pakai Kode!";}}catch(e){}})();
+if(window.ethereum&&window.ethereum.selectedAddress){userAddr=window.ethereum.selectedAddress;refresh();}
+updateRefUI();
 </script>
-<div style="position:fixed;bottom:4px;left:0;right:0;text-align:center;color:#fff;font-size:12px;z-index:9999;text-shadow:1px 1px 2px #000">Official Contact: bovikatoken@gmail.com</div>
 </body>
 </html>

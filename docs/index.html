@@ -82,12 +82,14 @@ input{font-family:inherit;font-size:13px;width:100%;padding:6px;border-radius:8p
 </div>
 <button class="btn y" id="connectBtn" onclick="connectWallet()">👛 Connect Wallet</button>
 <button class="btn" id="disconnectBtn" onclick="disconnectWallet()" style="display:none;background:#444;color:#fff;">❌ Disconnect</button>
+<a class="btn b" href="https://link.trustwallet.com/open_url?coin_id=966&url=https://bovikatoken.github.io/Bovika-token/">🛡️ Buka di Trust Wallet</a>
+<a class="btn" style="background:#f6851b;color:#fff;" href="https://metamask.app.link/dapp/bovikatoken.github.io/Bovika-token/">🦊 Buka di MetaMask</a>
 <div id="manualBox" style="margin:5px auto 0;background:#12042e;border:1px dashed #a855f7;border-radius:9px;padding:6px;">
 <p style="font-size:11px;">👛 Atau paste alamat buat lihat saldo (0x...):</p>
 <input id="manualAddr" placeholder="0x...">
 <button class="btn y" onclick="pakaiAlamatManual()">✅ Lihat Saldo Alamat Ini</button>
 </div>
-<p style="font-size:10px;margin-top:4px;">⚠️ Buat Tap / Mining / Check-in, buka dari browser di dalam MetaMask atau Trust Wallet. CA: 0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89</p>
+<p style="font-size:10px;margin-top:4px;">⚠️ Buat Tap / Mining / Check-in, klik tombol Buka di Trust Wallet / MetaMask di atas, lalu Connect Wallet di dalamnya. CA: 0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89</p>
 <div class="wp">
 <a href="https://github.com/bovikatoken/Whitepaper-Bovikatoken_english-version" target="_blank" style="text-decoration:none;"><button style="background:#fff;color:#000;">🇬🇧 Whitepaper - English</button></a>
 <a href="https://github.com/bovikatoken/Whitepaper_bovika-token" target="_blank" style="text-decoration:none;"><button style="background:#a855f7;color:#fff;">🇮🇩 Whitepaper - Indonesia</button></a>
@@ -222,11 +224,16 @@ function getInjected(){if(window.ethereum)return window.ethereum;if(window.trust
 function readProvider(){const inj=getInjected();return inj?new ethers.BrowserProvider(inj):new ethers.JsonRpcProvider("https://1rpc.io/matic");}
 async function signerOrWarn(msgId){
   const inj=getInjected();
-  if(!inj){$(msgId).textContent="⚠️ Wallet tidak terbaca. Tutup halaman ini, buka lagi dari menu DApps/Browser di Trust Wallet, pilih jaringan Polygon dulu ya";return null;}
+  if(!inj){$(msgId).textContent="⚠️ Wallet tidak terbaca di browser ini. Klik tombol Buka di Trust Wallet / Buka di MetaMask di bawah ya";return null;}
+  try{
+    const acc=await inj.request({method:"eth_requestAccounts"});
+    if(acc&&acc[0])userAddr=acc[0];
+  }catch(e){$(msgId).textContent="⚠️ Izin konek ditolak / error: "+(e.message||e);return null;}
   try{await inj.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]});}catch(e){}
-  try{await inj.request({method:"eth_requestAccounts"});}catch(e){}
-  const p=new ethers.BrowserProvider(inj);
-  const s=await p.getSigner(); userAddr=await s.getAddress(); return s;
+  try{
+    const p=new ethers.BrowserProvider(inj);
+    const s=await p.getSigner(); userAddr=await s.getAddress(); return s;
+  }catch(e){$(msgId).textContent="⚠️ Error konek: "+(e.shortMessage||e.message||e);return null;}
 }
 async function refresh(){
   if(!userAddr)return;
@@ -261,7 +268,7 @@ async function refresh(){
     }
   }catch(e){$("walletStatus").textContent="⚠️ Error: "+(e.shortMessage||e.message);}
 }
-async function connectWallet(){const s=await signerOrWarn("walletStatus");if(s)refresh();else $("manualBox").scrollIntoView({behavior:'smooth'});}
+async function connectWallet(){const s=await signerOrWarn("walletStatus");if(s)refresh();}
 function pakaiAlamatManual(){
   const a=$("manualAddr").value.trim();
   if(!/^0x[0-9a-fA-F]{40}$/.test(a)){alert("Alamat salah! Harus 0x... 42 karakter!");return;}

@@ -51,6 +51,9 @@ input{font-family:inherit;font-size:13px;width:100%;padding:6px;border-radius:8p
 .nav .tengah span{font-size:20px}
 .wp{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-top:5px}
 .wp button{border:0;border-radius:20px;padding:5px 10px;font-size:11px;cursor:pointer;font-family:inherit;font-weight:700}
+.notice{background:#3b0764;border:2px solid #facc15;border-radius:12px;padding:10px;margin-top:6px}
+.notice h3{color:#facc15;font-size:16px;margin-bottom:4px}
+.notice p{color:#fff !important;font-size:13px !important;text-align:left}
 @media(min-width:700px){.wrap{max-width:700px}h1{font-size:27px}}
 </style>
 </head>
@@ -74,6 +77,23 @@ input{font-family:inherit;font-size:13px;width:100%;padding:6px;border-radius:8p
 <h2 style="font-size:19px;margin-top:3px;">Bovika <span style="color:#c084fc;">Duck Hunter!</span></h2>
 <div class="badges"><span>🦆 Tap +1 BVK</span><span>⛏️ Mining +50 BVK</span><span>🔥 Check-in +1 s/d 50 BVK</span></div>
 <p style="margin-top:5px;">⛓️ <b style="color:#2EB872;">100% ON-CHAIN di Polygon!</b> Semua hadiah langsung masuk wallet, tercatat di Polygonscan!<br>Tap max 10x/hari | Mining 1x/24 jam | Check-in tiap hari, hari ke-3 dapet 5 BVK, hari ke-7 dapet 50 BVK!<br>⚠️ Setiap Tap, Mining &amp; Check-in butuh <b style="color:#e9d5ff;">gas fee POL</b> kecil (sekitar 0,01-0,08 POL) dibayar dari wallet kamu sendiri.</p>
+
+<!-- PEMBERITAHUAN: muncul hanya kalau dibuka dari Chrome / browser biasa -->
+<div class="notice" id="noticeBrowser" style="display:none;">
+<h3>⚠️ BUKA LEWAT BROWSER WALLET!</h3>
+<p>Website ini <b>TIDAK BISA</b> konek wallet dari Chrome / browser biasa / WhatsApp.</p>
+<p style="margin-top:5px;">Caranya:<br>
+1️⃣ Klik tombol <b>Salin Link</b> di bawah<br>
+2️⃣ Buka aplikasi wallet kamu (Trust Wallet / MetaMask / dll)<br>
+3️⃣ Masuk menu <b>Browser / DApps</b> di dalam wallet<br>
+4️⃣ Paste link-nya, lalu klik <b>Connect Wallet</b> di sana</p>
+<button class="btn y" onclick="copyLinkWeb()">📋 Salin Link Bovika</button>
+<p id="copyLinkMsg" style="color:#2EB872 !important;text-align:center;"></p>
+<p style="font-size:11px !important;margin-top:4px;text-align:center;">bovikatoken.github.io/Bovika-token/</p>
+</div>
+
+<!-- AREA CONNECT: muncul hanya kalau dibuka dari browser wallet -->
+<div id="walletArea" style="display:none;">
 <p id="walletStatus" style="margin-top:5px;">Belum terkonek! Konek wallet biar saldo kelihatan!</p>
 <div id="walletInfo" style="display:none;text-align:left;margin:4px auto 0;">
 <div class="row"><span>Alamat:</span><b id="walletAddr" style="font-size:11px;">-</b></div>
@@ -82,21 +102,19 @@ input{font-family:inherit;font-size:13px;width:100%;padding:6px;border-radius:8p
 </div>
 <button class="btn y" id="connectBtn" onclick="connectWallet()">👛 Connect Wallet</button>
 <button class="btn" id="disconnectBtn" onclick="disconnectWallet()" style="display:none;background:#444;color:#fff;">❌ Disconnect</button>
-<div class="grid2" style="margin-top:4px;">
-<a class="btn b" href="https://link.trustwallet.com/open_url?coin_id=966&url=https://bovikatoken.github.io/Bovika-token/">🛡️ Trust Wallet</a>
-<a class="btn" style="background:#f6851b;color:#fff;" href="https://metamask.app.link/dapp/bovikatoken.github.io/Bovika-token/">🦊 MetaMask</a>
-<a class="btn" style="background:#0052ff;color:#fff;" href="https://www.tokenpocket.pro/en/download/app">💙 TokenPocket</a>
-<a class="btn" style="background:#000;color:#fff;border:1px solid #a855f7;" href="https://www.okx.com/web3">⬛ OKX Wallet</a>
-<a class="btn" style="background:#00f0ff;color:#000;" href="https://web3.bitget.com/">🟦 Bitget Wallet</a>
-<a class="btn" style="background:#4a3aff;color:#fff;" href="https://www.safepal.com/">🟪 SafePal</a>
 </div>
-<p style="font-size:10px;margin-top:4px;">Jika tidak bisa masuk ke website atau anda mempunyai Wallet lain: coppy alamat bovika lalu buka di menu Browser/DApps di wallet kamu, paste link bovikatoken.github.io/Bovika-token/ lalu Connect Wallet</p>
+
 <div id="manualBox" style="margin:5px auto 0;background:#12042e;border:1px dashed #a855f7;border-radius:9px;padding:6px;">
 <p style="font-size:11px;">👛 Atau paste alamat buat lihat saldo (0x...):</p>
 <input id="manualAddr" placeholder="0x...">
 <button class="btn y" onclick="pakaiAlamatManual()">✅ Lihat Saldo Alamat Ini</button>
+<div id="walletInfoManual" style="display:none;text-align:left;margin:4px auto 0;">
+<div class="row"><span>Alamat:</span><b id="walletAddrManual" style="font-size:11px;">-</b></div>
+<div class="row"><span>💜 Saldo POL:</span><b id="walletPOLManual" style="color:#c084fc;">0 POL</b></div>
+<div class="row"><span>🦆 Saldo BVK:</span><b id="saldoHomeManual" style="color:#e9d5ff;">0 BVK</b></div>
 </div>
-<p style="font-size:10px;margin-top:4px;">⚠️ Buat Tap / Mining / Check-in, buka dari wallet kamu lalu Connect Wallet di dalamnya. CA: 0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89</p>
+</div>
+<p style="font-size:10px;margin-top:4px;">⚠️ Buat Tap / Mining / Check-in, buka dari browser wallet kamu lalu Connect Wallet di dalamnya. CA: 0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89</p>
 <div class="wp">
 <a href="https://github.com/bovikatoken/Whitepaper-Bovikatoken_english-version" target="_blank" style="text-decoration:none;"><button style="background:#fff;color:#000;">🇬🇧 Whitepaper - English</button></a>
 <a href="https://github.com/bovikatoken/Whitepaper_bovika-token" target="_blank" style="text-decoration:none;"><button style="background:#a855f7;color:#fff;">🇮🇩 Whitepaper - Indonesia</button></a>
@@ -122,7 +140,7 @@ input{font-family:inherit;font-size:13px;width:100%;padding:6px;border-radius:8p
 <div><b id="streak">-</b><span>🔥 Streak<br>Check-in</span></div>
 <div><b id="refPoin">0</b><span>👥 Poin<br>Affiliate</span></div>
 </div>
-<p style="font-size:11px;margin-top:6px;">Belum terkonek? Konek dulu di menu Home.</p>
+<p style="font-size:11px;margin-top:6px;">Belum terkonek? Buka lewat browser wallet, konek di menu Home.</p>
 </div>
 <div class="card" style="text-align:left;">
 <h2 style="text-align:center;">👥 Affiliate</h2>
@@ -213,6 +231,10 @@ function bukaPage(nama,btn){
  if(btn)btn.classList.add('aktif');
  window.scrollTo(0,0);
 }
+function copyLinkWeb(){
+ navigator.clipboard.writeText("https://bovikatoken.github.io/Bovika-token/").catch(()=>{});
+ document.getElementById("copyLinkMsg").textContent="✅ Link tersalin! Paste di Browser/DApps wallet kamu";
+}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <script>
@@ -236,6 +258,12 @@ function getInjected(){
   if(window.bitkeep&&window.bitkeep.ethereum)list.push(window.bitkeep.ethereum);
   return list.find(p=>p&&typeof p.request==="function"&&p.selectedAddress)||list.find(p=>p&&typeof p.request==="function")||null;
 }
+function cekBrowser(){
+  const diWallet=!!getInjected();
+  $("noticeBrowser").style.display=diWallet?"none":"block";
+  $("walletArea").style.display=diWallet?"block":"none";
+  return diWallet;
+}
 async function pastikanPolygon(inj){
   try{await inj.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]});}
   catch(e){
@@ -248,7 +276,7 @@ async function pastikanPolygon(inj){
 }
 async function signerOrWarn(msgId){
   const inj=getInjected();
-  if(!inj){$(msgId).textContent="⚠️ Wallet tidak terbaca. Buka link ini dari menu Browser/DApps di dalam Trust Wallet/MetaMask, jangan dari Chrome/WhatsApp.";return null;}
+  if(!inj){cekBrowser();$(msgId).textContent="⚠️ Buka lewat Browser/DApps di dalam wallet, bukan Chrome.";bukaPage('home',document.querySelector('.nav button'));return null;}
   try{
     const acc=await inj.request({method:"eth_requestAccounts"});
     if(!acc||!acc[0])throw new Error("Tidak ada akun yang dipilih di wallet.");
@@ -265,10 +293,13 @@ async function signerOrWarn(msgId){
 function readProvider(){return new ethers.JsonRpcProvider("https://polygon-bor-rpc.publicnode.com");}
 async function refresh(){
   if(!userAddr)return;
-  $("walletStatus").textContent=(modeManual?"👀 Mode lihat saldo: ":"✅ Terkonek: ")+short(userAddr);
-  $("walletInfo").style.display="block";$("walletAddr").textContent=short(userAddr);
-  $("connectBtn").style.display=modeManual?"block":"none";
-  $("disconnectBtn").style.display="block";
+  if(!modeManual){
+    $("walletStatus").textContent="✅ Terkonek: "+short(userAddr);
+    $("walletInfo").style.display="block";$("walletAddr").textContent=short(userAddr);
+    $("connectBtn").style.display="none";$("disconnectBtn").style.display="block";
+  }else{
+    $("walletInfoManual").style.display="block";$("walletAddrManual").textContent=short(userAddr);
+  }
   updateRefUI();ambilAffiliate();daftarKode();
   try{
     const p=readProvider();
@@ -277,9 +308,11 @@ async function refresh(){
     const mine=new ethers.Contract(MINING,MINE_ABI,p);
     const r=await Promise.all([bvk.balanceOf(userAddr),p.getBalance(userAddr),duck.getHuntLeft(userAddr),duck.getStreak(userAddr),duck.lastCheckinDay(userAddr),mine.canMine(userAddr).catch(()=>true),mine.lastMine(userAddr).catch(()=>0)]);
     const bal=r[0],pol=r[1],left=r[2],streak=r[3],lastDay=r[4],can=r[5],last=r[6];
-    $("saldo").textContent=Number(ethers.formatEther(bal)).toLocaleString('id-ID');
-    $("saldoHome").textContent=Number(ethers.formatEther(bal)).toLocaleString('id-ID')+" BVK";
-    $("walletPOL").textContent=Number(ethers.formatEther(pol)).toFixed(4)+" POL";
+    const saldoTxt=Number(ethers.formatEther(bal)).toLocaleString('id-ID');
+    const polTxt=Number(ethers.formatEther(pol)).toFixed(4)+" POL";
+    $("saldo").textContent=saldoTxt;
+    $("saldoHome").textContent=saldoTxt+" BVK";$("walletPOL").textContent=polTxt;
+    $("saldoHomeManual").textContent=saldoTxt+" BVK";$("walletPOLManual").textContent=polTxt;
     $("huntLeft").textContent=left;$("streak").textContent=streak;
     $("tapInfo").textContent="Sisa hunt hari ini: "+left+"x";
     $("tapBtn").disabled=(left==0);
@@ -287,13 +320,14 @@ async function refresh(){
     aturTombolCheckin(Number(lastDay)===Math.floor(Date.now()/1000/86400));
     if(can){$("miningTimer").textContent="Siap Mining!";$("miningBtn").disabled=false;}
     else{const sisa=Math.max(0,Number(last)+86400-Math.floor(Date.now()/1000));$("miningTimer").textContent="⏳ Cooldown! Mining lagi dalam "+Math.floor(sisa/3600)+" jam "+Math.floor((sisa%3600)/60)+" menit";$("miningBtn").disabled=true;}
-  }catch(e){$("walletStatus").textContent="⚠️ Gagal baca saldo, refresh halaman. "+(e.shortMessage||e.message||"");}
+  }catch(e){if(!modeManual)$("walletStatus").textContent="⚠️ Gagal baca saldo, refresh halaman.";}
 }
 async function connectWallet(){$("walletStatus").textContent="⏳ Membuka wallet... setujui di pop-up wallet ya";const s=await signerOrWarn("walletStatus");if(s)refresh();}
 function pakaiAlamatManual(){const a=$("manualAddr").value.trim();if(!/^0x[0-9a-fA-F]{40}$/.test(a)){alert("Alamat salah! Harus 0x... 42 karakter!");return;}userAddr=a;modeManual=true;refresh();}
-function disconnectWallet(){userAddr="";modeManual=false;refCountOnline=0;kodeAngka="";$("saldo").textContent="0";$("saldoHome").textContent="0 BVK";$("huntLeft").textContent="-";$("streak").textContent="-";$("walletStatus").textContent="Belum terkonek!";$("walletInfo").style.display="none";$("connectBtn").style.display="block";$("disconnectBtn").style.display="none";aturTombolCheckin(false);updateRefUI();}
+function disconnectWallet(){userAddr="";modeManual=false;refCountOnline=0;kodeAngka="";$("saldo").textContent="0";$("saldoHome").textContent="0 BVK";$("huntLeft").textContent="-";$("streak").textContent="-";$("walletStatus").textContent="Belum terkonek!";$("walletInfo").style.display="none";$("walletInfoManual").style.display="none";$("connectBtn").style.display="block";$("disconnectBtn").style.display="none";aturTombolCheckin(false);updateRefUI();}
 async function callGame(contractAddr,abi,fn,msgId,okText){
-  if(modeManual){$(msgId).textContent="⚠️ Ini mode lihat saldo. Buat transaksi, klik Connect Wallet dari dalam aplikasi wallet.";return;}
+  if(!getInjected()){$(msgId).textContent="⚠️ Buka lewat Browser/DApps di dalam wallet, bukan Chrome. Lihat pemberitahuan di Home.";return;}
+  if(modeManual){$(msgId).textContent="⚠️ Ini mode lihat saldo. Klik Connect Wallet dulu di Home.";return;}
   if(!confirm("⛓️ Transaksi ON-CHAIN di Polygon!\n\nGas fee sekitar 0,01-0,08 POL dari wallet kamu.\nHadiah BVK langsung masuk wallet.\n\nLanjut?"))return;
   try{
     const s=await signerOrWarn(msgId);if(!s)return;
@@ -351,6 +385,9 @@ async function useRefCode(){
 }
 (function(){try{const ref=new URLSearchParams(location.search).get('ref');if(ref&&/^[0-9]{6}$/.test(ref)){$("refCodeInput").value=ref;$("refCodeMsg").textContent="👋 Kamu datang dari link teman! Konek wallet, lalu klik Pakai Kode!";}}catch(e){}})();
 (async function(){
+  cekBrowser();
+  // Wallet kadang telat inject, cek ulang
+  setTimeout(cekBrowser,800);setTimeout(cekBrowser,2000);
   const inj=getInjected();if(!inj){updateRefUI();return;}
   try{const acc=await inj.request({method:"eth_accounts"});if(acc&&acc[0]){userAddr=acc[0];refresh();}}catch(e){}
   if(inj.on){

@@ -218,10 +218,10 @@ const MINING="0x64e88eb01CC046c82E02AC7e45f5d89Bf9caF9B1";
 const DUCK="0x1d8aD5221Fa6Ca95127b2C603b1Bcb0ccE5fd8eF";
 const DB="https://bovika-942b7-default-rtdb.asia-southeast1.firebasedatabase.app";
 const RPCS=["https://polygon-rpc.com","https://1rpc.io/matic","https://polygon-bor-rpc.publicnode.com","https://rpc.ankr.com/polygon"];
-const ERC20=["function balanceOf(address) view returns (uint256)","function decimals() view returns (uint8)"];
+const ERC20=["function balanceOf(address) view returns (uint256)"];
 const MINE_ABI=["function mine()","function canMine(address) view returns (bool)","function lastMine(address) view returns (uint256)"];
 const DUCK_ABI=["function tapDuck()","function checkin()","function getHuntLeft(address) view returns (uint256)","function getStreak(address) view returns (uint256)","function lastCheckinDay(address) view returns (uint256)"];
-let userAddr="",refCountOnline=0,kodeAngka="",modeManual=false;
+let userAddr="",refCountOnline=0,kodeAngka="",modeManual=false,sedangRefresh=false,saldoBerhasil=false;
 const $=id=>document.getElementById(id);
 const short=a=>a.slice(0,6)+"..."+a.slice(-4);
 function aturTombolCheckin(sudah){$("checkinBtn").disabled=sudah;$("checkinBtn").textContent=sudah?"✅ Sudah Check-in Hari Ini, Besok Lagi!":"🔥 Check-in Sekarang";}
@@ -258,7 +258,6 @@ async function signerOrWarn(msgId){
     return s;
   }catch(e){$(msgId).textContent="⚠️ "+(e.code===4001?"Konek ditolak di wallet. Klik Connect lagi lalu Setujui.":(e.shortMessage||e.message||e));return null;}
 }
-// Coba semua RPC sampai ada yang berhasil
 async function bacaOnChain(){
   let errTerakhir=null;
   for(const rpc of RPCS){
@@ -267,7 +266,6 @@ async function bacaOnChain(){
       const bvk=new ethers.Contract(BVK,ERC20,p);
       const duck=new ethers.Contract(DUCK,DUCK_ABI,p);
       const mine=new ethers.Contract(MINING,MINE_ABI,p);
-      // saldo wajib berhasil, sisanya boleh gagal sendiri-sendiri
       const bal=await bvk.balanceOf(userAddr);
       const pol=await p.getBalance(userAddr);
       const sisa=await Promise.allSettled([duck.getHuntLeft(userAddr),duck.getStreak(userAddr),duck.lastCheckinDay(userAddr),mine.canMine(userAddr),mine.lastMine(userAddr)]);
@@ -278,15 +276,17 @@ async function bacaOnChain(){
   throw errTerakhir||new Error("Semua RPC gagal");
 }
 async function refresh(){
-  if(!userAddr)return;
+  if(!userAddr||sedangRefresh)return;
+  sedangRefresh=true;
   if(!modeManual){
-    $("walletStatus").textContent="✅ Terkonek: "+short(userAddr)+" • membaca saldo...";
+    if(!saldoBerhasil)$("walletStatus").textContent="✅ Terkonek: "+short(userAddr)+" • membaca saldo...";
     $("walletInfo").style.display="block";$("walletAddr").textContent=short(userAddr);
     $("connectBtn").style.display="none";$("disconnectBtn").style.display="block";
   }else{$("walletInfoManual").style.display="block";$("walletAddrManual").textContent=short(userAddr);}
   updateRefUI();ambilAffiliate();daftarKode();
   try{
     const d=await bacaOnChain();
+    saldoBerhasil=true;
     const saldoTxt=Number(ethers.formatEther(d.bal)).toLocaleString('id-ID');
     const polTxt=Number(ethers.formatEther(d.pol)).toFixed(4)+" POL";
     $("saldo").textContent=saldoTxt;
@@ -299,11 +299,16 @@ async function refresh(){
     if(d.can){$("miningTimer").textContent="Siap Mining!";$("miningBtn").disabled=false;}
     else{const sisa=Math.max(0,Number(d.last)+86400-Math.floor(Date.now()/1000));$("miningTimer").textContent="⏳ Cooldown! Mining lagi dalam "+Math.floor(sisa/3600)+" jam "+Math.floor((sisa%3600)/60)+" menit";$("miningBtn").disabled=true;}
     if(!modeManual)$("walletStatus").textContent="✅ Terkonek: "+short(userAddr);
-  }catch(e){if(!modeManual)$("walletStatus").textContent="⚠️ Gagal baca saldo, klik Disconnect lalu Connect lagi.";}
+  }catch(e){
+    if(!modeManual&&!saldoBerhasil)$("walletStatus").textContent="⏳ Membaca saldo, tunggu sebentar...";
+    setTimeout(function(){sedangRefresh=false;refresh();},3000);
+    return;
+  }
+  sedangRefresh=false;
 }
 async function connectWallet(){$("walletStatus").textContent="⏳ Membuka wallet... setujui di pop-up wallet ya";const s=await signerOrWarn("walletStatus");if(s)refresh();}
-function pakaiAlamatManual(){const a=$("manualAddr").value.trim();if(!/^0x[0-9a-fA-F]{40}$/.test(a)){alert("Alamat salah! Harus 0x... 42 karakter!");return;}userAddr=a;modeManual=true;refresh();}
-function disconnectWallet(){userAddr="";modeManual=false;refCountOnline=0;kodeAngka="";$("saldo").textContent="0";$("saldoHome").textContent="0 BVK";$("huntLeft").textContent="-";$("streak").textContent="-";$("walletStatus").textContent="Belum terkonek!";$("walletInfo").style.display="none";$("walletInfoManual").style.display="none";$("connectBtn").style.display="block";$("disconnectBtn").style.display="none";aturTombolCheckin(false);updateRefUI();}
+function pakaiAlamatManual(){const a=$("manualAddr").value.trim();if(!/^0x[0-9a-fA-F]{40}$/.test(a)){alert("Alamat salah! Harus 0x... 42 karakter!");return;}userAddr=a;modeManual=true;saldoBerhasil=false;refresh();}
+function disconnectWallet(){userAddr="";modeManual=false;saldoBerhasil=false;refCountOnline=0;kodeAngka="";$("saldo").textContent="0";$("saldoHome").textContent="0 BVK";$("huntLeft").textContent="-";$("streak").textContent="-";$("walletStatus").textContent="Belum terkonek!";$("walletInfo").style.display="none";$("walletInfoManual").style.display="none";$("connectBtn").style.display="block";$("disconnectBtn").style.display="none";aturTombolCheckin(false);updateRefUI();}
 async function callGame(contractAddr,abi,fn,msgId,okText){
   if(!getInjected()){$(msgId).textContent="⚠️ Buka lewat Browser/DApps di dalam wallet, bukan Chrome.";return;}
   if(modeManual){$(msgId).textContent="⚠️ Ini mode lihat saldo. Klik Connect Wallet dulu di Home.";return;}
@@ -368,7 +373,7 @@ async function useRefCode(){
   const inj=getInjected();if(!inj){updateRefUI();return;}
   try{const acc=await inj.request({method:"eth_accounts"});if(acc&&acc[0]){userAddr=acc[0];refresh();}}catch(e){}
   if(inj.on){
-    inj.on("accountsChanged",function(a){if(a&&a[0]){userAddr=a[0];modeManual=false;refresh();}else disconnectWallet();});
+    inj.on("accountsChanged",function(a){if(a&&a[0]){userAddr=a[0];modeManual=false;saldoBerhasil=false;refresh();}else disconnectWallet();});
     inj.on("chainChanged",function(){location.reload();});
   }
   updateRefUI();

@@ -4,35 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BOVIKA TOKEN - DUCK HUNTER</title>
-<link rel="icon" type="image/jpeg" sizes="32x32" href="IMG-20261231-WA5420.jpg?v=6">
-<link rel="icon" type="image/jpeg" sizes="192x192" href="IMG-20261231-WA9831.jpg?v=6">
-<link rel="shortcut icon" href="IMG-20261231-WA5420.jpg?v=6">
-<link rel="apple-touch-icon" href="IMG-20261231-WA9831.jpg?v=6">
+<link rel="icon" type="image/jpeg" sizes="32x32" href="IMG-20261231-WA5420.jpg?v=7">
+<link rel="icon" type="image/jpeg" sizes="192x192" href="IMG-20261231-WA9831.jpg?v=7">
+<link rel="shortcut icon" href="IMG-20261231-WA5420.jpg?v=7">
+<link rel="apple-touch-icon" href="IMG-20261231-WA9831.jpg?v=7">
 <meta name="theme-color" content="#12042e">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:radial-gradient(600px 300px at 50% -60px,rgba(168,85,247,.32),transparent),radial-gradient(500px 260px at 50% 112%,rgba(168,85,247,.16),transparent),#12042e;color:#fff;font-family:'Archivo Narrow','Arial Narrow',Arial,sans-serif;text-align:center;letter-spacing:.3px;padding:10px 10px 96px}
 .wrap{max-width:480px;margin:0 auto}
-
-/* LOGO EMBOSS 3D */
 .logo{width:82px;height:82px;object-fit:cover;border-radius:50%;display:block;margin:10px auto 4px;padding:4px;background:conic-gradient(from 210deg,#581c87,#e9d5ff,#3b0764,#a855f7,#581c87);box-shadow:0 22px 38px rgba(0,0,0,.75),0 8px 0 #2a0650,0 0 52px rgba(168,85,247,.75),inset 0 3px 5px rgba(255,255,255,.9),inset 0 -8px 14px rgba(0,0,0,.7);animation:logoFloat 3s ease-in-out infinite}
 @keyframes logoFloat{0%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}100%{transform:translateY(0) rotate(-2deg)}}
-
-/* TULISAN BOVIKA TOKEN 3D */
 h1{font-size:34px;letter-spacing:2px;line-height:1.08;font-weight:900;margin-top:8px;background:linear-gradient(180deg,#ffffff 0%,#f3e8ff 28%,#c084fc 55%,#7e22ce 82%,#e9d5ff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 2px 0 #581c87) drop-shadow(0 5px 0 #3b0764) drop-shadow(0 10px 18px rgba(0,0,0,.75)) drop-shadow(0 0 26px rgba(168,85,247,.55))}
 .sub{color:#e9d5ff;font-size:13px;margin-top:6px;letter-spacing:.6px}
-.sos{display:flex;gap:9px;justify-content:center;margin:14px 0 6px;flex-wrap:nowrap}
-.sos a{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff;border:1px solid rgba(216,180,254,.85);box-shadow:0 7px 0 #2a0650,0 14px 24px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .08s,box-shadow .08s}
-.sos a:active{transform:translateY(4px);box-shadow:0 3px 0 #2a0650,0 8px 16px rgba(0,0,0,.55)}
-.sos a img{width:100%;height:100%;object-fit:cover}
-
-/* KARTU 3D, JARAK LONGGAR */
+.sos{display:flex;gap:10px;justify-content:center;margin:16px 0 8px;flex-wrap:nowrap;perspective:600px}
+.sos a{position:relative;width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(155deg,#ffffff,#d8b4fe);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 0 #2a0650,0 16px 26px rgba(0,0,0,.65),inset 0 2px 3px rgba(255,255,255,.95),inset 0 -6px 10px rgba(88,28,135,.45);transform:rotateX(14deg);transition:transform .1s,box-shadow .1s}
+.sos a::after{content:"";position:absolute;left:0;right:0;top:0;height:52%;background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0));border-radius:14px 14px 50% 50%;pointer-events:none;z-index:2}
+.sos a:active{transform:rotateX(0deg) translateY(5px);box-shadow:0 3px 0 #2a0650,0 8px 16px rgba(0,0,0,.55),inset 0 2px 3px rgba(255,255,255,.9)}
+.sos a img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);filter:drop-shadow(0 3px 3px rgba(0,0,0,.45)) saturate(1.15)}
+.sos a.tg{box-shadow:0 8px 0 #0b4f6c,0 16px 26px rgba(0,0,0,.65),0 0 18px rgba(42,171,238,.75),inset 0 2px 3px rgba(255,255,255,.95)}
+.sos a.ig{box-shadow:0 8px 0 #7a103f,0 16px 26px rgba(0,0,0,.65),0 0 18px rgba(225,48,108,.75),inset 0 2px 3px rgba(255,255,255,.95)}
+.sos a.fb{box-shadow:0 8px 0 #0d2f6b,0 16px 26px rgba(0,0,0,.65),0 0 18px rgba(24,119,242,.75),inset 0 2px 3px rgba(255,255,255,.95)}
+.sos a.x{box-shadow:0 8px 0 #000000,0 16px 26px rgba(0,0,0,.7),0 0 18px rgba(255,255,255,.55),inset 0 2px 3px rgba(255,255,255,.95)}
+.sos a.tt{box-shadow:0 8px 0 #083f3a,0 16px 26px rgba(0,0,0,.65),0 0 18px rgba(37,244,238,.7),inset 0 2px 3px rgba(255,255,255,.95)}
+.sos a.th{box-shadow:0 8px 0 #2a0650,0 16px 26px rgba(0,0,0,.65),0 0 18px rgba(192,132,252,.8),inset 0 2px 3px rgba(255,255,255,.95)}
 .card{background:linear-gradient(155deg,#3b0f73,#17063a 65%);border:1px solid rgba(192,132,252,.8);border-radius:18px;padding:16px 15px;margin:16px 0;box-shadow:0 18px 34px rgba(0,0,0,.65),0 4px 0 rgba(88,28,135,.65),inset 0 1px 0 rgba(243,232,255,.4),inset 0 -16px 26px rgba(0,0,0,.5)}
 .card h2{font-size:18px;margin-bottom:6px;color:#f3e8ff;line-height:1.15;text-shadow:0 2px 0 #3b0764,0 6px 14px rgba(0,0,0,.6)}
 .card p{font-size:13px;color:#e9d5ff;line-height:1.5}
-
-/* SEMUA TOMBOL 3D */
 .btn{display:block;width:100%;padding:12px;border:0;border-radius:14px;font-size:14.5px;margin-top:11px;cursor:pointer;font-family:inherit;font-weight:700;text-decoration:none;text-align:center;transition:transform .08s,box-shadow .08s}
 .btn:active{transform:translateY(5px)}
 .y{background:linear-gradient(180deg,#f3e8ff 0%,#c084fc 48%,#9333ea 100%);color:#2e1065;box-shadow:0 7px 0 #581c87,0 15px 26px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.9)}
@@ -46,8 +45,6 @@ h1{font-size:34px;letter-spacing:2px;line-height:1.08;font-weight:900;margin-top
 .btn:disabled{background:linear-gradient(180deg,#666,#444);color:#bbb;cursor:not-allowed;box-shadow:0 4px 0 #222}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid2 .btn{margin-top:0;font-size:13px;padding:11px 2px}
-
-/* KOIN BEBEK EMBOSS 3D */
 .coin{width:140px;height:140px;border-radius:50%;border:none;background:conic-gradient(from 210deg,#581c87,#e9d5ff,#3b0764,#a855f7,#581c87);margin:16px auto;padding:7px;cursor:pointer;box-shadow:0 26px 42px rgba(0,0,0,.75),0 10px 0 #2a0650,0 0 58px rgba(168,85,247,.75),inset 0 3px 5px rgba(255,255,255,.9),inset 0 -9px 15px rgba(0,0,0,.7);transition:transform .08s,box-shadow .08s;animation:logoFloat 3s ease-in-out infinite}
 .coin:active{transform:translateY(7px);box-shadow:0 12px 24px rgba(0,0,0,.7),0 3px 0 #2a0650,0 0 40px rgba(168,85,247,.7)}
 .coin img{width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:inset 0 -16px 26px rgba(0,0,0,.6)}
@@ -66,8 +63,6 @@ input{font-family:inherit;font-size:14px;width:100%;padding:11px;border-radius:1
 .donutHole{width:102px;height:102px;background:linear-gradient(155deg,#2a0a5e,#12042e);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1;box-shadow:inset 0 6px 14px rgba(0,0,0,.8),0 1px 0 rgba(243,232,255,.3)}
 .addr{font-size:11px;color:#fff;word-break:break-all;background:#12042e;padding:9px;border-radius:11px;margin-top:6px;text-align:left;box-shadow:inset 0 4px 10px rgba(0,0,0,.75)}
 .page{display:none}.page.aktif{display:block}
-
-/* MENU BAWAH 3D */
 .nav{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(180deg,#2a0a5e,#0d0330);border-top:1px solid rgba(192,132,252,.85);display:flex;z-index:999;padding:7px 6px 11px;box-shadow:0 -14px 30px rgba(0,0,0,.7),inset 0 1px 0 rgba(243,232,255,.35)}
 .nav button{flex:1;background:none;border:0;color:#c4b5fd;margin:0;padding:3px 0;font-size:11.5px;font-family:inherit;font-weight:700;cursor:pointer}
 .nav button span{display:block;font-size:20px;line-height:1.25}
@@ -85,20 +80,20 @@ input{font-family:inherit;font-size:14px;width:100%;padding:11px;border-radius:1
 </head>
 <body>
 <div class="wrap">
-<img class="logo" src="Logo_20261223_082312_0000.png" alt="Logo Bovika">
+<img class="logo" src="IMG-20261231-WA9831.jpg?v=7" alt="Logo Bovika">
 <h1>BOVIKA TOKEN</h1>
 <div class="sub">Duck Hunter • Polygon • 100% On-Chain</div>
 <div class="sos">
-<a href="https://t.me/bovikatokencommunity" target="_blank"><img src="images%20(3).jpeg"></a>
-<a href="https://www.instagram.com/bovikatoken" target="_blank"><img src="images.jpeg"></a>
-<a href="https://www.facebook.com/profile.php?id=61597502653076" target="_blank"><img src="images%20(1).jpeg"></a>
-<a href="https://x.com/bovikatoken" target="_blank"><img src="images.png"></a>
-<a href="https://vm.tiktok.com/ZS9anmNwDUatC-Zp51z/" target="_blank"><img src="images%20(2).jpeg"></a>
-<a href="https://www.threads.com/@bovikatoken" target="_blank"><img src="images%20(1).png"></a>
+<a class="tg" href="https://t.me/bovikatokencommunity" target="_blank"><img src="images%20(3).jpeg" alt="Telegram"></a>
+<a class="ig" href="https://www.instagram.com/bovikatoken" target="_blank"><img src="images.jpeg" alt="Instagram"></a>
+<a class="fb" href="https://www.facebook.com/profile.php?id=61597502653076" target="_blank"><img src="images%20(1).jpeg" alt="Facebook"></a>
+<a class="x" href="https://x.com/bovikatoken" target="_blank"><img src="images.png" alt="X"></a>
+<a class="tt" href="https://vm.tiktok.com/ZS9anmNwDUatC-Zp51z/" target="_blank"><img src="images%20(2).jpeg" alt="TikTok"></a>
+<a class="th" href="https://www.threads.com/@bovikatoken" target="_blank"><img src="images%20(1).png" alt="Threads"></a>
 </div>
 <div class="page aktif" id="page-home">
 <div class="card">
-<img class="bigLogo" src="Logo_20261223_082312_0000.png" alt="Bovika">
+<img class="bigLogo" src="IMG-20261231-WA9831.jpg?v=7" alt="Bovika">
 <h2 style="font-size:21px;margin-top:8px;">Bovika <span style="color:#c084fc;">Duck Hunter!</span></h2>
 <div class="badges"><span>🦆 Tap +1 BVK</span><span>⛏️ Mining +50 BVK</span><span>🔥 Check-in +1 s/d 50 BVK</span></div>
 <p style="margin-top:11px;">⛓️ <b style="color:#2EB872;">100% ON-CHAIN di Polygon!</b> Semua hadiah langsung masuk wallet, tercatat di Polygonscan!<br>Tap max 10x/hari | Mining 1x/24 jam | Check-in tiap hari, hari ke-3 dapet 5 BVK, hari ke-7 dapet 50 BVK!<br>⚠️ Setiap Tap, Mining &amp; Check-in butuh <b style="color:#e9d5ff;">gas fee POL</b> kecil (sekitar 0,01-0,08 POL) dibayar dari wallet kamu sendiri.</p>
@@ -137,7 +132,7 @@ input{font-family:inherit;font-size:14px;width:100%;padding:11px;border-radius:1
 </div>
 </div>
 <div class="card">
-<img class="bigLogo holderLogo" src="Logo_20261223_082312_0000.png">
+<img class="bigLogo holderLogo" src="IMG-20261231-WA9831.jpg?v=7">
 <h2 style="font-size:21px;margin-top:8px;color:#c084fc;">Holder Bovika</h2>
 <p style="font-size:15px;color:#fff;">Price 0.001 polygon</p>
 <p style="font-size:15px;color:#fff;">Minimal Buy 10 Polygon</p>
@@ -206,7 +201,7 @@ input{font-family:inherit;font-size:14px;width:100%;padding:11px;border-radius:1
 <div class="page" id="page-reward">
 <div class="card">
 <h2>🦆 Tap Bebek Hunt!</h2>
-<button class="coin" onclick="tapDuck()"><img src="Logo_20261223_082312_0000.png"></button>
+<button class="coin" onclick="tapDuck()"><img src="IMG-20261231-WA9831.jpg?v=7"></button>
 <p id="tapInfo">Sisa hunt: konek wallet dulu</p>
 <button class="btn y" id="tapBtn" onclick="tapDuck()">🦆 Tap Duck +1 BVK</button>
 <p id="msg" style="color:#2EB872;"></p>

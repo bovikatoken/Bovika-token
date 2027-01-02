@@ -14,65 +14,50 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:radial-gradient(600px 300px at 50% -60px,rgba(168,85,247,.32),transparent),radial-gradient(500px 260px at 50% 112%,rgba(168,85,247,.16),transparent),#12042e;color:#fff;font-family:'Archivo Narrow','Arial Narrow',Arial,sans-serif;text-align:center;letter-spacing:.3px;padding:10px 10px 96px}
 .wrap{max-width:480px;margin:0 auto}
-.logo{width:82px;height:82px;object-fit:cover;border-radius:50%;display:block;margin:10px auto 4px;padding:4px;background:conic-gradient(from 210deg,#581c87,#e9d5ff,#3b0764,#a855f7,#581c87);box-shadow:0 22px 38px rgba(0,0,0,.75),0 8px 0 #2a0650,0 0 52px rgba(168,85,247,.75),inset 0 3px 5px rgba(255,255,255,.9),inset 0 -8px 14px rgba(0,0,0,.7);animation:logoFloat 3s ease-in-out infinite}
+.logo{width:82px;height:82px;object-fit:cover;border-radius:50%;display:block;margin:10px auto 4px;padding:4px;background:conic-gradient(from 210deg,#581c87,#e9d5ff,#3b0764,#a855f7,#581c87);box-shadow:0 22px 38px rgba(0,0,0,.75),0 8px 0 #2a0650,0 0 52px rgba(168,85,247,.75);animation:logoFloat 3s ease-in-out infinite}
 @keyframes logoFloat{0%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}100%{transform:translateY(0) rotate(-2deg)}}
-h1{font-size:34px;letter-spacing:2px;line-height:1.08;font-weight:900;margin-top:8px;background:linear-gradient(180deg,#ffffff 0%,#f3e8ff 28%,#c084fc 55%,#7e22ce 82%,#e9d5ff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 2px 0 #581c87) drop-shadow(0 5px 0 #3b0764) drop-shadow(0 10px 18px rgba(0,0,0,.75)) drop-shadow(0 0 26px rgba(168,85,247,.55))}
+h1{font-size:34px;letter-spacing:2px;line-height:1.08;font-weight:900;margin-top:8px;background:linear-gradient(180deg,#fff 0%,#f3e8ff 28%,#c084fc 55%,#7e22ce 82%,#e9d5ff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 2px 0 #581c87) drop-shadow(0 5px 0 #3b0764) drop-shadow(0 10px 18px rgba(0,0,0,.75))}
 .sub{color:#e9d5ff;font-size:13px;margin-top:6px;letter-spacing:.6px}
-.sos{display:flex;gap:10px;justify-content:center;margin:16px 0 8px;flex-wrap:nowrap;perspective:600px}
-.sos a{position:relative;width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(155deg,#ffffff,#d8b4fe);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 0 #2a0650,0 16px 26px rgba(0,0,0,.65),inset 0 2px 3px rgba(255,255,255,.95),inset 0 -6px 10px rgba(88,28,135,.45);transform:rotateX(14deg);transition:transform .1s,box-shadow .1s}
-.sos a::after{content:"";position:absolute;left:0;right:0;top:0;height:52%;background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0));border-radius:14px 14px 50% 50%;pointer-events:none;z-index:2}
-.sos a:active{transform:rotateX(0deg) translateY(5px);box-shadow:0 3px 0 #2a0650,0 8px 16px rgba(0,0,0,.55),inset 0 2px 3px rgba(255,255,255,.9)}
-.sos a img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);filter:drop-shadow(0 3px 3px rgba(0,0,0,.45)) saturate(1.15)}
-.sos a.tg{box-shadow:0 8px 0 #0b4f6c,0 16px 26px rgba(0,0,0,.65),0 0 18px rgba(42,171,238,.75),inset 0 2px 3px rgba(255,255,255,.95)}
-.sos a.ig{box-shadow:0 8px 0 #7a103f,0 16px 26px rgba(0,0,0,.65),0 0 18px rgba(225,48,108,.75),inset 0 2px 3px rgba(255,255,255,.95)}
-.sos a.fb{box-shadow:0 8px 0 #0d2f6b,0 16px 26px rgba(0,0,0,.65),0 0 18px rgba(24,119,242,.75),inset 0 2px 3px rgba(255,255,255,.95)}
-.sos a.x{box-shadow:0 8px 0 #000000,0 16px 26px rgba(0,0,0,.7),0 0 18px rgba(255,255,255,.55),inset 0 2px 3px rgba(255,255,255,.95)}
-.sos a.tt{box-shadow:0 8px 0 #083f3a,0 16px 26px rgba(0,0,0,.65),0 0 18px rgba(37,244,238,.7),inset 0 2px 3px rgba(255,255,255,.95)}
-.sos a.th{box-shadow:0 8px 0 #2a0650,0 16px 26px rgba(0,0,0,.65),0 0 18px rgba(192,132,252,.8),inset 0 2px 3px rgba(255,255,255,.95)}
-.card{background:linear-gradient(155deg,#3b0f73,#17063a 65%);border:1px solid rgba(192,132,252,.8);border-radius:18px;padding:16px 15px;margin:16px 0;box-shadow:0 18px 34px rgba(0,0,0,.65),0 4px 0 rgba(88,28,135,.65),inset 0 1px 0 rgba(243,232,255,.4),inset 0 -16px 26px rgba(0,0,0,.5)}
-.card h2{font-size:18px;margin-bottom:6px;color:#f3e8ff;line-height:1.15;text-shadow:0 2px 0 #3b0764,0 6px 14px rgba(0,0,0,.6)}
+.sos{display:flex;gap:10px;justify-content:center;margin:16px 0 8px;flex-wrap:nowrap}
+.sos a{width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(155deg,#fff,#d8b4fe);border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 0 #2a0650,0 16px 26px rgba(0,0,0,.65)}
+.sos a img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.card{background:linear-gradient(155deg,#3b0f73,#17063a 65%);border:1px solid rgba(192,132,252,.8);border-radius:18px;padding:16px 15px;margin:16px 0;box-shadow:0 18px 34px rgba(0,0,0,.65),0 4px 0 rgba(88,28,135,.65)}
+.card h2{font-size:18px;margin-bottom:6px;color:#f3e8ff;line-height:1.15}
 .card p{font-size:13px;color:#e9d5ff;line-height:1.5}
-.btn{display:block;width:100%;padding:12px;border:0;border-radius:14px;font-size:14.5px;margin-top:11px;cursor:pointer;font-family:inherit;font-weight:700;text-decoration:none;text-align:center;transition:transform .08s,box-shadow .08s}
+.btn{display:block;width:100%;padding:12px;border:0;border-radius:14px;font-size:14.5px;margin-top:11px;cursor:pointer;font-family:inherit;font-weight:700;text-decoration:none;text-align:center}
 .btn:active{transform:translateY(5px)}
-.y{background:linear-gradient(180deg,#f3e8ff 0%,#c084fc 48%,#9333ea 100%);color:#2e1065;box-shadow:0 7px 0 #581c87,0 15px 26px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.9)}
-.y:active{box-shadow:0 2px 0 #581c87,0 8px 16px rgba(0,0,0,.55)}
-.g{background:linear-gradient(180deg,#7bf0b2,#2EB872 55%,#1e8a54);color:#fff;box-shadow:0 7px 0 #0f5c36,0 15px 26px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.8)}
-.g:active{box-shadow:0 2px 0 #0f5c36,0 8px 16px rgba(0,0,0,.55)}
-.b{background:linear-gradient(180deg,#8fc2ff,#2E7DE8 55%,#1c5cb8);color:#fff;box-shadow:0 7px 0 #123f7d,0 15px 26px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.8)}
-.b:active{box-shadow:0 2px 0 #123f7d,0 8px 16px rgba(0,0,0,.55)}
-.r{background:linear-gradient(180deg,#ff9a9a,#dc2626 55%,#b91c1c);color:#fff;box-shadow:0 7px 0 #7f1d1d,0 15px 26px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.8)}
-.r:active{box-shadow:0 2px 0 #7f1d1d,0 8px 16px rgba(0,0,0,.55)}
+.y{background:linear-gradient(180deg,#f3e8ff,#c084fc 48%,#9333ea);color:#2e1065;box-shadow:0 7px 0 #581c87,0 15px 26px rgba(0,0,0,.6)}
+.g{background:linear-gradient(180deg,#7bf0b2,#2EB872 55%,#1e8a54);color:#fff;box-shadow:0 7px 0 #0f5c36,0 15px 26px rgba(0,0,0,.6)}
+.b{background:linear-gradient(180deg,#8fc2ff,#2E7DE8 55%,#1c5cb8);color:#fff;box-shadow:0 7px 0 #123f7d,0 15px 26px rgba(0,0,0,.6)}
+.r{background:linear-gradient(180deg,#ff9a9a,#dc2626 55%,#b91c1c);color:#fff;box-shadow:0 7px 0 #7f1d1d,0 15px 26px rgba(0,0,0,.6)}
 .btn:disabled{background:linear-gradient(180deg,#666,#444);color:#bbb;cursor:not-allowed;box-shadow:0 4px 0 #222}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid2 .btn{margin-top:0;font-size:13px;padding:11px 2px}
-.coin{width:140px;height:140px;border-radius:50%;border:none;background:conic-gradient(from 210deg,#581c87,#e9d5ff,#3b0764,#a855f7,#581c87);margin:16px auto;padding:7px;cursor:pointer;box-shadow:0 26px 42px rgba(0,0,0,.75),0 10px 0 #2a0650,0 0 58px rgba(168,85,247,.75),inset 0 3px 5px rgba(255,255,255,.9),inset 0 -9px 15px rgba(0,0,0,.7);transition:transform .08s,box-shadow .08s;animation:logoFloat 3s ease-in-out infinite}
-.coin:active{transform:translateY(7px);box-shadow:0 12px 24px rgba(0,0,0,.7),0 3px 0 #2a0650,0 0 40px rgba(168,85,247,.7)}
-.coin img{width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:inset 0 -16px 26px rgba(0,0,0,.6)}
+.coin{width:140px;height:140px;border-radius:50%;border:none;background:conic-gradient(from 210deg,#581c87,#e9d5ff,#3b0764,#a855f7,#581c87);margin:16px auto;padding:7px;cursor:pointer;box-shadow:0 26px 42px rgba(0,0,0,.75),0 10px 0 #2a0650,0 0 58px rgba(168,85,247,.75);animation:logoFloat 3s ease-in-out infinite}
+.coin img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .row{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px dashed #7e22ce;text-align:left;gap:8px}
-.affBox{background:#12042e;border:1px dashed #c084fc;border-radius:13px;padding:11px;margin-top:10px;box-shadow:inset 0 4px 10px rgba(0,0,0,.7)}
+.affBox{background:#12042e;border:1px dashed #c084fc;border-radius:13px;padding:11px;margin-top:10px}
 .dashGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:12px}
-.dashGrid div{background:linear-gradient(155deg,#2a0a5e,#12042e);border:1px solid rgba(192,132,252,.75);border-radius:13px;padding:10px 6px;box-shadow:0 10px 20px rgba(0,0,0,.55),0 3px 0 rgba(88,28,135,.6),inset 0 1px 0 rgba(243,232,255,.35)}
+.dashGrid div{background:linear-gradient(155deg,#2a0a5e,#12042e);border:1px solid rgba(192,132,252,.75);border-radius:13px;padding:10px 6px}
 .dashGrid b{font-size:18px;display:block;color:#f3e8ff}.dashGrid span{font-size:11px;color:#e9d5ff}
 .badges{display:flex;gap:7px;justify-content:center;margin-top:10px;flex-wrap:wrap}
-.badges span{background:linear-gradient(180deg,#3b0f73,#1e0748);border:1px solid rgba(192,132,252,.85);border-radius:20px;padding:5px 11px;font-size:11.5px;color:#f3e8ff;box-shadow:0 5px 0 #2a0650,0 10px 18px rgba(0,0,0,.5),inset 0 1px 0 rgba(243,232,255,.4)}
-input{font-family:inherit;font-size:14px;width:100%;padding:11px;border-radius:12px;border:1px solid rgba(192,132,252,.85);background:linear-gradient(180deg,#0a0220,#1e0748);color:#fff;margin-top:7px;box-shadow:inset 0 5px 12px rgba(0,0,0,.85),0 1px 0 rgba(243,232,255,.18);outline:none}
-.bigLogo{width:74px;height:74px;object-fit:cover;border-radius:50%;padding:4px;background:conic-gradient(from 210deg,#581c87,#e9d5ff,#3b0764,#a855f7,#581c87);box-shadow:0 18px 32px rgba(0,0,0,.7),0 7px 0 #2a0650,0 0 42px rgba(168,85,247,.7),inset 0 2px 4px rgba(255,255,255,.9)}
-.holderLogo{width:80px;height:80px}
-.saldoBig{font-size:38px;font-weight:bold;color:#e9d5ff;line-height:1.15;text-shadow:0 2px 0 #581c87,0 5px 0 #3b0764,0 10px 20px rgba(0,0,0,.7),0 0 28px rgba(168,85,247,.6)}
-.donut3d{width:180px;height:180px;border-radius:50%;position:relative;margin:0 auto;background:conic-gradient(#a855f7 0% 60%,#2EB872 60% 80%,#7dd3fc 80% 92%,#FF4444 92% 100%);box-shadow:0 24px 38px rgba(0,0,0,.75),0 9px 0 rgba(42,6,80,.85),0 0 48px rgba(168,85,247,.55),inset 0 8px 14px rgba(255,255,255,.5),inset 0 -12px 20px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
-.donutHole{width:102px;height:102px;background:linear-gradient(155deg,#2a0a5e,#12042e);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:1;box-shadow:inset 0 6px 14px rgba(0,0,0,.8),0 1px 0 rgba(243,232,255,.3)}
-.addr{font-size:11px;color:#fff;word-break:break-all;background:#12042e;padding:9px;border-radius:11px;margin-top:6px;text-align:left;box-shadow:inset 0 4px 10px rgba(0,0,0,.75)}
+.badges span{background:linear-gradient(180deg,#3b0f73,#1e0748);border:1px solid rgba(192,132,252,.85);border-radius:20px;padding:5px 11px;font-size:11.5px;color:#f3e8ff}
+input{font-family:inherit;font-size:14px;width:100%;padding:11px;border-radius:12px;border:1px solid rgba(192,132,252,.85);background:#0a0220;color:#fff;margin-top:7px;outline:none}
+.bigLogo{width:74px;height:74px;object-fit:cover;border-radius:50%;padding:4px;background:conic-gradient(from 210deg,#581c87,#e9d5ff,#3b0764,#a855f7,#581c87);box-shadow:0 18px 32px rgba(0,0,0,.7),0 7px 0 #2a0650,0 0 42px rgba(168,85,247,.7)}
+.saldoBig{font-size:38px;font-weight:bold;color:#e9d5ff;line-height:1.15;text-shadow:0 2px 0 #581c87,0 5px 0 #3b0764,0 10px 20px rgba(0,0,0,.7)}
+.donut3d{width:180px;height:180px;border-radius:50%;margin:0 auto;background:conic-gradient(#a855f7 0% 60%,#2EB872 60% 80%,#7dd3fc 80% 92%,#FF4444 92% 100%);box-shadow:0 24px 38px rgba(0,0,0,.75),0 0 48px rgba(168,85,247,.55);display:flex;align-items:center;justify-content:center}
+.donutHole{width:102px;height:102px;background:linear-gradient(155deg,#2a0a5e,#12042e);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.addr{font-size:11px;color:#fff;word-break:break-all;background:#12042e;padding:9px;border-radius:11px;margin-top:6px;text-align:left}
 .page{display:none}.page.aktif{display:block}
-.nav{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(180deg,#2a0a5e,#0d0330);border-top:1px solid rgba(192,132,252,.85);display:flex;z-index:999;padding:7px 6px 11px;box-shadow:0 -14px 30px rgba(0,0,0,.7),inset 0 1px 0 rgba(243,232,255,.35)}
-.nav button{flex:1;background:none;border:0;color:#c4b5fd;margin:0;padding:3px 0;font-size:11.5px;font-family:inherit;font-weight:700;cursor:pointer}
+.nav{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(180deg,#2a0a5e,#0d0330);border-top:1px solid rgba(192,132,252,.85);display:flex;z-index:999;padding:7px 6px 11px}
+.nav button{flex:1;background:none;border:0;color:#c4b5fd;padding:3px 0;font-size:11.5px;font-family:inherit;font-weight:700;cursor:pointer}
 .nav button span{display:block;font-size:20px;line-height:1.25}
-.nav button.aktif{color:#fff;text-shadow:0 0 16px rgba(192,132,252,.95)}
-.nav .tengah{flex:0 0 66px;height:66px;margin-top:-30px;border-radius:50%;background:conic-gradient(from 210deg,#581c87,#f3e8ff,#3b0764,#a855f7,#581c87);color:#2e1065;font-size:10.5px;font-weight:900;border:none;padding:4px;box-shadow:0 18px 30px rgba(0,0,0,.75),0 7px 0 #2a0650,0 0 38px rgba(168,85,247,.8),inset 0 2px 4px rgba(255,255,255,.9)}
+.nav button.aktif{color:#fff}
+.nav .tengah{flex:0 0 66px;height:66px;margin-top:-30px;border-radius:50%;background:conic-gradient(from 210deg,#581c87,#f3e8ff,#3b0764,#a855f7,#581c87);color:#2e1065;font-size:10.5px;font-weight:900;padding:4px;box-shadow:0 18px 30px rgba(0,0,0,.75),0 7px 0 #2a0650}
 .nav .tengah span{font-size:23px}
 .wp{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.wp button{border:0;border-radius:20px;padding:9px 15px;font-size:12px;cursor:pointer;font-family:inherit;font-weight:700;box-shadow:0 6px 0 rgba(0,0,0,.65),0 12px 22px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.7);transition:transform .08s}
-.wp button:active{transform:translateY(4px)}
-.notice{background:linear-gradient(155deg,#4a0d8f,#2a0650);border:2px solid #facc15;border-radius:16px;padding:15px;margin-top:12px;box-shadow:0 18px 34px rgba(0,0,0,.65),0 4px 0 rgba(120,90,0,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.wp button{border:0;border-radius:20px;padding:9px 15px;font-size:12px;cursor:pointer;font-family:inherit;font-weight:700}
+.notice{background:linear-gradient(155deg,#4a0d8f,#2a0650);border:2px solid #facc15;border-radius:16px;padding:15px;margin-top:12px}
 .notice h3{color:#facc15;font-size:17px;margin-bottom:6px}
 .notice p{color:#fff !important;font-size:13.5px !important;text-align:left;line-height:1.55}
 @media(min-width:700px){.wrap{max-width:700px}h1{font-size:42px}.logo{width:96px;height:96px}}
@@ -84,13 +69,29 @@ input{font-family:inherit;font-size:14px;width:100%;padding:11px;border-radius:1
 <h1>BOVIKA TOKEN</h1>
 <div class="sub">Duck Hunter • Polygon • 100% On-Chain</div>
 <div class="sos">
-<a class="tg" href="https://t.me/bovikatokencommunity" target="_blank"><img src="images%20(3).jpeg" alt="Telegram"></a>
-<a class="ig" href="https://www.instagram.com/bovikatoken" target="_blank"><img src="images.jpeg" alt="Instagram"></a>
-<a class="fb" href="https://www.facebook.com/profile.php?id=61597502653076" target="_blank"><img src="images%20(1).jpeg" alt="Facebook"></a>
-<a class="x" href="https://x.com/bovikatoken" target="_blank"><img src="images.png" alt="X"></a>
-<a class="tt" href="https://vm.tiktok.com/ZS9anmNwDUatC-Zp51z/" target="_blank"><img src="images%20(2).jpeg" alt="TikTok"></a>
-<a class="th" href="https://www.threads.com/@bovikatoken" target="_blank"><img src="images%20(1).png" alt="Threads"></a>
+<a href="https://t.me/bovikatokencommunity" target="_blank"><img src="images%20(3).jpeg" alt="Telegram"></a>
+<a href="https://www.instagram.com/bovikatoken" target="_blank"><img src="images.jpeg" alt="Instagram"></a>
+<a href="https://www.facebook.com/profile.php?id=61597502653076" target="_blank"><img src="images%20(1).jpeg" alt="Facebook"></a>
+<a href="https://x.com/bovikatoken" target="_blank"><img src="images.png" alt="X"></a>
+<a href="https://vm.tiktok.com/ZS9anmNwDUatC-Zp51z/" target="_blank"><img src="images%20(2).jpeg" alt="TikTok"></a>
+<a href="https://www.threads.com/@bovikatoken" target="_blank"><img src="images%20(1).png" alt="Threads"></a>
 </div>
+
+<div class="card">
+<h2>📈 Chart Harga BVK Live</h2>
+<p style="font-size:12px;">1 BVK = 0,001 POL • Mengikuti harga POL di exchange</p>
+<div class="saldoBig" style="font-size:30px;">$<span id="bvkUsd">-</span></div>
+<p style="font-size:13px;">Harga POL: $<span id="polUsd">-</span> • <span id="bvkChange">-</span></p>
+<canvas id="bvkChart" width="440" height="200" style="width:100%;margin-top:10px;"></canvas>
+<div class="grid2" style="margin-top:10px;">
+<button class="btn y" onclick="loadChart('1m')">1 Menit</button>
+<button class="btn y" onclick="loadChart('1h')">1 Jam</button>
+<button class="btn y" onclick="loadChart('1d')">1 Hari</button>
+<button class="btn y" onclick="loadChart('1w')">1 Minggu</button>
+</div>
+<p id="chartMsg" style="font-size:11px;margin-top:8px;"></p>
+</div>
+
 <div class="page aktif" id="page-home">
 <div class="card">
 <img class="bigLogo" src="IMG-20261231-WA9831.jpg?v=7" alt="Bovika">
@@ -113,9 +114,9 @@ input{font-family:inherit;font-size:14px;width:100%;padding:11px;border-radius:1
 <div class="row"><span>🦆 Saldo BVK Kamu:</span><b id="saldoHome" style="color:#e9d5ff;">0 BVK</b></div>
 </div>
 <button class="btn y" id="connectBtn" onclick="connectWallet()">👛 Connect Wallet</button>
-<button class="btn" id="disconnectBtn" onclick="disconnectWallet()" style="display:none;background:linear-gradient(180deg,#777,#444);color:#fff;box-shadow:0 7px 0 #222,0 15px 26px rgba(0,0,0,.6)">❌ Disconnect</button>
+<button class="btn" id="disconnectBtn" onclick="disconnectWallet()" style="display:none;background:linear-gradient(180deg,#777,#444);color:#fff;">❌ Disconnect</button>
 </div>
-<div id="manualBox" style="margin:12px auto 0;background:#12042e;border:1px dashed #c084fc;border-radius:13px;padding:11px;box-shadow:inset 0 4px 10px rgba(0,0,0,.6)">
+<div style="margin:12px auto 0;background:#12042e;border:1px dashed #c084fc;border-radius:13px;padding:11px;">
 <p style="font-size:12px;">👛 Atau paste alamat buat lihat saldo (0x...):</p>
 <input id="manualAddr" placeholder="0x...">
 <button class="btn y" onclick="pakaiAlamatManual()">✅ Lihat Saldo Alamat Ini</button>
@@ -132,7 +133,7 @@ input{font-family:inherit;font-size:14px;width:100%;padding:11px;border-radius:1
 </div>
 </div>
 <div class="card">
-<img class="bigLogo holderLogo" src="IMG-20261231-WA9831.jpg?v=7">
+<img class="bigLogo" src="IMG-20261231-WA9831.jpg?v=7">
 <h2 style="font-size:21px;margin-top:8px;color:#c084fc;">Holder Bovika</h2>
 <p style="font-size:15px;color:#fff;">Price 0.001 polygon</p>
 <p style="font-size:15px;color:#fff;">Minimal Buy 10 Polygon</p>
@@ -140,6 +141,7 @@ input{font-family:inherit;font-size:14px;width:100%;padding:11px;border-radius:1
 <p style="font-size:11px;margin-top:11px;">© 2026 Bovika Token • DYOR<br>Official Contact: bovikatoken@gmail.com</p>
 </div>
 </div>
+
 <div class="page" id="page-wallet">
 <div class="card">
 <h2>👛 Wallet Bovika</h2>
@@ -168,6 +170,7 @@ input{font-family:inherit;font-size:14px;width:100%;padding:11px;border-radius:1
 <p id="refCodeMsg" style="color:#2EB872;text-align:center;"></p>
 </div>
 </div>
+
 <div class="page" id="page-tokenomic">
 <div class="card" style="text-align:left;">
 <h2 style="text-align:center;">📊 Tokenomic Bovika</h2>
@@ -181,6 +184,7 @@ input{font-family:inherit;font-size:14px;width:100%;padding:11px;border-radius:1
 <div class="row"><span>🔴 Team &amp; JALERO</span><b>8% - 13.44M</b></div>
 </div>
 </div>
+
 <div class="page" id="page-network">
 <div class="card" style="text-align:left;">
 <h2 style="text-align:center;">🌐 Network Bovika</h2>
@@ -198,6 +202,7 @@ input{font-family:inherit;font-size:14px;width:100%;padding:11px;border-radius:1
 <p style="font-size:12px;text-align:center;margin-top:12px;">⚠️ Hati-hati penipuan! Cuma pakai wallet resmi di atas! Admin nggak pernah minta kirim ke wallet lain!</p>
 </div>
 </div>
+
 <div class="page" id="page-reward">
 <div class="card">
 <h2>🦆 Tap Bebek Hunt!</h2>
@@ -214,13 +219,14 @@ input{font-family:inherit;font-size:14px;width:100%;padding:11px;border-radius:1
 </div>
 <div class="card">
 <h2>⛏️ Mining Bovika</h2>
-<div style="font-size:27px;font-weight:bold;color:#e9d5ff;text-shadow:0 2px 0 #581c87,0 6px 16px rgba(0,0,0,.7)">+50 BVK</div>
+<div style="font-size:27px;font-weight:bold;color:#e9d5ff;">+50 BVK</div>
 <p id="miningTimer">Cooldown 24 jam sekali</p>
 <button class="btn g" id="miningBtn" onclick="mining()">⛏️ Mulai Mining</button>
 <p id="miningMsg" style="color:#2EB872;"></p>
 </div>
 </div>
 </div>
+
 <div class="nav">
 <button class="aktif" onclick="bukaPage('home',this)"><span>🏠</span>Home</button>
 <button onclick="bukaPage('wallet',this)"><span>👛</span>Wallet</button>
@@ -228,34 +234,37 @@ input{font-family:inherit;font-size:14px;width:100%;padding:11px;border-radius:1
 <button onclick="bukaPage('network',this)"><span>🌐</span>Network</button>
 <button onclick="bukaPage('reward',this)"><span>🎁</span>Reward</button>
 </div>
+
 <script>
-function bukaPage(nama,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('aktif'));document.getElementById('page-'+nama).classList.add('aktif');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('aktif'));if(btn)btn.classList.add('aktif');window.scrollTo(0,0);}
-function copyLinkWeb(){navigator.clipboard.writeText("https://bovikatoken.github.io/Bovika-token/").catch(()=>{});document.getElementById("copyLinkMsg").textContent="✅ Link tersalin! Paste di Browser/DApps wallet kamu";}
+function bukaPage(nama,btn){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('aktif')});document.getElementById('page-'+nama).classList.add('aktif');document.querySelectorAll('.nav button').forEach(function(b){b.classList.remove('aktif')});if(btn)btn.classList.add('aktif');window.scrollTo(0,0);}
+function copyLinkWeb(){if(navigator.clipboard)navigator.clipboard.writeText("https://bovikatoken.github.io/Bovika-token/").catch(function(){});document.getElementById("copyLinkMsg").textContent="✅ Link tersalin! Paste di Browser/DApps wallet kamu";}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
 <script>
-const BVK="0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89";
-const MINING="0x64e88eb01CC046c82E02AC7e45f5d89Bf9caF9B1";
-const DUCK="0x1d8aD5221Fa6Ca95127b2C603b1Bcb0ccE5fd8eF";
-const DB="https://bovika-942b7-default-rtdb.asia-southeast1.firebasedatabase.app";
-const RPCS=["https://polygon-rpc.com","https://1rpc.io/matic","https://polygon-bor-rpc.publicnode.com","https://rpc.ankr.com/polygon"];
-const ERC20=["function balanceOf(address) view returns (uint256)"];
-const MINE_ABI=["function mine()","function canMine(address) view returns (bool)","function lastMine(address) view returns (uint256)"];
-const DUCK_ABI=["function tapDuck()","function checkin()","function getHuntLeft(address) view returns (uint256)","function getStreak(address) view returns (uint256)","function lastCheckinDay(address) view returns (uint256)"];
-let userAddr="",refCountOnline=0,kodeAngka="",modeManual=false,sedangRefresh=false,saldoBerhasil=false;
-const $=id=>document.getElementById(id);
-const short=a=>a.slice(0,6)+"..."+a.slice(-4);
+var BVK="0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89";
+var MINING="0x64e88eb01CC046c82E02AC7e45f5d89Bf9caF9B1";
+var DUCK="0x1d8aD5221Fa6Ca95127b2C603b1Bcb0ccE5fd8eF";
+var DB="https://bovika-942b7-default-rtdb.asia-southeast1.firebasedatabase.app";
+var RPCS=["https://polygon-rpc.com","https://1rpc.io/matic","https://polygon-bor-rpc.publicnode.com","https://rpc.ankr.com/polygon"];
+var ERC20=["function balanceOf(address) view returns (uint256)"];
+var MINE_ABI=["function mine()","function canMine(address) view returns (bool)","function lastMine(address) view returns (uint256)"];
+var DUCK_ABI=["function tapDuck()","function checkin()","function getHuntLeft(address) view returns (uint256)","function getStreak(address) view returns (uint256)","function lastCheckinDay(address) view returns (uint256)"];
+var userAddr="",refCountOnline=0,kodeAngka="",modeManual=false,sedangRefresh=false,saldoBerhasil=false;
+function $(id){return document.getElementById(id);}
+function short(a){return a.slice(0,6)+"..."+a.slice(-4);}
 function aturTombolCheckin(sudah){$("checkinBtn").disabled=sudah;$("checkinBtn").textContent=sudah?"✅ Sudah Check-in Hari Ini, Besok Lagi!":"🔥 Check-in Sekarang";}
 function getInjected(){
-  const list=[];
-  if(window.ethereum&&window.ethereum.providers)list.push.apply(list,window.ethereum.providers);
+  var list=[];
+  if(window.ethereum&&window.ethereum.providers)list=list.concat(window.ethereum.providers);
   if(window.ethereum)list.push(window.ethereum);
   if(window.trustwallet&&window.trustwallet.ethereum)list.push(window.trustwallet.ethereum);
   if(window.okxwallet)list.push(window.okxwallet);
   if(window.bitkeep&&window.bitkeep.ethereum)list.push(window.bitkeep.ethereum);
-  return list.find(p=>p&&typeof p.request==="function"&&p.selectedAddress)||list.find(p=>p&&typeof p.request==="function")||null;
+  for(var i=0;i<list.length;i++){if(list[i]&&typeof list[i].request==="function"&&list[i].selectedAddress)return list[i];}
+  for(var j=0;j<list.length;j++){if(list[j]&&typeof list[j].request==="function")return list[j];}
+  return null;
 }
-function cekBrowser(){const d=!!getInjected();$("noticeBrowser").style.display=d?"none":"block";$("walletArea").style.display=d?"block":"none";return d;}
+function cekBrowser(){var d=!!getInjected();$("noticeBrowser").style.display=d?"none":"block";$("walletArea").style.display=d?"block":"none";return d;}
 async function pastikanPolygon(inj){
   try{await inj.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]});}
   catch(e){
@@ -263,34 +272,34 @@ async function pastikanPolygon(inj){
       await inj.request({method:"wallet_addEthereumChain",params:[{chainId:"0x89",chainName:"Polygon Mainnet",nativeCurrency:{name:"POL",symbol:"POL",decimals:18},rpcUrls:["https://polygon-rpc.com"],blockExplorerUrls:["https://polygonscan.com"]}]});
     }else if(e.code===4001){throw new Error("Kamu menolak pindah ke Polygon.");}
   }
-  const chainId=await inj.request({method:"eth_chainId"});
+  var chainId=await inj.request({method:"eth_chainId"});
   if(chainId!=="0x89")throw new Error("Wallet masih di jaringan lain. Pindah ke Polygon Mainnet dulu ya.");
 }
 async function signerOrWarn(msgId){
-  const inj=getInjected();
+  var inj=getInjected();
   if(!inj){cekBrowser();$(msgId).textContent="⚠️ Buka lewat Browser/DApps di dalam wallet, bukan Chrome.";return null;}
   try{
-    const acc=await inj.request({method:"eth_requestAccounts"});
+    var acc=await inj.request({method:"eth_requestAccounts"});
     if(!acc||!acc[0])throw new Error("Tidak ada akun yang dipilih di wallet.");
     await pastikanPolygon(inj);
-    const p=new ethers.BrowserProvider(inj);
-    const s=await p.getSigner();
+    var p=new ethers.BrowserProvider(inj);
+    var s=await p.getSigner();
     userAddr=await s.getAddress();modeManual=false;
     return s;
   }catch(e){$(msgId).textContent="⚠️ "+(e.code===4001?"Konek ditolak di wallet. Klik Connect lagi lalu Setujui.":(e.shortMessage||e.message||e));return null;}
 }
 async function bacaOnChain(){
-  let errTerakhir=null;
-  for(const rpc of RPCS){
+  var errTerakhir=null;
+  for(var i=0;i<RPCS.length;i++){
     try{
-      const p=new ethers.JsonRpcProvider(rpc,137,{staticNetwork:true});
-      const bvk=new ethers.Contract(BVK,ERC20,p);
-      const duck=new ethers.Contract(DUCK,DUCK_ABI,p);
-      const mine=new ethers.Contract(MINING,MINE_ABI,p);
-      const bal=await bvk.balanceOf(userAddr);
-      const pol=await p.getBalance(userAddr);
-      const sisa=await Promise.allSettled([duck.getHuntLeft(userAddr),duck.getStreak(userAddr),duck.lastCheckinDay(userAddr),mine.canMine(userAddr),mine.lastMine(userAddr)]);
-      const ambil=(i,d)=>sisa[i].status==="fulfilled"?sisa[i].value:d;
+      var p=new ethers.JsonRpcProvider(RPCS[i],137,{staticNetwork:true});
+      var bvk=new ethers.Contract(BVK,ERC20,p);
+      var duck=new ethers.Contract(DUCK,DUCK_ABI,p);
+      var mine=new ethers.Contract(MINING,MINE_ABI,p);
+      var bal=await bvk.balanceOf(userAddr);
+      var pol=await p.getBalance(userAddr);
+      var sisa=await Promise.allSettled([duck.getHuntLeft(userAddr),duck.getStreak(userAddr),duck.lastCheckinDay(userAddr),mine.canMine(userAddr),mine.lastMine(userAddr)]);
+      function ambil(n,d){return sisa[n].status==="fulfilled"?sisa[n].value:d;}
       return {bal:bal,pol:pol,left:ambil(0,"-"),streak:ambil(1,"-"),lastDay:ambil(2,0),can:ambil(3,true),last:ambil(4,0)};
     }catch(e){errTerakhir=e;}
   }
@@ -306,10 +315,10 @@ async function refresh(){
   }else{$("walletInfoManual").style.display="block";$("walletAddrManual").textContent=short(userAddr);}
   updateRefUI();ambilAffiliate();daftarKode();
   try{
-    const d=await bacaOnChain();
+    var d=await bacaOnChain();
     saldoBerhasil=true;
-    const saldoTxt=Number(ethers.formatEther(d.bal)).toLocaleString('id-ID');
-    const polTxt=Number(ethers.formatEther(d.pol)).toFixed(4)+" POL";
+    var saldoTxt=Number(ethers.formatEther(d.bal)).toLocaleString('id-ID');
+    var polTxt=Number(ethers.formatEther(d.pol)).toFixed(4)+" POL";
     $("saldo").textContent=saldoTxt;
     $("saldoHome").textContent=saldoTxt+" BVK";$("walletPOL").textContent=polTxt;
     $("saldoHomeManual").textContent=saldoTxt+" BVK";$("walletPOLManual").textContent=polTxt;
@@ -318,7 +327,7 @@ async function refresh(){
     if(d.left!=="-"){$("tapBtn").disabled=(d.left==0);$("tapBtn").textContent=d.left==0?"🦆 Habis! Besok Lagi!":"🦆 Tap Duck +1 BVK";}
     aturTombolCheckin(Number(d.lastDay)===Math.floor(Date.now()/1000/86400));
     if(d.can){$("miningTimer").textContent="Siap Mining!";$("miningBtn").disabled=false;}
-    else{const sisa=Math.max(0,Number(d.last)+86400-Math.floor(Date.now()/1000));$("miningTimer").textContent="⏳ Cooldown! Mining lagi dalam "+Math.floor(sisa/3600)+" jam "+Math.floor((sisa%3600)/60)+" menit";$("miningBtn").disabled=true;}
+    else{var sisa=Math.max(0,Number(d.last)+86400-Math.floor(Date.now()/1000));$("miningTimer").textContent="⏳ Cooldown! Mining lagi dalam "+Math.floor(sisa/3600)+" jam "+Math.floor((sisa%3600)/60)+" menit";$("miningBtn").disabled=true;}
     if(!modeManual)$("walletStatus").textContent="✅ Terkonek: "+short(userAddr);
   }catch(e){
     if(!modeManual&&!saldoBerhasil)$("walletStatus").textContent="⏳ Membaca saldo, tunggu sebentar...";
@@ -327,18 +336,18 @@ async function refresh(){
   }
   sedangRefresh=false;
 }
-async function connectWallet(){$("walletStatus").textContent="⏳ Membuka wallet... setujui di pop-up wallet ya";const s=await signerOrWarn("walletStatus");if(s)refresh();}
-function pakaiAlamatManual(){const a=$("manualAddr").value.trim();if(!/^0x[0-9a-fA-F]{40}$/.test(a)){alert("Alamat salah! Harus 0x... 42 karakter!");return;}userAddr=a;modeManual=true;saldoBerhasil=false;refresh();}
+async function connectWallet(){$("walletStatus").textContent="⏳ Membuka wallet... setujui di pop-up wallet ya";var s=await signerOrWarn("walletStatus");if(s)refresh();}
+function pakaiAlamatManual(){var a=$("manualAddr").value.trim();if(!/^0x[0-9a-fA-F]{40}$/.test(a)){alert("Alamat salah! Harus 0x... 42 karakter!");return;}userAddr=a;modeManual=true;saldoBerhasil=false;refresh();}
 function disconnectWallet(){userAddr="";modeManual=false;saldoBerhasil=false;refCountOnline=0;kodeAngka="";$("saldo").textContent="0";$("saldoHome").textContent="0 BVK";$("huntLeft").textContent="-";$("streak").textContent="-";$("walletStatus").textContent="Belum terkonek!";$("walletInfo").style.display="none";$("walletInfoManual").style.display="none";$("connectBtn").style.display="block";$("disconnectBtn").style.display="none";aturTombolCheckin(false);updateRefUI();}
 async function callGame(contractAddr,abi,fn,msgId,okText){
   if(!getInjected()){$(msgId).textContent="⚠️ Buka lewat Browser/DApps di dalam wallet, bukan Chrome.";return;}
   if(modeManual){$(msgId).textContent="⚠️ Ini mode lihat saldo. Klik Connect Wallet dulu di Home.";return;}
   if(!confirm("⛓️ Transaksi ON-CHAIN di Polygon!\n\nGas fee sekitar 0,01-0,08 POL dari wallet kamu.\nHadiah BVK langsung masuk wallet.\n\nLanjut?"))return;
   try{
-    const s=await signerOrWarn(msgId);if(!s)return;
-    const c=new ethers.Contract(contractAddr,abi,s);
+    var s=await signerOrWarn(msgId);if(!s)return;
+    var c=new ethers.Contract(contractAddr,abi,s);
     $(msgId).textContent="⏳ Konfirmasi di wallet...";
-    const tx=await c[fn]();
+    var tx=await c[fn]();
     if(fn==="checkin")aturTombolCheckin(true);
     $(msgId).textContent="⏳ Transaksi terkirim, tunggu konfirmasi...";
     await tx.wait();
@@ -352,12 +361,12 @@ async function callGame(contractAddr,abi,fn,msgId,okText){
 function tapDuck(){callGame(DUCK,DUCK_ABI,"tapDuck","msg","Tap Duck berhasil! +1 BVK masuk wallet");}
 function checkin(){callGame(DUCK,DUCK_ABI,"checkin","checkinMsg","Check-in berhasil! BVK masuk wallet");}
 function mining(){callGame(MINING,MINE_ABI,"mine","miningMsg","Mining berhasil! +50 BVK masuk wallet");}
-async function ambilAffiliate(){if(!userAddr)return;try{const r=await fetch(DB+"/referrals/"+userAddr.toLowerCase()+".json");const j=await r.json();refCountOnline=j?Object.keys(j).length:0;updateRefUI();}catch(e){}}
-function buatKode(a){let h=0;for(let i=0;i<a.length;i++){h=(h*31+a.charCodeAt(i))>>>0}return String(100000+(h%900000));}
+async function ambilAffiliate(){if(!userAddr)return;try{var r=await fetch(DB+"/referrals/"+userAddr.toLowerCase()+".json");var j=await r.json();refCountOnline=j?Object.keys(j).length:0;updateRefUI();}catch(e){}}
+function buatKode(a){var h=0;for(var i=0;i<a.length;i++){h=(h*31+a.charCodeAt(i))>>>0;}return String(100000+(h%900000));}
 async function daftarKode(){
   if(!userAddr)return;kodeAngka=buatKode(userAddr.toLowerCase());
   try{
-    let r=await fetch(DB+"/codes/"+kodeAngka+".json");let j=await r.json();
+    var r=await fetch(DB+"/codes/"+kodeAngka+".json");var j=await r.json();
     while(j&&j!==userAddr.toLowerCase()){kodeAngka=String(Number(kodeAngka)+1);r=await fetch(DB+"/codes/"+kodeAngka+".json");j=await r.json();}
     if(!j)await fetch(DB+"/codes/"+kodeAngka+".json",{method:"PUT",body:JSON.stringify(userAddr.toLowerCase())});
   }catch(e){}
@@ -371,34 +380,96 @@ function updateRefUI(){
   if(kodeAngka)$("refInfo").textContent="Kode referral kamu: "+kodeAngka+" — bagikan linknya!";
   else if(userAddr)$("refInfo").textContent="Membuat kode referral kamu...";
 }
-function copyRef(){if(!kodeAngka){alert("Konek wallet dulu!");return;}navigator.clipboard.writeText($("refLink").textContent).catch(()=>{});$("copyMsg").textContent="✅ Link referral tersalin!";}
-function copyAddr(id){const t=$(id).textContent.trim();navigator.clipboard.writeText(t).catch(()=>{});$("copyWalletMsg").textContent="✅ Alamat tersalin: "+t;}
+function copyRef(){if(!kodeAngka){alert("Konek wallet dulu!");return;}if(navigator.clipboard)navigator.clipboard.writeText($("refLink").textContent).catch(function(){});$("copyMsg").textContent="✅ Link referral tersalin!";}
+function copyAddr(id){var t=$(id).textContent.trim();if(navigator.clipboard)navigator.clipboard.writeText(t).catch(function(){});$("copyWalletMsg").textContent="✅ Alamat tersalin: "+t;}
 async function useRefCode(){
-  const code=$("refCodeInput").value.trim();
+  var code=$("refCodeInput").value.trim();
   if(!/^[0-9]{6}$/.test(code)){alert("Kode referral salah! Harus 6 angka!");return;}
   if(!userAddr){alert("Konek / paste alamat wallet kamu dulu!");return;}
   if(localStorage.getItem('bvk_ref_used')){alert("Kamu udah pakai kode referral! Cuma bisa 1x!");return;}
-  let pemilik="";try{const r=await fetch(DB+"/codes/"+code+".json");pemilik=await r.json();}catch(e){}
+  var pemilik="";try{var r=await fetch(DB+"/codes/"+code+".json");pemilik=await r.json();}catch(e){}
   if(!pemilik){alert("Kode tidak ditemukan! Cek lagi angkanya!");return;}
   if(pemilik===userAddr.toLowerCase()){alert("Nggak bisa pakai kode sendiri!");return;}
   try{
-    const r=await fetch(DB+"/referrals/"+pemilik+"/"+userAddr.toLowerCase()+".json",{method:"PUT",body:JSON.stringify(Date.now())});
-    if(!r.ok){alert("Wallet ini udah pernah tercatat!");return;}
+    var r2=await fetch(DB+"/referrals/"+pemilik+"/"+userAddr.toLowerCase()+".json",{method:"PUT",body:JSON.stringify(Date.now())});
+    if(!r2.ok){alert("Wallet ini udah pernah tercatat!");return;}
   }catch(e){alert("Gagal nyambung ke database, coba lagi!");return;}
   localStorage.setItem('bvk_ref_used',code);
   $("refCodeMsg").textContent="🎁 Berhasil! Temanmu dapet +5 Poin!";
 }
-(function(){try{const ref=new URLSearchParams(location.search).get('ref');if(ref&&/^[0-9]{6}$/.test(ref)){$("refCodeInput").value=ref;$("refCodeMsg").textContent="👋 Kamu datang dari link teman! Konek wallet, lalu klik Pakai Kode!";}}catch(e){}})();
+(function(){try{var ref=new URLSearchParams(location.search).get('ref');if(ref&&/^[0-9]{6}$/.test(ref)){$("refCodeInput").value=ref;$("refCodeMsg").textContent="👋 Kamu datang dari link teman! Konek wallet, lalu klik Pakai Kode!";}}catch(e){}})();
 (async function(){
   cekBrowser();setTimeout(cekBrowser,800);setTimeout(cekBrowser,2000);
-  const inj=getInjected();if(!inj){updateRefUI();return;}
-  try{const acc=await inj.request({method:"eth_accounts"});if(acc&&acc[0]){userAddr=acc[0];refresh();}}catch(e){}
+  var inj=getInjected();if(!inj){updateRefUI();return;}
+  try{var acc=await inj.request({method:"eth_accounts"});if(acc&&acc[0]){userAddr=acc[0];refresh();}}catch(e){}
   if(inj.on){
     inj.on("accountsChanged",function(a){if(a&&a[0]){userAddr=a[0];modeManual=false;saldoBerhasil=false;refresh();}else disconnectWallet();});
     inj.on("chainChanged",function(){location.reload();});
   }
   updateRefUI();
 })();
+
+var BVK_PER_POL=0.001;
+var chartData=[];
+var intervalAktif="1m";
+async function ambilKlines(interval){
+  var hosts=["https://api.binance.com","https://data-api.binance.vision"];
+  for(var i=0;i<hosts.length;i++){
+    try{
+      var r=await fetch(hosts[i]+"/api/v3/klines?symbol=POLUSDT&interval="+interval+"&limit=60");
+      if(r.ok)return await r.json();
+    }catch(e){}
+  }
+  throw new Error("gagal");
+}
+async function loadChart(interval){
+  intervalAktif=interval||"1m";
+  $("chartMsg").textContent="⏳ Mengambil harga live...";
+  try{
+    var k=await ambilKlines(intervalAktif);
+    chartData=k.map(function(c){return parseFloat(c[4])*BVK_PER_POL;});
+    var polNow=parseFloat(k[k.length-1][4]);
+    var bvkNow=polNow*BVK_PER_POL;
+    var bvkOpen=parseFloat(k[0][1])*BVK_PER_POL;
+    var change=((bvkNow-bvkOpen)/bvkOpen*100).toFixed(2);
+    $("bvkUsd").textContent=bvkNow.toFixed(8);
+    $("polUsd").textContent=polNow.toFixed(4);
+    var ch=$("bvkChange");
+    ch.textContent=(change>=0?"▲ +":"▼ ")+change+"%";
+    ch.style.color=change>=0?"#2EB872":"#FF4444";
+    $("chartMsg").textContent="✅ Live dari Binance POL/USDT • update tiap 15 detik";
+    gambarChart();
+  }catch(e){
+    $("chartMsg").textContent="⚠️ Gagal ambil harga, cek internet lalu refresh";
+  }
+}
+function gambarChart(){
+  var cv=$("bvkChart");var c=cv.getContext("2d");
+  var W=cv.width,H=cv.height,pad=12;
+  c.clearRect(0,0,W,H);
+  if(chartData.length<2)return;
+  var min=Math.min.apply(null,chartData),max=Math.max.apply(null,chartData);
+  var range=(max-min)||max*0.01;
+  function x(i){return pad+i*(W-pad*2)/(chartData.length-1);}
+  function y(v){return H-pad-(v-min)/range*(H-pad*2);}
+  c.strokeStyle="rgba(192,132,252,.25)";c.lineWidth=1;
+  for(var i=1;i<4;i++){c.beginPath();c.moveTo(pad,H*i/4);c.lineTo(W-pad,H*i/4);c.stroke();}
+  var naik=chartData[chartData.length-1]>=chartData[0];
+  var warna=naik?"#2EB872":"#FF4444";
+  c.beginPath();
+  chartData.forEach(function(v,i){if(i)c.lineTo(x(i),y(v));else c.moveTo(x(i),y(v));});
+  c.lineTo(x(chartData.length-1),H-pad);c.lineTo(x(0),H-pad);c.closePath();
+  c.fillStyle=naik?"rgba(46,184,114,.18)":"rgba(255,68,68,.18)";
+  c.fill();
+  c.beginPath();
+  chartData.forEach(function(v,i){if(i)c.lineTo(x(i),y(v));else c.moveTo(x(i),y(v));});
+  c.strokeStyle=warna;c.lineWidth=2.5;c.stroke();
+  c.fillStyle="#fff";c.font="bold 12px Arial";
+  c.fillText("$"+max.toFixed(8),pad,16);
+  c.fillText("$"+min.toFixed(8),pad,H-4);
+}
+loadChart("1m");
+setInterval(function(){loadChart(intervalAktif);},15000);
 </script>
 </body>
 </html>

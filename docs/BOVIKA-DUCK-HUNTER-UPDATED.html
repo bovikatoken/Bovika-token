@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOVIKA TOKEN - DUCK HUNTER</title>
+<link rel="icon" type="image/jpeg" sizes="32x32" href="IMG-20261231-WA5420.jpg?v=7">
+<link rel="icon" type="image/jpeg" sizes="192x192" href="IMG-20261231-WA9831.jpg?v=7">
+<link rel="shortcut icon" href="IMG-20261231-WA5420.jpg?v=7">
+<link rel="apple-touch-icon" href="IMG-20261231-WA9831.jpg?v=7">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Bovika Token Duck Hunter di jaringan Polygon. Lihat harga BVK, tokenomic, reward, dan hubungkan wallet melalui browser wallet resmi.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://bovikatoken.github.io/Bovika-token/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BOVIKA TOKEN - DUCK HUNTER">
+<meta property="og:description" content="Bovika Token di Polygon — Duck Hunter, reward, tokenomic, dan harga BVK.">
+<meta property="og:url" content="https://bovikatoken.github.io/Bovika-token/">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(600px 300px at 50% -60px,rgba(212,175,55,.25),transparent),#000;color:#fff;font-family:'Archivo Narrow','Arial Narrow',Arial,sans-serif;text-align:center;padding:5px 9px}
+.wrap{max-width:480px;margin:0 auto;height:calc(100dvh - 10px);display:flex;flex-direction:column;justify-content:space-between;gap:5px}
+.logo{width:38px;height:38px;object-fit:cover;border-radius:50%;display:block;margin:0 auto;padding:2px;background:conic-gradient(from 210deg,#8a6d1f,#f6d365,#5c470e,#d4af37,#8a6d1f);box-shadow:0 8px 16px rgba(0,0,0,.8),0 0 28px rgba(212,175,55,.55);animation:logoFloat 3s ease-in-out infinite}
+@keyframes logoFloat{0%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}100%{transform:translateY(0) rotate(-2deg)}}
+h1{font-size:21px;letter-spacing:2px;font-weight:900;line-height:1.1;background:linear-gradient(180deg,#fff7d6,#f6d365 45%,#b8860b 80%,#f6d365);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.sub{color:#f6d365;font-size:10px;letter-spacing:1px}
+.sos{display:flex;gap:6px;justify-content:center;margin-top:5px}
+.sos a{width:26px;height:26px;flex:0 0 26px;border-radius:50%;overflow:hidden;background:#fff;border:2px solid #d4af37}
+.sos a img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.card{background:linear-gradient(155deg,#1a1a1a,#050505 65%);border:1px solid #d4af37;border-radius:16px;padding:8px;margin:8px 0}
+.card h2{font-size:15px;color:#f6d365}
+.card p{font-size:13px;color:#e8e0c8;line-height:1.5}
+.btn{display:block;width:100%;padding:10px;border:0;border-radius:50px;font-size:14px;margin-top:6px;cursor:pointer;font-family:inherit;font-weight:700;text-decoration:none;text-align:center}
+.btn:active{transform:translateY(3px)}
+.y{background:linear-gradient(180deg,#ffe9a8,#f6d365 45%,#c9971c);color:#1a1200;box-shadow:0 4px 0 #6e5410}
+.r{background:linear-gradient(180deg,#ff8a8a,#e03131 50%,#a61e1e);color:#fff;box-shadow:0 4px 0 #5c0d0d}
+.btn:disabled{background:linear-gradient(180deg,#555,#333);color:#999;cursor:not-allowed;box-shadow:0 3px 0 #111}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.grid2 .btn{margin-top:0;font-size:13px;padding:10px 2px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.menu .btn{margin-top:0;padding:10px 2px}
+.coin{width:130px;height:130px;border-radius:50%;border:none;background:conic-gradient(from 210deg,#8a6d1f,#f6d365,#5c470e,#d4af37,#8a6d1f);margin:14px auto;padding:7px;cursor:pointer;animation:logoFloat 3s ease-in-out infinite}
+.coin img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.row{display:flex;justify-content:space-between;font-size:12.5px;padding:3px 0;border-bottom:1px dashed #8a6d1f;text-align:left;gap:8px}
+.affBox{background:#000;border:1px dashed #d4af37;border-radius:13px;padding:11px;margin-top:10px}
+.dashGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:12px}
+.dashGrid div{background:#000;border:1px solid #d4af37;border-radius:13px;padding:10px 6px}
+.dashGrid b{font-size:18px;display:block;color:#f6d365}.dashGrid span{font-size:11px;color:#e8e0c8}
+.badges{display:flex;gap:7px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.badges span{background:linear-gradient(180deg,#ffe9a8,#c9971c);border-radius:50px;padding:6px 13px;font-size:12px;font-weight:700;color:#1a1200}
+input{font-family:inherit;font-size:14px;width:100%;padding:11px;border-radius:50px;border:1px solid #d4af37;background:#000;color:#fff;margin-top:7px;outline:none;text-align:center}
+.bigLogo{width:70px;height:70px;object-fit:cover;border-radius:50%;padding:4px;background:conic-gradient(from 210deg,#8a6d1f,#f6d365,#5c470e,#d4af37,#8a6d1f)}
+.saldoBig{font-size:30px;font-weight:bold;color:#f6d365;line-height:1.15}
+.donut3d{width:170px;height:170px;border-radius:50%;margin:0 auto;background:conic-gradient(#d4af37 0% 60%,#2EB872 60% 80%,#7dd3fc 80% 92%,#FF4444 92% 100%);display:flex;align-items:center;justify-content:center}
+.donutHole{width:96px;height:96px;background:#000;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.addr{font-size:11px;word-break:break-all;background:#000;border:1px solid #8a6d1f;padding:9px;border-radius:11px;margin-top:6px;text-align:left}
+.notice{background:#1a1200;border:2px solid #facc15;border-radius:14px;padding:8px}
+.notice h3{color:#facc15;font-size:14px}
+.notice p{color:#fff !important;text-align:left;font-size:12px;line-height:1.4}
+.footer{border:1px solid #8a6d1f;border-radius:0 0 22px 22px;padding:8px 13px;text-align:left;color:#d8d2c0;font-size:11.5px;line-height:1.6;background:#0a0a0a}
+#bvkChart{display:block;width:100%;height:190px;margin-top:8px;background:linear-gradient(180deg,rgba(212,175,55,.055),rgba(0,0,0,.15));border:1px solid rgba(212,175,55,.22);border-radius:12px}
+.priceLine{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:5px}
+.priceLine span{font-size:12px;color:#e8e0c8}
+.walletLaunch{margin-top:7px}
+.walletLaunch small{display:block;margin-top:7px;color:#cfc8b5;font-size:11px;line-height:1.45}
+.popup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:999;overflow-y:auto;padding:16px 10px 30px}
+.popup.aktif{display:block}
+.popup .isi{max-width:460px;margin:0 auto}
+.tutup{position:sticky;bottom:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div>
+<img class="logo" src="IMG-20261231-WA9831.jpg?v=7" alt="Logo Bovika">
+<h1>BOVIKA TOKEN</h1>
+<div class="sub">DUCK HUNTER • POLYGON • 100% ON-CHAIN</div>
+<div class="sos">
+<a href="https://t.me/bovikatokencommunity" target="_blank" rel="noopener" aria-label="Telegram"><img src="images%20(3).jpeg" alt="Telegram"></a>
+<a href="https://www.threads.com/@bovikatoken" target="_blank" rel="noopener" aria-label="Threads"><img src="images%20(1).png" alt="Threads"></a>
+</div>
+</div>
+
+<div class="notice" id="noticeBrowser" style="display:none;">
+<h3>⚠️ BUKA LEWAT BROWSER WALLET!</h3>
+<p>Tidak bisa konek dari Chrome / WhatsApp. Salin link, buka Trust Wallet / MetaMask, masuk <b>Browser / DApps</b>, paste link, klik Connect Wallet.</p>
+<button class="btn y" onclick="copyLinkWeb()">📋 Salin Link Bovika</button>
+<div class="walletLaunch">
+<a class="btn r" href="https://metamask.app.link/dapp/bovikatoken.github.io/Bovika-token/" target="_blank" rel="noopener">🔴 CONNECT WALLET • BUKA DI WALLET</a>
+<small>Jika MetaMask tidak terpasang, salin link di atas lalu buka menu Browser / DApps di Trust Wallet atau wallet pilihan Anda.</small>
+</div>
+<p id="copyLinkMsg" style="color:#2EB872 !important;text-align:center;"></p>
+</div>
+
+<div id="walletArea" style="display:none;">
+<p id="walletStatus" style="font-size:12.5px;color:#f6d365;">Belum terkonek! Konek wallet dulu, tombol di bawah baru terbuka!</p>
+<div id="walletInfo" style="display:none;text-align:left;">
+<div class="row"><span>Alamat:</span><b id="walletAddr" style="font-size:11px;">-</b></div>
+<div class="row"><span>💜 Saldo POL:</span><b id="walletPOL" style="color:#f6d365;">0 POL</b></div>
+<div class="row"><span>🦆 Saldo BVK:</span><b id="saldoHome" style="color:#f6d365;">0 BVK</b></div>
+</div>
+<button class="btn y" id="connectBtn" onclick="connectWallet()">Connect Wallet</button>
+<button class="btn" id="disconnectBtn" onclick="disconnectWallet()" style="display:none;background:linear-gradient(180deg,#777,#444);color:#fff;padding:7px;font-size:12.5px;">❌ Disconnect</button>
+</div>
+
+<div class="card" style="margin:0;">
+<h2>📈 Chart Harga BVK Live</h2>
+<p style="font-size:11px;">Estimasi berdasarkan harga POL/USDT live × 0,001 POL per BVK</p>
+<div class="saldoBig" style="font-size:23px;">$<span id="bvkUsd">-</span></div>
+<div class="saldoBig" style="font-size:20px;color:#2EB872;">Rp <span id="bvkIdr">-</span></div>
+<div class="priceLine">
+<span>POL: $<b id="polUsd">-</b></span>
+<span>POL: Rp <b id="polIdr">-</b></span>
+<span id="bvkChange">-</span>
+</div>
+<canvas id="bvkChart" width="900" height="300" aria-label="Grafik harga BVK dalam rupiah"></canvas>
+<p id="chartMsg" style="font-size:10.5px;margin-top:6px;"></p>
+</div>
+
+<div class="menu">
+<button class="btn y lock" onclick="bukaPopup('wallet')">👛 Wallet</button>
+<button class="btn r lock" onclick="bukaPopup('reward')">🎁 Reward BVK</button>
+<button class="btn y lock" onclick="bukaPopup('tokenomic')">🦆 Tokenomic</button>
+<button class="btn y lock" onclick="bukaPopup('network')">🌐 Network</button>
+<button class="btn y lock" onclick="bukaPopup('info')" style="grid-column:1/3;">ℹ️ Info &amp; Holder Bovika</button>
+</div>
+
+<div class="footer">
+© 2027 BOVIKA TOKEN. All rights reserved.<br>
+Crypto assets involve risk. No profit is guaranteed. DYOR.
+</div>
+</div>
+
+<div class="popup" id="popup-wallet"><div class="isi">
+<div class="card">
+<h2>👛 Wallet Bovika</h2>
+<p style="font-size:12px;">Saldo BVK di Wallet Kamu</p>
+<div class="saldoBig"><span id="saldo">0</span> BVK</div>
+<div class="dashGrid">
+<div><b id="huntLeft">-</b><span>🦆 Sisa Hunt<br>Hari Ini</span></div>
+<div><b id="streak">-</b><span>🔥 Streak<br>Check-in</span></div>
+<div><b id="refPoin">0</b><span>👥 Poin<br>Affiliate</span></div>
+</div>
+</div>
+<div class="card" style="text-align:left;">
+<h2 style="text-align:center;">👥 Affiliate</h2>
+<p style="text-align:center;">1 teman join = <b>+5 Poin!</b><br>10 Teman = 50 Poin • 100 Teman = 500 Poin • 1000 Teman = 5000 Poin</p>
+<div class="row"><span>👥 Jumlah Affiliate:</span><b id="refCount" style="color:#7dd3fc;">0 Orang</b></div>
+<div class="row"><span>⭐ Penghasilan Affiliate:</span><b id="refEarn">0 Poin</b></div>
+<div class="affBox"><p style="font-size:12px;">🔗 Link Referral Kamu:</p>
+<p id="refLink" style="font-size:12px;color:#fff;word-break:break-all;">Konek wallet dulu ya</p></div>
+<p id="refInfo" style="font-size:12px;margin-top:10px;text-align:center;">Konek wallet dulu biar kode angka kamu dibuat!</p>
+<button class="btn y" onclick="copyRef()">📋 Salin Link Referral</button>
+<p id="copyMsg" style="color:#2EB872;text-align:center;"></p>
+<p style="font-size:12px;margin-top:12px;">Kode Referral Teman:</p>
+<input id="refCodeInput" placeholder="Paste kode angka (contoh: 123456)">
+<button class="btn y" onclick="useRefCode()">🎁 Pakai Kode</button>
+<p id="refCodeMsg" style="color:#2EB872;text-align:center;"></p>
+</div>
+<div class="card">
+<p style="font-size:12px;">👛 Lihat saldo alamat lain (0x...):</p>
+<input id="manualAddr" placeholder="0x...">
+<button class="btn y" onclick="pakaiAlamatManual()">✅ Lihat Saldo Alamat Ini</button>
+<div id="walletInfoManual" style="display:none;text-align:left;margin-top:8px;">
+<div class="row"><span>Alamat:</span><b id="walletAddrManual" style="font-size:11.5px;">-</b></div>
+<div class="row"><span>💜 Saldo POL:</span><b id="walletPOLManual" style="color:#f6d365;">0 POL</b></div>
+<div class="row"><span>🦆 Saldo BVK:</span><b id="saldoHomeManual">0 BVK</b></div>
+</div>
+</div>
+<button class="btn r tutup" onclick="tutupPopup()">✖ Tutup</button>
+</div></div>
+
+<div class="popup" id="popup-reward"><div class="isi">
+<div class="card">
+<h2>🦆 Tap Bebek Hunt!</h2>
+<button class="coin" onclick="tapDuck()"><img src="IMG-20261231-WA9831.jpg?v=7"></button>
+<p id="tapInfo">Sisa hunt: konek wallet dulu</p>
+<button class="btn y" id="tapBtn" onclick="tapDuck()">🦆 Tap Duck +1 BVK</button>
+<p id="msg" style="color:#2EB872;"></p>
+</div>
+<div class="card">
+<h2>🔥 Check-in Harian</h2>
+<p>+1 BVK tiap hari, hari ke-3 = <b>5 BVK</b>, hari ke-7 = <b>50 BVK!</b></p>
+<button class="btn r" id="checkinBtn" onclick="checkin()">🔥 Check-in Sekarang</button>
+<p id="checkinMsg" style="color:#2EB872;"></p>
+</div>
+<div class="card">
+<h2>⛏️ Mining Bovika</h2>
+<div style="font-size:27px;font-weight:bold;color:#f6d365;">+50 BVK</div>
+<p id="miningTimer">Cooldown 24 jam sekali</p>
+<button class="btn y" id="miningBtn" onclick="mining()">⛏️ Mulai Mining</button>
+<p id="miningMsg" style="color:#2EB872;"></p>
+</div>
+<button class="btn r tutup" onclick="tutupPopup()">✖ Tutup</button>
+</div></div>
+
+<div class="popup" id="popup-tokenomic"><div class="isi">
+<div class="card" style="text-align:left;">
+<h2 style="text-align:center;">📊 Tokenomic Bovika</h2>
+<p style="text-align:center;">Total: 168.000.000 BVK • 0% Tax • No Mint • No Burn</p>
+<div style="margin:18px 0;"><div class="donut3d"><div class="donutHole">
+<span style="font-size:21px;font-weight:bold;color:#f6d365;">168M</span><span style="font-size:12px;">BVK</span><span style="font-size:11px;color:#2EB872;">Fixed Supply</span>
+</div></div></div>
+<div class="row"><span>🟡 Community &amp; Liquidity</span><b>60% - 100.8M</b></div>
+<div class="row"><span>🟢 Safety Wallet</span><b>20% - 33.6M</b></div>
+<div class="row"><span>🔵 Development &amp; BIGCASH</span><b>12% - 20.16M</b></div>
+<div class="row"><span>🔴 Team &amp; JALERO</span><b>8% - 13.44M</b></div>
+</div>
+<button class="btn r tutup" onclick="tutupPopup()">✖ Tutup</button>
+</div></div>
+
+<div class="popup" id="popup-network"><div class="isi">
+<div class="card" style="text-align:left;">
+<h2 style="text-align:center;">🌐 Network Bovika</h2>
+<p style="text-align:center;">Semua smart contract resmi, bisa di-cek di Polygonscan!</p>
+<p style="color:#f6d365;margin-top:14px;"><b>1. 📄 Token BVK</b></p>
+<div class="addr" id="addrContract">0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89</div>
+<div class="grid2" style="margin-top:8px;"><button class="btn y" onclick="copyAddr('addrContract')">📋 Copy</button><a class="btn y" href="https://polygonscan.com/address/0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89" target="_blank">🔍 Polygonscan</a></div>
+<p style="color:#2EB872;margin-top:16px;"><b>2. ⛏️ Mining</b></p>
+<div class="addr" id="addrMining">0x64e88eb01CC046c82E02AC7e45f5d89Bf9caF9B1</div>
+<div class="grid2" style="margin-top:8px;"><button class="btn y" onclick="copyAddr('addrMining')">📋 Copy</button><a class="btn y" href="https://polygonscan.com/address/0x64e88eb01CC046c82E02AC7e45f5d89Bf9caF9B1" target="_blank">🔍 Polygonscan</a></div>
+<p style="color:#7dd3fc;margin-top:16px;"><b>3. 🦆 Duck Hunt</b></p>
+<div class="addr" id="addrHunt">0x1d8aD5221Fa6Ca95127b2C603b1Bcb0ccE5fd8eF</div>
+<div class="grid2" style="margin-top:8px;"><button class="btn y" onclick="copyAddr('addrHunt')">📋 Copy</button><a class="btn y" href="https://polygonscan.com/address/0x1d8aD5221Fa6Ca95127b2C603b1Bcb0ccE5fd8eF" target="_blank">🔍 Polygonscan</a></div>
+<p id="copyWalletMsg" style="color:#2EB872;text-align:center;"></p>
+<p style="font-size:12px;text-align:center;margin-top:10px;">⚠️ Hati-hati penipuan! Cuma pakai alamat resmi di atas!</p>
+</div>
+<button class="btn r tutup" onclick="tutupPopup()">✖ Tutup</button>
+</div></div>
+
+<div class="popup" id="popup-info"><div class="isi">
+<div class="card">
+<img class="bigLogo" src="IMG-20261231-WA9831.jpg?v=7">
+<h2 style="font-size:20px;margin-top:8px;">Bovika Duck Hunter!</h2>
+<div class="badges"><span>🦆 Tap +1 BVK</span><span>⛏️ Mining +50 BVK</span><span>🔥 Check-in +1 s/d 50 BVK</span></div>
+<p style="margin-top:10px;">⛓️ <b style="color:#2EB872;">100% ON-CHAIN di Polygon!</b> Hadiah langsung masuk wallet.<br>Tap max 10x/hari | Mining 1x/24 jam | Check-in hari ke-3 = 5 BVK, hari ke-7 = 50 BVK!<br>⚠️ Gas fee POL kecil (0,01-0,08 POL) dari wallet kamu sendiri.</p>
+<p style="font-size:11px;margin-top:8px;">CA: 0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89</p>
+<a class="btn y" href="https://github.com/bovikatoken/Whitepaper-Bovikatoken_english-version" target="_blank">🇬🇧 Whitepaper - English</a>
+<a class="btn y" href="https://github.com/bovikatoken/Whitepaper_bovika-token" target="_blank">🇮🇩 Whitepaper - Indonesia</a>
+</div>
+<div class="card">
+<img class="bigLogo" src="IMG-20261231-WA9831.jpg?v=7">
+<h2 style="font-size:20px;margin-top:8px;">Holder Bovika</h2>
+<p style="font-size:15px;color:#fff;">Price 0.001 polygon</p>
+<p style="font-size:15px;color:#fff;">Minimal Buy 10 Polygon</p>
+<a class="btn r" href="https://t.me/bovikatokencommunity" target="_blank">✈️ Hubungi Admin di Telegram</a>
+<p style="font-size:11px;margin-top:10px;">© 2026 Bovika Token • DYOR<br>bovikatoken@gmail.com</p>
+</div>
+<button class="btn r tutup" onclick="tutupPopup()">✖ Tutup</button>
+</div></div>
+
+<script>
+function bukaPopup(nama){if(!userAddr||modeManual){alert("🔒 Konek wallet dulu bos!");return;}document.getElementById('popup-'+nama).classList.add('aktif');}
+function tutupPopup(){document.querySelectorAll('.popup').forEach(function(p){p.classList.remove('aktif')});}
+function aturKunci(){var buka=!!userAddr&&!modeManual;document.querySelectorAll('.lock').forEach(function(b){b.disabled=!buka;});}
+async function copyLinkWeb(){
+  var url="https://bovikatoken.github.io/Bovika-token/";
+  try{
+    if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(url);}
+    else{var el=document.createElement("textarea");el.value=url;el.style.position="fixed";el.style.opacity="0";document.body.appendChild(el);el.select();document.execCommand("copy");el.remove();}
+    $("copyLinkMsg").textContent="✅ Link tersalin! Buka Browser/DApps di wallet lalu paste link tersebut.";
+  }catch(e){$("copyLinkMsg").textContent="Link website: "+url;}
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script>
+var BVK="0x5E64272e4eED4F7Dd62Bb967cF42CC806DC64D89";
+var MINING="0x64e88eb01CC046c82E02AC7e45f5d89Bf9caF9B1";
+var DUCK="0x1d8aD5221Fa6Ca95127b2C603b1Bcb0ccE5fd8eF";
+var DB="https://bovika-942b7-default-rtdb.asia-southeast1.firebasedatabase.app";
+var RPCS=["https://polygon-bor-rpc.publicnode.com","https://1rpc.io/matic","https://polygon.drpc.org","https://rpc-mainnet.matic.quiknode.pro","https://polygon-rpc.com"];
+var ERC20=["function balanceOf(address) view returns (uint256)"];
+var MINE_ABI=["function mine()","function canMine(address) view returns (bool)","function lastMine(address) view returns (uint256)"];
+var DUCK_ABI=["function tapDuck()","function checkin()","function getHuntLeft(address) view returns (uint256)","function getStreak(address) view returns (uint256)","function lastCheckinDay(address) view returns (uint256)"];
+var userAddr="",refCountOnline=0,kodeAngka="",modeManual=false,sedangRefresh=false,saldoBerhasil=false;
+function $(id){return document.getElementById(id);}
+function short(a){return a.slice(0,6)+"..."+a.slice(-4);}
+function aturTombolCheckin(sudah){$("checkinBtn").disabled=sudah;$("checkinBtn").textContent=sudah?"✅ Sudah Check-in Hari Ini, Besok Lagi!":"🔥 Check-in Sekarang";}
+function getInjected(){
+  var list=[];
+  if(window.ethereum&&window.ethereum.providers)list=list.concat(window.ethereum.providers);
+  if(window.ethereum)list.push(window.ethereum);
+  if(window.trustwallet&&window.trustwallet.ethereum)list.push(window.trustwallet.ethereum);
+  if(window.okxwallet)list.push(window.okxwallet);
+  if(window.bitkeep&&window.bitkeep.ethereum)list.push(window.bitkeep.ethereum);
+  for(var i=0;i<list.length;i++){if(list[i]&&typeof list[i].request==="function"&&list[i].selectedAddress)return list[i];}
+  for(var j=0;j<list.length;j++){if(list[j]&&typeof list[j].request==="function")return list[j];}
+  return null;
+}
+function cekBrowser(){var d=!!getInjected();$("noticeBrowser").style.display=d?"none":"block";$("walletArea").style.display=d?"block":"none";return d;}
+async function pastikanPolygon(inj){
+  try{await inj.request({method:"wallet_switchEthereumChain",params:[{chainId:"0x89"}]});}
+  catch(e){
+    if(e.code===4902||/Unrecognized chain|not.*added/i.test(e.message||"")){
+      await inj.request({method:"wallet_addEthereumChain",params:[{chainId:"0x89",chainName:"Polygon Mainnet",nativeCurrency:{name:"POL",symbol:"POL",decimals:18},rpcUrls:["https://polygon-rpc.com"],blockExplorerUrls:["https://polygonscan.com"]}]});
+    }else if(e.code===4001){throw new Error("Kamu menolak pindah ke Polygon.");}
+  }
+  var chainId=await inj.request({method:"eth_chainId"});
+  if(chainId!=="0x89")throw new Error("Wallet masih di jaringan lain. Pindah ke Polygon Mainnet dulu ya.");
+}
+async function signerOrWarn(msgId){
+  var inj=getInjected();
+  if(!inj){cekBrowser();$(msgId).textContent="⚠️ Buka lewat Browser/DApps di dalam wallet, bukan Chrome.";return null;}
+  try{
+    var acc=await inj.request({method:"eth_requestAccounts"});
+    if(!acc||!acc[0])throw new Error("Tidak ada akun yang dipilih di wallet.");
+    await pastikanPolygon(inj);
+    var p=new ethers.BrowserProvider(inj);
+    var s=await p.getSigner();
+    userAddr=await s.getAddress();modeManual=false;aturKunci();
+    return s;
+  }catch(e){$(msgId).textContent="⚠️ "+(e.code===4001?"Konek ditolak di wallet. Klik Connect lagi lalu Setujui.":(e.shortMessage||e.message||e));return null;}
+}
+async function bacaDariProvider(p){
+  var bvk=new ethers.Contract(BVK,ERC20,p);
+  var duck=new ethers.Contract(DUCK,DUCK_ABI,p);
+  var mine=new ethers.Contract(MINING,MINE_ABI,p);
+  var hasil=await Promise.allSettled([bvk.balanceOf(userAddr),p.getBalance(userAddr),duck.getHuntLeft(userAddr),duck.getStreak(userAddr),duck.lastCheckinDay(userAddr),mine.canMine(userAddr),mine.lastMine(userAddr)]);
+  if(hasil[0].status!=="fulfilled")throw hasil[0].reason;
+  function ambil(n,d){return hasil[n].status==="fulfilled"?hasil[n].value:d;}
+  return {bal:hasil[0].value,pol:ambil(1,0),left:ambil(2,"-"),streak:ambil(3,"-"),lastDay:ambil(4,0),can:ambil(5,true),last:ambil(6,0)};
+}
+function denganTimeout(promise,ms){
+  return Promise.race([promise,new Promise(function(_,reject){setTimeout(function(){reject(new Error("timeout"));},ms);})]);
+}
+async function bacaOnChain(){
+  var errTerakhir=null;
+  var inj=getInjected();
+  if(inj&&!modeManual){
+    try{return await denganTimeout(bacaDariProvider(new ethers.BrowserProvider(inj)),10000);}
+    catch(e){errTerakhir=e;}
+  }
+  for(var i=0;i<RPCS.length;i++){
+    try{
+      var p=new ethers.JsonRpcProvider(RPCS[i],137,{staticNetwork:true});
+      return await denganTimeout(bacaDariProvider(p),6000);
+    }catch(e){errTerakhir=e;}
+  }
+  throw errTerakhir||new Error("Semua RPC gagal");
+}
+async function refresh(){
+  if(!userAddr||sedangRefresh)return;
+  sedangRefresh=true;aturKunci();
+  if(!modeManual){
+    if(!saldoBerhasil)$("walletStatus").textContent="✅ Terkonek: "+short(userAddr)+" • membaca saldo...";
+    $("walletInfo").style.display="block";$("walletAddr").textContent=short(userAddr);
+    $("connectBtn").style.display="none";$("disconnectBtn").style.display="block";
+  }else{$("walletInfoManual").style.display="block";$("walletAddrManual").textContent=short(userAddr);}
+  updateRefUI();ambilAffiliate();daftarKode();
+  try{
+    var d=await bacaOnChain();
+    saldoBerhasil=true;
+    var saldoTxt=Number(ethers.formatEther(d.bal)).toLocaleString('id-ID');
+    var polTxt=Number(ethers.formatEther(d.pol)).toFixed(4)+" POL";
+    $("saldo").textContent=saldoTxt;
+    $("saldoHome").textContent=saldoTxt+" BVK";$("walletPOL").textContent=polTxt;
+    $("saldoHomeManual").textContent=saldoTxt+" BVK";$("walletPOLManual").textContent=polTxt;
+    $("huntLeft").textContent=d.left;$("streak").textContent=d.streak;
+    $("tapInfo").textContent="Sisa hunt hari ini: "+d.left+"x";
+    if(d.left!=="-"){$("tapBtn").disabled=(d.left==0);$("tapBtn").textContent=d.left==0?"🦆 Habis! Besok Lagi!":"🦆 Tap Duck +1 BVK";}
+    aturTombolCheckin(Number(d.lastDay)===Math.floor(Date.now()/1000/86400));
+    if(d.can){$("miningTimer").textContent="Siap Mining!";$("miningBtn").disabled=false;}
+    else{var sisa=Math.max(0,Number(d.last)+86400-Math.floor(Date.now()/1000));$("miningTimer").textContent="⏳ Cooldown! Mining lagi dalam "+Math.floor(sisa/3600)+" jam "+Math.floor((sisa%3600)/60)+" menit";$("miningBtn").disabled=true;}
+    if(!modeManual)$("walletStatus").textContent="✅ Terkonek: "+short(userAddr)+" • tombol terbuka!";
+  }catch(e){
+    if(!modeManual&&!saldoBerhasil)$("walletStatus").textContent="⏳ Membaca saldo, tunggu sebentar...";
+    setTimeout(function(){sedangRefresh=false;refresh();},3000);
+    return;
+  }
+  sedangRefresh=false;
+}
+async function connectWallet(){$("walletStatus").textContent="⏳ Membuka wallet... setujui di pop-up wallet ya";var s=await signerOrWarn("walletStatus");if(s)refresh();}
+function pakaiAlamatManual(){var a=$("manualAddr").value.trim();if(!/^0x[0-9a-fA-F]{40}$/.test(a)){alert("Alamat salah! Harus 0x... 42 karakter!");return;}userAddr=a;modeManual=true;saldoBerhasil=false;refresh();}
+function disconnectWallet(){userAddr="";modeManual=false;saldoBerhasil=false;refCountOnline=0;kodeAngka="";$("saldo").textContent="0";$("saldoHome").textContent="0 BVK";$("huntLeft").textContent="-";$("streak").textContent="-";$("walletStatus").textContent="Belum terkonek! Konek wallet dulu, tombol di bawah baru terbuka!";$("walletInfo").style.display="none";$("walletInfoManual").style.display="none";$("connectBtn").style.display="block";$("disconnectBtn").style.display="none";aturTombolCheckin(false);tutupPopup();aturKunci();updateRefUI();}
+async function callGame(contractAddr,abi,fn,msgId,okText){
+  if(!getInjected()){$(msgId).textContent="⚠️ Buka lewat Browser/DApps di dalam wallet, bukan Chrome.";return;}
+  if(modeManual){$(msgId).textContent="⚠️ Ini mode lihat saldo. Klik Connect Wallet dulu.";return;}
+  if(!confirm("⛓️ Transaksi ON-CHAIN di Polygon!\n\nGas fee sekitar 0,01-0,08 POL dari wallet kamu.\nHadiah BVK langsung masuk wallet.\n\nLanjut?"))return;
+  try{
+    var s=await signerOrWarn(msgId);if(!s)return;
+    var c=new ethers.Contract(contractAddr,abi,s);
+    $(msgId).textContent="⏳ Konfirmasi di wallet...";
+    var tx=await c[fn]();
+    if(fn==="checkin")aturTombolCheckin(true);
+    $(msgId).textContent="⏳ Transaksi terkirim, tunggu konfirmasi...";
+    await tx.wait();
+    $(msgId).textContent="✅ "+okText;
+    refresh();
+  }catch(e){
+    $(msgId).textContent="⚠️ "+((e.code===4001||e.code==="ACTION_REJECTED")?"Transaksi ditolak di wallet.":(e.shortMessage||e.reason||e.message||"Gagal, cek saldo POL buat gas lalu coba lagi."));
+    setTimeout(refresh,4000);
+  }
+}
+function tapDuck(){callGame(DUCK,DUCK_ABI,"tapDuck","msg","Tap Duck berhasil! +1 BVK masuk wallet");}
+function checkin(){callGame(DUCK,DUCK_ABI,"checkin","checkinMsg","Check-in berhasil! BVK masuk wallet");}
+function mining(){callGame(MINING,MINE_ABI,"mine","miningMsg","Mining berhasil! +50 BVK masuk wallet");}
+async function ambilAffiliate(){if(!userAddr)return;try{var r=await fetch(DB+"/referrals/"+userAddr.toLowerCase()+".json");var j=await r.json();refCountOnline=j?Object.keys(j).length:0;updateRefUI();}catch(e){}}
+function buatKode(a){var h=0;for(var i=0;i<a.length;i++){h=(h*31+a.charCodeAt(i))>>>0;}return String(100000+(h%900000));}
+async function daftarKode(){
+  if(!userAddr)return;kodeAngka=buatKode(userAddr.toLowerCase());
+  try{
+    var r=await fetch(DB+"/codes/"+kodeAngka+".json");var j=await r.json();
+    while(j&&j!==userAddr.toLowerCase()){kodeAngka=String(Number(kodeAngka)+1);r=await fetch(DB+"/codes/"+kodeAngka+".json");j=await r.json();}
+    if(!j)await fetch(DB+"/codes/"+kodeAngka+".json",{method:"PUT",body:JSON.stringify(userAddr.toLowerCase())});
+  }catch(e){}
+  updateRefUI();
+}
+function updateRefUI(){
+  $("refLink").textContent=kodeAngka?"https://bovikatoken.github.io/Bovika-token/?ref="+kodeAngka:"Konek wallet dulu ya";
+  $("refCount").textContent=refCountOnline+" Orang";
+  $("refEarn").textContent=(refCountOnline*5)+" Poin";
+  $("refPoin").textContent=refCountOnline*5;
+  if(kodeAngka)$("refInfo").textContent="Kode referral kamu: "+kodeAngka+" — bagikan linknya!";
+  else if(userAddr)$("refInfo").textContent="Membuat kode referral kamu...";
+}
+function copyRef(){if(!kodeAngka){alert("Konek wallet dulu!");return;}if(navigator.clipboard)navigator.clipboard.writeText($("refLink").textContent).catch(function(){});$("copyMsg").textContent="✅ Link referral tersalin!";}
+function copyAddr(id){var t=$(id).textContent.trim();if(navigator.clipboard)navigator.clipboard.writeText(t).catch(function(){});$("copyWalletMsg").textContent="✅ Alamat tersalin: "+t;}
+async function useRefCode(){
+  var code=$("refCodeInput").value.trim();
+  if(!/^[0-9]{6}$/.test(code)){alert("Kode referral salah! Harus 6 angka!");return;}
+  if(!userAddr){alert("Konek wallet kamu dulu!");return;}
+  if(localStorage.getItem('bvk_ref_used')){alert("Kamu udah pakai kode referral! Cuma bisa 1x!");return;}
+  var pemilik="";try{var r=await fetch(DB+"/codes/"+code+".json");pemilik=await r.json();}catch(e){}
+  if(!pemilik){alert("Kode tidak ditemukan! Cek lagi angkanya!");return;}
+  if(pemilik===userAddr.toLowerCase()){alert("Nggak bisa pakai kode sendiri!");return;}
+  try{
+    var r2=await fetch(DB+"/referrals/"+pemilik+"/"+userAddr.toLowerCase()+".json",{method:"PUT",body:JSON.stringify(Date.now())});
+    if(!r2.ok){alert("Wallet ini udah pernah tercatat!");return;}
+  }catch(e){alert("Gagal nyambung ke database, coba lagi!");return;}
+  localStorage.setItem('bvk_ref_used',code);
+  $("refCodeMsg").textContent="🎁 Berhasil! Temanmu dapet +5 Poin!";
+}
+(function(){try{var ref=new URLSearchParams(location.search).get('ref');if(ref&&/^[0-9]{6}$/.test(ref)){$("refCodeInput").value=ref;$("refCodeMsg").textContent="👋 Kamu datang dari link teman! Konek wallet, buka Wallet, lalu klik Pakai Kode!";}}catch(e){}})();
+(async function(){
+  aturKunci();
+  cekBrowser();setTimeout(cekBrowser,800);setTimeout(cekBrowser,2000);
+  var inj=getInjected();if(!inj){updateRefUI();return;}
+  try{var acc=await inj.request({method:"eth_accounts"});if(acc&&acc[0]){userAddr=acc[0];refresh();}}catch(e){}
+  if(inj.on){
+    inj.on("accountsChanged",function(a){if(a&&a[0]){userAddr=a[0];modeManual=false;saldoBerhasil=false;refresh();}else disconnectWallet();});
+    inj.on("chainChanged",function(){location.reload();});
+  }
+  updateRefUI();
+})();
+
+var BVK_PER_POL=0.001;
+var chartData=[],kursUSDIDR=16000,polHarga=0;
+async function ambilKlines(){
+  var hosts=["https://api.binance.com","https://data-api.binance.vision"];
+  for(var i=0;i<hosts.length;i++){
+    try{
+      var r=await fetch(hosts[i]+"/api/v3/klines?symbol=POLUSDT&interval=5m&limit=72",{cache:"no-store"});
+      if(r.ok)return await r.json();
+    }catch(e){}
+  }
+  throw new Error("Data harga POL tidak tersedia");
+}
+async function ambilKursIDR(){
+  var urls=["https://open.er-api.com/v6/latest/USD","https://api.frankfurter.app/latest?from=USD&to=IDR"];
+  for(var i=0;i<urls.length;i++){
+    try{
+      var r=await fetch(urls[i],{cache:"no-store"});
+      if(!r.ok)continue;
+      var j=await r.json(),rate=j&&j.rates&&j.rates.IDR;
+      if(rate&&Number(rate)>0)return Number(rate);
+    }catch(e){}
+  }
+  return kursUSDIDR;
+}
+function formatIDR(v,digits){
+  return Number(v).toLocaleString("id-ID",{minimumFractionDigits:digits,maximumFractionDigits:digits});
+}
+async function loadChart(){
+  try{
+    var hasil=await Promise.all([ambilKlines(),ambilKursIDR()]);
+    var k=hasil[0];kursUSDIDR=hasil[1];
+    chartData=k.map(function(c){return Number(c[4])*BVK_PER_POL;});
+    polHarga=Number(k[k.length-1][4]);
+    var bvkNow=polHarga*BVK_PER_POL,bvkOpen=Number(k[0][1])*BVK_PER_POL;
+    var change=bvkOpen?((bvkNow-bvkOpen)/bvkOpen*100):0;
+    $("bvkUsd").textContent=bvkNow.toFixed(8);
+    $("bvkIdr").textContent=formatIDR(bvkNow*kursUSDIDR,4);
+    $("polUsd").textContent=polHarga.toFixed(4);
+    $("polIdr").textContent=formatIDR(polHarga*kursUSDIDR,2);
+    var ch=$("bvkChange");
+    ch.textContent=(change>=0?"▲ +":"▼ ")+change.toFixed(2)+"% (6 jam)";
+    ch.style.color=change>=0?"#2EB872":"#ff6666";
+    $("chartMsg").textContent="Harga BVK dihitung dari 0,001 POL. Kurs USD/IDR live; grafik menampilkan estimasi harga BVK dalam rupiah. Update otomatis tiap 60 detik.";
+    gambarChart();
+  }catch(e){
+    $("chartMsg").textContent="⚠️ Data harga sementara tidak tersedia. Grafik akan mencoba memuat ulang otomatis.";
+  }
+}
+function gambarChart(){
+  var cv=$("bvkChart"),c=cv.getContext("2d");
+  var W=cv.width,H=cv.height,padL=100,padR=16,padT=18,padB=30;
+  c.clearRect(0,0,W,H);
+  if(chartData.length<2)return;
+  var vals=chartData.map(function(v){return v*kursUSDIDR;});
+  var min=Math.min.apply(null,vals),max=Math.max.apply(null,vals);
+  var range=(max-min)||Math.max(max*.001,0.0001);
+  function x(i){return padL+i*(W-padL-padR)/(vals.length-1);}
+  function y(v){return H-padB-(v-min)/range*(H-padT-padB);}
+  c.font="17px Arial";c.fillStyle="#cfc8b5";c.strokeStyle="rgba(212,175,55,.22)";c.lineWidth=1;
+  for(var i=0;i<5;i++){
+    var yy=padT+i*(H-padT-padB)/4;
+    c.beginPath();c.moveTo(padL,yy);c.lineTo(W-padR,yy);c.stroke();
+    c.fillText("Rp"+formatIDR(max-i*range/4,2),5,yy+5);
+  }
+  var naik=vals[vals.length-1]>=vals[0],warna=naik?"#2EB872":"#ff6666";
+  c.beginPath();
+  vals.forEach(function(v,i){if(i)c.lineTo(x(i),y(v));else c.moveTo(x(i),y(v));});
+  c.lineTo(x(vals.length-1),H-padB);c.lineTo(x(0),H-padB);c.closePath();
+  c.fillStyle=naik?"rgba(46,184,114,.16)":"rgba(255,102,102,.14)";c.fill();
+  c.beginPath();
+  vals.forEach(function(v,i){if(i)c.lineTo(x(i),y(v));else c.moveTo(x(i),y(v));});
+  c.strokeStyle=warna;c.lineWidth=4;c.lineJoin="round";c.lineCap="round";c.stroke();
+  c.fillStyle="#f6d365";c.beginPath();c.arc(x(vals.length-1),y(vals[vals.length-1]),5,0,Math.PI*2);c.fill();
+  c.font="15px Arial";c.fillStyle="#cfc8b5";c.fillText("6 jam lalu",padL,H-7);
+  c.textAlign="right";c.fillText("Sekarang",W-padR,H-7);c.textAlign="left";
+}
+window.addEventListener("resize",gambarChart);
+loadChart();
+setInterval(loadChart,60000);
+</script>
+</body>
+</html>
